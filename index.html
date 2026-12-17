@@ -171,6 +171,27 @@ footer .goth{font-size:1.3rem;color:var(--gold);display:block;margin-bottom:6px}
 </head>
 <body>
 
+<!-- ОБЩИЙ DEFS ДЛЯ ВСЕХ SVG (пергамент + штриховка) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" class="hatchline"/>
+    </pattern>
+    <radialGradient id="pg" cx="40%" cy="35%">
+      <stop offset="0%" stop-color="#e6d8b4"/>
+      <stop offset="100%" stop-color="#cbb888"/>
+    </radialGradient>
+    <linearGradient id="grayMatter" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8b6a4a"/>
+      <stop offset="100%" stop-color="#5a4230"/>
+    </linearGradient>
+    <linearGradient id="whiteMatter" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d9c9a3"/>
+      <stop offset="100%" stop-color="#a89470"/>
+    </linearGradient>
+  </defs>
+</svg>
+
 <header>
   <div class="nav">
     <div class="brand" onclick="go('home')">Neuro Atlas<small>Atlas Anatomiae Nervorum</small></div>
@@ -192,12 +213,6 @@ footer .goth{font-size:1.3rem;color:var(--gold);display:block;margin-bottom:6px}
   <div class="hero">
     <div class="plate">
       <svg viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <pattern id="hatch" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
-            <line x1="0" y1="0" x2="0" y2="6" class="hatchline"/>
-          </pattern>
-          <radialGradient id="pg" cx="40%" cy="35%"><stop offset="0%" stop-color="#e6d8b4"/><stop offset="100%" stop-color="#cbb888"/></radialGradient>
-        </defs>
         <rect x="20" y="20" width="480" height="380" rx="6" fill="url(#pg)"/>
         <rect x="20" y="20" width="480" height="380" rx="6" fill="url(#hatch)"/>
         <path d="M90,210 C70,150 110,90 180,70 C250,50 340,60 400,110 C440,150 445,210 420,250 C400,285 360,300 320,300 L300,300 C290,330 270,350 250,350 L245,300 C200,300 150,280 120,250 C100,235 95,225 90,210 Z" fill="none" stroke="#3a2a1a" stroke-width="2.5"/>
@@ -235,34 +250,34 @@ footer .goth{font-size:1.3rem;color:var(--gold);display:block;margin-bottom:6px}
   <div class="sec-head"><span>❦</span><h2>Анатомические факты</h2></div>
   <div class="facts">
     <div class="fact">
-      <div class="num"><b>86</b> млрд нейронов</div>
-      <p>В головном мозге человека насчитывается около \(86 \times 10^9\) нейронов и примерно столько же клеток нейроглии (астроцитов, олигодендроцитов, микроглии). Каждый нейрон способен образовывать от 1 000 до 10 000 синаптических контактов (synapses), формируя сеть из более чем 100 триллионов соединений. При этом почти половина всех нейронов мозга (около 69 млрд) сосредоточена не в коре больших полушарий, а в компактном мозжечке (cerebellum).</p>
-      <div class="src">Herculano-Houzel, 2009</div>
+      <div class="num"><b>86</b> млрд</div>
+      <p>В головном мозге человека насчитывается около 86 миллиардов нейронов (Neurona) и сопоставимое число глиальных клеток (астроцитов, олигодендроцитов, микроглии). Каждый нейрон образует до 10 000 синапсов (synapses), создавая сеть из более чем 100 триллионов связей. При этом около 69 млрд нейронов (почти 80%) сосредоточено в компактном мозжечке (cerebellum).</p>
+      <div class="src">Herculano-Houzel, 2009 · Атлас Синельникова</div>
     </div>
     <div class="fact">
-      <div class="num">Энергетический <b>парадокс</b></div>
-      <p>Составляя всего 2% от массы тела (около 1300–1400 г), головной мозг потребляет до 20% всего кислорода и глюкозы в состоянии покоя. В отличие от скелетных мышц, нейроны практически не имеют собственных запасов гликогена, поэтому критически зависят от непрерывного кровотока. Остановка кровоснабжения всего на 10–15 секунд приводит к потере сознания, а через 4–6 минут начинается необратимая гибель клеток коры (аноксическая энцефалопатия).</p>
-      <div class="src">Raichle & Gusnard, 2002</div>
+      <div class="num"><b>20</b>%</div>
+      <p>Составляя всего 2% от массы тела (~1350 г), головной мозг потребляет до 20% всего кислорода и глюкозы организма. Нейроны почти не имеют запасов гликогена, поэтому критически зависят от непрерывного кровотока: прекращение перфузии на 10–15 секунд вызывает потерю сознания, а через 4–6 минут начинается необратимая гибель клеток коры.</p>
+      <div class="src">Raichle & Gusnard, 2002 · Физиология Гайтона</div>
     </div>
     <div class="fact">
       <div class="num"><b>120</b> м/с</div>
-      <p>В безмиелиновых волокнах (например, болевых C-волокнах) потенциал действия распространяется непрерывно и медленно — со скоростью 0,5–2 м/с. В толстых миелинизированных аксонах (fibrae myelinatae) олигодендроциты (в ЦНС) и шванновские клетки (в ПНС) формируют изолирующую оболочку, прерывающуюся лишь в перехватах Ранвье (nodi Ranvieri). Импульс «прыгает» от перехвата к перехвату, разгоняясь до 70–120 м/с — это позволяет мгновенно отдёрнуть руку от горячего предмета или координировать сложные движения.</p>
-      <div class="src">Гайтон, Физиология</div>
+      <p>Скорость проведения импульса по толстым миелинизированным волокнам типа Aα (fibrae myelinatae) достигает 70–120 м/с за счёт сальтаторного (скачкообразного) проведения между перехватами Ранвье (nodi Ranvieri). В безмиелиновых болевых C-волокнах сигнал идёт непрерывно и медленно — всего 0,5–2 м/с.</p>
+      <div class="src">Гайтон, Холл · Медицинская физиология</div>
     </div>
     <div class="fact">
-      <div class="num">Феномен <b>«конского хвоста»</b></div>
-      <p>Спинной мозг (medulla spinalis) имеет длину всего 41–45 см и заканчивается мозговым конусом (conus medullaris) на уровне I–II поясничных позвонков (\(L_1–L_2\)). Это связано с тем, что в процессе эмбриогенеза позвоночный столб растёт быстрее нервной трубки. В результате нижние поясничные, крестцовые и копчиковые корешки вынуждены спускаться вниз внутри позвоночного канала пучком, напоминающим конский хвост, прежде чем выйти через свои межпозвонковые отверстия. Именно ниже уровня \(L_{2}\) безопасно проводят люмбальную пункцию.</p>
-      <div class="src">Синельников, Атлас</div>
+      <div class="num"><b>~45</b> см</div>
+      <p>Спинной мозг (medulla spinalis) короче позвоночного канала и заканчивается мозговым конусом (conus medullaris) на уровне L1–L2, так как в эмбриогенезе позвоночник растёт быстрее нервной трубки. Нижние корешки спускаются пучком, образуя «конский хвост» (cauda equina). Ниже L2 безопасно выполняют люмбальную пункцию.</p>
+      <div class="src">Синельников · Атлас анатомии человека</div>
     </div>
     <div class="fact">
-      <div class="num">Ликворная <b>система</b></div>
-      <p>В желудочках мозга (ventriculi cerebri) сосудистые сплетения (plexus choroideus) непрерывно фильтруют из крови спинномозговую жидкость (liquor cerebrospinalis) со скоростью около 0,35 мл/мин (около 500 мл в сутки). При общем объёме ликвора 130–150 мл он полностью обновляется 3–4 раза за сутки, обеспечивая механическую амортизацию мозга (снижая его эффективный вес в черепе с 1400 г до ~50 г) и выведение продуктов метаболизма.</p>
-      <div class="src">Netter, Атлас</div>
+      <div class="num"><b>12</b> + 31</div>
+      <p>Периферическая нервная система включает 12 пар черепных нервов (nervi craniales), отходящих от головного мозга, и 31 пару спинномозговых нервов (nervi spinales: 8 шейных, 12 грудных, 5 поясничных, 5 крестцовых, 1 копчиковый), формирующих соматические сплетения и вегетативные ганглии.</p>
+      <div class="src">Gray's Anatomy · Привес М.Г.</div>
     </div>
     <div class="fact">
-      <div class="num"><b>12</b> + <b>31</b> пара</div>
-      <p>12 пар черепных нервов и 31 пара спинномозговых. Всего 43 пары «кабелей» ЦНС, оплетающих всё тело от кончиков пальцев до внутренних органов. Блуждающий нерв (X пара) — самый длинный, достигает органов брюшной полости.</p>
-      <div class="src">Gray's Anatomy</div>
+      <div class="num"><b>500</b> мл</div>
+      <p>Столько спинномозговой жидкости (liquor cerebrospinalis) вырабатывают сосудистые сплетения желудочков за сутки при общем объёме системы 130–150 мл (полное обновление 3–4 раза в день). Ликвор обеспечивает механическую защиту, снижая эффективный вес мозга в полости черепа с 1400 г до ~50 г.</p>
+      <div class="src">Netter · Atlas of Human Anatomy</div>
     </div>
   </div>
 
@@ -290,32 +305,172 @@ footer .goth{font-size:1.3rem;color:var(--gold);display:block;margin-bottom:6px}
     <button class="stage-btn" data-s="s3" onclick="stage('s3',this)"><span class="st">III</span> Нервы и узлы</button>
   </div>
 
-  <!-- ЭТАП 1: ГОЛОВНОЙ МОЗГ -->
+  <!-- ЭТАП 1: ГОЛОВНОЙ МОЗГ (ДЕТАЛИЗИРОВАННЫЙ САГИТТАЛЬНЫЙ РАЗРЕЗ) -->
   <div class="stage active" id="s1">
     <div class="split">
       <div class="plate">
-        <svg viewBox="0 0 460 420" class="spine-svg" xmlns="http://www.w3.org/2000/svg">
-          <rect x="10" y="10" width="440" height="400" rx="6" fill="url(#pg)"/>
-          <rect x="10" y="10" width="440" height="400" rx="6" fill="url(#hatch)"/>
-          <path d="M230,40 C330,40 400,110 400,210 C400,270 370,310 330,330 L310,360 L290,360 L285,335 C260,345 230,345 210,335 C160,320 120,270 120,210 C120,110 130,40 230,40 Z" fill="none" stroke="#3a2a1a" stroke-width="2.5"/>
-          <path class="zone" data-brain="corpuscallosum" d="M180,150 C210,120 280,120 320,150 C300,165 260,150 230,150 C205,150 190,160 180,150 Z"/>
-          <ellipse class="zone" data-brain="thalamus" cx="250" cy="200" rx="45" ry="32"/>
-          <ellipse class="zone" data-brain="hypothalamus" cx="235" cy="245" rx="32" ry="18"/>
-          <circle class="zone" data-brain="pituitary" cx="210" cy="275" r="16"/>
-          <path class="zone" data-brain="hippocampus" d="M160,235 C180,225 210,230 220,245 C215,260 185,262 168,252 C158,246 155,240 160,235 Z"/>
-          <path class="zone" data-brain="brainstem" d="M230,285 C250,285 265,300 268,330 L268,380 L232,380 L230,330 C228,310 225,295 230,285 Z"/>
-          <path class="zone" data-brain="cerebellum" d="M290,290 C330,280 380,300 385,340 C380,375 330,385 295,372 C280,350 280,310 290,290 Z"/>
-          <path class="zone" data-brain="ventricles" d="M200,170 C220,160 250,165 260,180 C250,190 220,190 205,182 C198,178 198,174 200,170 Z"/>
-          <text class="lbl" x="185" y="140">Мозолистое тело</text>
-          <text class="lbl" x="255" y="195">Таламус</text>
-          <text class="lbl" x="180" y="248">Гипотал.</text>
-          <text class="lbl" x="160" y="285">Гипофиз</text>
-          <text class="lbl" x="120" y="240">Гиппокамп</text>
-          <text class="lbl" x="275" y="345">Ствол</text>
-          <text class="lbl" x="300" y="335">Мозжечок</text>
-          <text class="lbl" x="205" y="178">Желуд.</text>
+        <svg viewBox="0 0 520 460" class="spine-svg" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="500" height="440" rx="6" fill="url(#pg)"/>
+          <rect x="10" y="10" width="500" height="440" rx="6" fill="url(#hatch)"/>
+
+          <!-- Внешний контур мозга (плавные кривые) -->
+          <path d="M 260,50 C 360,48 430,110 450,190 C 460,240 445,290 410,325 C 395,340 380,348 365,352 C 360,370 355,395 350,415 L 335,415 C 332,395 330,375 328,360 C 310,365 290,368 270,365 C 250,362 235,355 225,345 C 210,350 190,352 170,348 C 130,340 95,310 80,270 C 68,235 70,195 85,160 C 110,100 170,60 260,50 Z"
+                fill="none" stroke="#3a2a1a" stroke-width="2.2" opacity="0.85"/>
+
+          <!-- Латеральная борозда (Сильвиева) -->
+          <path d="M 110,260 Q 200,280 310,265 Q 360,255 395,245" fill="none" stroke="#3a2a1a" stroke-width="1.8" opacity="0.7"/>
+          <!-- Центральная борозда (Роландова) -->
+          <path d="M 240,75 Q 235,150 250,230" fill="none" stroke="#3a2a1a" stroke-width="1.8" opacity="0.7"/>
+          <!-- Теменно-затылочная борозда -->
+          <path d="M 370,85 Q 380,180 390,240" fill="none" stroke="#3a2a1a" stroke-width="1.5" opacity="0.6"/>
+          <!-- Поясная борозда -->
+          <path d="M 180,170 Q 260,150 340,170 Q 380,190 395,220" fill="none" stroke="#3a2a1a" stroke-width="1.3" opacity="0.55"/>
+
+          <!-- Извилины коры (штриховка-детали) -->
+          <g fill="none" stroke="#3a2a1a" stroke-width="0.9" opacity="0.55">
+            <path d="M 130,110 Q 160,130 150,170"/>
+            <path d="M 170,95 Q 200,120 195,165"/>
+            <path d="M 210,85 Q 230,115 225,160"/>
+            <path d="M 290,75 Q 310,110 305,155"/>
+            <path d="M 340,90 Q 360,125 355,170"/>
+            <path d="M 390,130 Q 410,170 405,215"/>
+            <path d="M 415,200 Q 425,240 410,280"/>
+            <path d="M 105,190 Q 120,220 115,250"/>
+            <path d="M 140,200 Q 160,230 155,260"/>
+            <path d="M 180,210 Q 200,240 195,270"/>
+            <path d="M 280,200 Q 300,230 295,260"/>
+            <path d="M 330,210 Q 350,240 345,270"/>
+            <path d="M 370,220 Q 385,250 380,280"/>
+          </g>
+
+          <!-- МОЗОЛИСТОЕ ТЕЛО (четкий изгиб: клюв, колено, ствол, валик) -->
+          <path class="zone" data-brain="corpuscallosum"
+                d="M 170,200 C 180,155 220,130 270,128 C 320,128 360,145 385,175 C 395,190 395,205 385,210 C 370,215 360,200 340,190 C 310,178 270,178 240,185 C 210,192 190,200 180,210 C 175,215 170,210 170,200 Z"
+                fill="rgba(139,106,74,0.35)" stroke="#3a2a1a" stroke-width="1.8"/>
+          <!-- клюв -->
+          <path d="M 170,200 Q 175,220 185,235" fill="none" stroke="#3a2a1a" stroke-width="1.2" opacity="0.7"/>
+          <!-- колено -->
+          <path d="M 215,135 Q 200,160 195,195" fill="none" stroke="#3a2a1a" stroke-width="1" opacity="0.5"/>
+          <!-- валик -->
+          <path d="M 370,175 Q 380,195 375,215" fill="none" stroke="#3a2a1a" stroke-width="1" opacity="0.5"/>
+
+          <!-- ТАЛАМУС (парный яйцевидный) -->
+          <ellipse class="zone" data-brain="thalamus"
+                   cx="285" cy="230" rx="55" ry="38"
+                   fill="rgba(139,106,74,0.4)" stroke="#3a2a1a" stroke-width="1.8"/>
+          <!-- полоска внутри таламуса -->
+          <path d="M 250,225 Q 285,220 320,230" fill="none" stroke="#3a2a1a" stroke-width="0.8" opacity="0.6"/>
+
+          <!-- ГИПОТАЛАМУС -->
+          <path class="zone" data-brain="hypothalamus"
+                d="M 250,260 C 265,255 290,255 305,265 C 310,275 300,285 285,288 C 265,290 250,285 245,275 C 243,268 245,263 250,260 Z"
+                fill="rgba(139,106,74,0.4)" stroke="#3a2a1a" stroke-width="1.6"/>
+
+          <!-- НОЖКА ГИПОФИЗА -->
+          <path d="M 260,285 Q 255,300 248,310" fill="none" stroke="#3a2a1a" stroke-width="1.4" opacity="0.8"/>
+
+          <!-- ГИПОФИЗ -->
+          <circle class="zone" data-brain="pituitary"
+                  cx="240" cy="325" r="18"
+                  fill="rgba(139,106,74,0.45)" stroke="#3a2a1a" stroke-width="1.6"/>
+
+          <!-- ГИППОКАМП (морской конёк) -->
+          <path class="zone" data-brain="hippocampus"
+                d="M 195,265 C 215,250 245,255 260,270 C 265,285 255,300 240,305 C 220,308 200,300 190,285 C 185,275 188,270 195,265 Z"
+                fill="rgba(139,106,74,0.35)" stroke="#3a2a1a" stroke-width="1.5"/>
+          <!-- завиток гиппокампа -->
+          <path d="M 210,275 Q 225,270 235,280 Q 230,290 220,288" fill="none" stroke="#3a2a1a" stroke-width="0.9" opacity="0.7"/>
+
+          <!-- ЖЕЛУДОЧКИ (боковой + III) -->
+          <path class="zone" data-brain="ventricles"
+                d="M 220,200 C 240,185 275,185 300,195 C 310,205 305,215 290,218 C 265,220 240,215 225,208 C 218,205 218,202 220,200 Z"
+                fill="rgba(100,116,139,0.35)" stroke="#3a2a1a" stroke-width="1.3"/>
+          <!-- водопровод мозга -->
+          <path d="M 285,265 L 290,295" fill="none" stroke="#3a2a1a" stroke-width="1.2" opacity="0.7"/>
+
+          <!-- ЧЕТВЁРТОХОЛМИЕ среднего мозга -->
+          <path d="M 280,305 Q 295,295 310,305 Q 305,320 295,325 Q 285,320 280,305 Z"
+                fill="rgba(139,106,74,0.4)" stroke="#3a2a1a" stroke-width="1.4"/>
+          <!-- холмики -->
+          <circle cx="288" cy="308" r="4" fill="none" stroke="#3a2a1a" stroke-width="0.8"/>
+          <circle cx="302" cy="308" r="4" fill="none" stroke="#3a2a1a" stroke-width="0.8"/>
+
+          <!-- СТВОЛ МОЗГА: средний мозг + мост + продолговатый -->
+          <path class="zone" data-brain="brainstem"
+                d="M 270,325 C 285,322 298,328 302,345 L 305,380 C 305,395 300,408 290,415 L 275,415 C 268,408 265,395 265,380 L 265,345 C 265,332 268,326 270,325 Z"
+                fill="rgba(139,106,74,0.35)" stroke="#3a2a1a" stroke-width="1.8"/>
+          <!-- Варолиев мост (выпуклость вперёд) -->
+          <path d="M 265,360 Q 250,370 255,385 Q 265,395 280,392 Q 305,388 305,375 Q 305,365 295,360"
+                fill="rgba(139,106,74,0.3)" stroke="#3a2a1a" stroke-width="1.3"/>
+          <!-- Пирамиды продолговатого мозга -->
+          <path d="M 275,395 L 285,395 L 288,415 L 272,415 Z" fill="rgba(139,106,74,0.25)" stroke="#3a2a1a" stroke-width="0.9" opacity="0.7"/>
+          <!-- Оливы -->
+          <ellipse cx="270" cy="390" rx="4" ry="6" fill="none" stroke="#3a2a1a" stroke-width="0.8" opacity="0.6"/>
+
+          <!-- МОЗЖЕЧОК с arbor vitae -->
+          <path class="zone" data-brain="cerebellum"
+                d="M 330,320 C 370,310 415,325 430,360 C 440,395 425,425 395,435 C 365,442 340,430 325,410 C 315,385 315,350 330,320 Z"
+                fill="rgba(139,106,74,0.3)" stroke="#3a2a1a" stroke-width="1.8"/>
+          <!-- Arbor vitae (древо жизни) внутри мозжечка -->
+          <g stroke="#3a2a1a" stroke-width="1.1" opacity="0.75" fill="none">
+            <path d="M 340,340 Q 360,350 375,360"/>
+            <path d="M 375,360 Q 385,355 395,350"/>
+            <path d="M 375,360 Q 385,370 395,380"/>
+            <path d="M 375,360 Q 375,380 370,395"/>
+            <path d="M 360,350 Q 350,345 345,340"/>
+            <path d="M 360,350 Q 355,360 350,370"/>
+            <path d="M 385,370 Q 395,365 405,365"/>
+            <path d="M 385,370 Q 390,380 385,390"/>
+            <path d="M 370,395 Q 365,405 360,415"/>
+            <path d="M 370,395 Q 380,405 385,415"/>
+            <path d="M 350,370 Q 345,380 340,390"/>
+            <path d="M 350,370 Q 360,380 365,390"/>
+            <path d="M 395,350 Q 405,345 415,345"/>
+            <path d="M 395,380 Q 405,385 415,390"/>
+            <path d="M 385,415 Q 390,425 395,430"/>
+            <path d="M 360,415 Q 355,425 350,430"/>
+          </g>
+          <!-- Листочки мозжечка (folia) — тонкие линии по контуру -->
+          <g stroke="#3a2a1a" stroke-width="0.6" opacity="0.5" fill="none">
+            <path d="M 335,325 Q 340,335 345,345"/>
+            <path d="M 350,320 Q 355,330 360,340"/>
+            <path d="M 370,315 Q 375,325 380,335"/>
+            <path d="M 395,318 Q 400,328 405,340"/>
+            <path d="M 415,330 Q 420,340 422,355"/>
+            <path d="M 425,365 Q 428,380 425,395"/>
+            <path d="M 420,405 Q 415,418 405,428"/>
+            <path d="M 390,432 Q 375,435 360,432"/>
+            <path d="M 340,425 Q 330,415 325,405"/>
+            <path d="M 320,390 Q 318,375 320,360"/>
+            <path d="M 322,345 Q 325,335 330,328"/>
+          </g>
+
+          <!-- Ножки мозжечка (связи со стволом) -->
+          <path d="M 325,355 Q 315,365 305,370" fill="none" stroke="#3a2a1a" stroke-width="1.2" opacity="0.7"/>
+          <path d="M 320,385 Q 310,385 305,380" fill="none" stroke="#3a2a1a" stroke-width="1.2" opacity="0.7"/>
+
+          <!-- Свод (fornix) — дуга под мозолистым телом -->
+          <path d="M 200,220 Q 260,240 320,225" fill="none" stroke="#3a2a1a" stroke-width="1.1" opacity="0.6"/>
+
+          <!-- Подписи -->
+          <text class="lbl" x="230" y="140">Мозолистое тело</text>
+          <line x1="260" y1="145" x2="270" y2="160" stroke="#3a2a1a" stroke-width="0.7"/>
+          <text class="lbl" x="280" y="225">Таламус</text>
+          <text class="lbl" x="245" y="278">Гипотал.</text>
+          <text class="lbl" x="195" y="335">Гипофиз</text>
+          <line x1="225" y1="330" x2="232" y2="325" stroke="#3a2a1a" stroke-width="0.7"/>
+          <text class="lbl" x="145" y="290">Гиппокамп</text>
+          <line x1="195" y1="285" x2="205" y2="278" stroke="#3a2a1a" stroke-width="0.7"/>
+          <text class="lbl" x="230" y="215">Желуд.</text>
+          <text class="lbl" x="295" y="315">Четврёхолмие</text>
+          <text class="lbl" x="305" y="350">Мост</text>
+          <text class="lbl" x="280" y="410">Продолг. мозг</text>
+          <text class="lbl" x="360" y="380">Мозжечок</text>
+          <text class="lbl" x="370" y="400">(arbor vitae)</text>
+
+          <text x="260" y="450" text-anchor="middle" font-family="EB Garamond,serif" font-style="italic" font-size="11" fill="#3a2a1a" opacity="0.7">— Sectio sagittalis —</text>
         </svg>
-        <div class="cap">— Fig. II. Sectio sagittalis —</div>
+        <div class="cap">— Fig. II. Sectio sagittalis cerebri —</div>
       </div>
       <div class="info" id="info-s1">
         <span class="cat">Головной мозг</span>
@@ -328,16 +483,85 @@ footer .goth{font-size:1.3rem;color:var(--gold);display:block;margin-bottom:6px}
     </div>
   </div>
 
-  <!-- ЭТАП 2: СПИННОЙ МОЗГ -->
+  <!-- ЭТАП 2: СПИННОЙ МОЗГ (ПОПЕРЕЧНЫЙ СРЕЗ + СЕГМЕНТЫ) -->
   <div class="stage" id="s2">
     <div class="split">
       <div class="plate">
-        <svg viewBox="0 0 200 560" class="spine-svg" xmlns="http://www.w3.org/2000/svg">
-          <rect x="5" y="5" width="190" height="550" rx="6" fill="url(#pg)"/>
-          <rect x="5" y="5" width="190" height="550" rx="6" fill="url(#hatch)"/>
+        <svg viewBox="0 0 380 560" class="spine-svg" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="5" width="370" height="550" rx="6" fill="url(#pg)"/>
+          <rect x="5" y="5" width="370" height="550" rx="6" fill="url(#hatch)"/>
+
+          <!-- СТОЛБ СЕГМЕНТОВ (слева) -->
           <g id="spineSeg"></g>
           <text class="lbl" x="14" y="22">C1</text>
           <text class="lbl" x="14" y="540">Co</text>
+
+          <!-- ПОПЕРЕЧНЫЙ СРЕЗ СПИННОГО МОЗГА (справа) -->
+          <g transform="translate(200,280)">
+            <!-- Твёрдая оболочка -->
+            <ellipse cx="0" cy="0" rx="85" ry="95" fill="rgba(139,106,74,0.15)" stroke="#3a2a1a" stroke-width="1.8"/>
+            <!-- Субарахноидальное пространство -->
+            <ellipse cx="0" cy="0" rx="75" ry="85" fill="rgba(100,116,139,0.15)" stroke="#3a2a1a" stroke-width="1" opacity="0.6"/>
+            <!-- Паутинная оболочка -->
+            <ellipse cx="0" cy="0" rx="65" ry="75" fill="none" stroke="#3a2a1a" stroke-width="0.8" opacity="0.5"/>
+            <!-- Мягкая оболочка -->
+            <ellipse cx="0" cy="0" rx="58" ry="68" fill="rgba(217,201,163,0.4)" stroke="#3a2a1a" stroke-width="1"/>
+
+            <!-- БЕЛОЕ ВЕЩЕСТВО -->
+            <ellipse cx="0" cy="0" rx="52" ry="62" fill="url(#whiteMatter)" stroke="#3a2a1a" stroke-width="1.2"/>
+
+            <!-- СЕРОЕ ВЕЩЕСТВО (БАБОЧКА) -->
+            <path class="zone" data-spine="gray"
+                  d="M 0,-45 C 8,-40 12,-25 10,-10 C 18,-15 28,-15 35,-8 C 38,0 35,10 28,15 C 20,18 12,15 8,12 C 12,25 10,40 0,45 C -10,40 -12,25 -8,12 C -12,15 -20,18 -28,15 C -35,10 -38,0 -35,-8 C -28,-15 -18,-15 -10,-10 C -12,-25 -8,-40 0,-45 Z"
+                  fill="url(#grayMatter)" stroke="#3a2a1a" stroke-width="1.6"/>
+
+            <!-- Центральный канал -->
+            <circle cx="0" cy="0" r="4" fill="#3a2a1a" opacity="0.7"/>
+
+            <!-- Передние рога (крупнее) -->
+            <path d="M -8,12 L -15,35 L -5,40 L 0,30 L 5,40 L 15,35 L 8,12 Z" fill="rgba(90,66,48,0.5)" stroke="#3a2a1a" stroke-width="0.8" opacity="0.7"/>
+
+            <!-- Задние рога (тоньше) -->
+            <path d="M -10,-10 L -25,-35 L -15,-42 L -5,-25 Z M 10,-10 L 25,-35 L 15,-42 L 5,-25 Z" fill="rgba(90,66,48,0.5)" stroke="#3a2a1a" stroke-width="0.8" opacity="0.7"/>
+
+            <!-- Боковые рога (T1-L2) -->
+            <circle cx="-22" cy="0" r="3" fill="#3a2a1a" opacity="0.6"/>
+            <circle cx="22" cy="0" r="3" fill="#3a2a1a" opacity="0.6"/>
+
+            <!-- Передняя срединная щель -->
+            <path d="M 0,45 L 0,62" stroke="#3a2a1a" stroke-width="1.5"/>
+            <!-- Задняя срединная борозда -->
+            <path d="M 0,-45 L 0,-62" stroke="#3a2a1a" stroke-width="1"/>
+
+            <!-- Корешки -->
+            <!-- Задний корешок (чувствительный) -->
+            <path d="M -25,-35 Q -50,-40 -70,-35" fill="none" stroke="#3a2a1a" stroke-width="1.5"/>
+            <!-- Спинномозговой ганглий на заднем корешке -->
+            <ellipse cx="-55" cy="-38" rx="10" ry="7" fill="rgba(139,106,74,0.5)" stroke="#3a2a1a" stroke-width="1.2"/>
+            <!-- Передний корешок (двигательный) -->
+            <path d="M -15,35 Q -40,45 -70,45" fill="none" stroke="#3a2a1a" stroke-width="1.5"/>
+            <!-- Слияние в спинномозговой нерв -->
+            <path d="M -70,-35 L -85,-30 L -85,40 L -70,45" fill="none" stroke="#3a2a1a" stroke-width="1.5"/>
+
+            <!-- Подписи к срезу -->
+            <text x="0" y="-70" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="12" fill="#3a2a1a">Sectio transversa</text>
+            <text x="0" y="-58" text-anchor="middle" font-family="EB Garamond,serif" font-style="italic" font-size="9" fill="#3a2a1a" opacity="0.7">medullae spinalis</text>
+
+            <text x="65" y="-20" font-family="EB Garamond,serif" font-size="9" fill="#3a2a1a" opacity="0.8">Funiculus</text>
+            <text x="65" y="-10" font-family="EB Garamond,serif" font-size="9" fill="#3a2a1a" opacity="0.8">posterior</text>
+            <text x="65" y="20" font-family="EB Garamond,serif" font-size="9" fill="#3a2a1a" opacity="0.8">Funiculus</text>
+            <text x="65" y="30" font-family="EB Garamond,serif" font-size="9" fill="#3a2a1a" opacity="0.8">lateralis</text>
+            <text x="65" y="55" font-family="EB Garamond,serif" font-size="9" fill="#3a2a1a" opacity="0.8">Funiculus</text>
+            <text x="65" y="65" font-family="EB Garamond,serif" font-size="9" fill="#3a2a1a" opacity="0.8">anterior</text>
+
+            <text x="-95" y="-35" font-family="EB Garamond,serif" font-size="9" fill="#3a2a1a" opacity="0.8">Radix</text>
+            <text x="-95" y="-25" font-family="EB Garamond,serif" font-size="9" fill="#3a2a1a" opacity="0.8">posterior</text>
+            <text x="-120" y="-38" font-family="EB Garamond,serif" font-size="9" fill="#3a2a1a" opacity="0.8">Ganglion</text>
+            <text x="-120" y="-28" font-family="EB Garamond,serif" font-size="9" fill="#3a2a1a" opacity="0.8">spinale</text>
+            <text x="-115" y="45" font-family="EB Garamond,serif" font-size="9" fill="#3a2a1a" opacity="0.8">Radix anterior</text>
+          </g>
+
+          <text x="190" y="555" text-anchor="middle" font-family="EB Garamond,serif" font-style="italic" font-size="10" fill="#3a2a1a" opacity="0.7">— Columna & Sectio —</text>
         </svg>
         <div class="cap">— Fig. III. Medulla spinalis —</div>
       </div>
@@ -345,50 +569,123 @@ footer .goth{font-size:1.3rem;color:var(--gold);display:block;margin-bottom:6px}
         <span class="cat">Спинной мозг</span>
         <h3>Выберите сегмент</h3>
         <p class="lat">Segmenta medullae spinalis</p>
-        <p>Слева — столб сегментов. Нажмите на шейный, грудной, поясничный, крестцовый или копчиковый сегмент, чтобы узнать его дерматом, миотом и рефлексы.</p>
+        <p>Слева — столб сегментов. Справа — поперечный срез с «бабочкой» серого вещества. Нажмите на сегмент или на структуру среза.</p>
         <div class="hint">C1–C8 · T1–T12 · L1–L5 · S1–S5 · Co1</div>
         <div class="chips" id="chips-s2"></div>
       </div>
     </div>
   </div>
 
-  <!-- ЭТАП 3: НЕРВЫ -->
+  <!-- ЭТАП 3: НЕРВЫ (СИЛУЭТ ЧЕЛОВЕКА СО СПЛЕТЕНИЯМИ) -->
   <div class="stage" id="s3">
     <div class="split">
       <div class="plate">
-        <svg viewBox="0 0 320 560" class="nerve-svg" xmlns="http://www.w3.org/2000/svg">
-          <rect x="5" y="5" width="310" height="550" rx="6" fill="url(#pg)"/>
-          <rect x="5" y="5" width="310" height="550" rx="6" fill="url(#hatch)"/>
-          <g fill="none" stroke="#3a2a1a" stroke-width="1.6" opacity="0.8">
-            <circle cx="160" cy="60" r="34"/>
-            <path d="M160,94 L160,250"/>
-            <path d="M160,120 L95,150 L80,260 M160,120 L225,150 L240,260"/>
-            <path d="M160,250 L120,420 L115,520 M160,250 L200,420 L205,520"/>
+        <svg viewBox="0 0 380 620" class="nerve-svg" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="5" width="370" height="610" rx="6" fill="url(#pg)"/>
+          <rect x="5" y="5" width="370" height="610" rx="6" fill="url(#hatch)"/>
+
+          <!-- СИЛУЭТ ЧЕЛОВЕКА (анатомически пропорциональный) -->
+          <g fill="none" stroke="#3a2a1a" stroke-width="1.6" opacity="0.75">
+            <!-- Голова -->
+            <ellipse cx="190" cy="55" rx="28" ry="34"/>
+            <!-- Шея -->
+            <path d="M 175,85 L 175,110 L 205,110 L 205,85"/>
+            <!-- Плечи и грудная клетка -->
+            <path d="M 175,110 Q 140,115 120,130 L 110,200 L 120,280 L 150,290 L 190,295 L 230,290 L 260,280 L 270,200 L 260,130 Q 240,115 205,110"/>
+            <!-- Талия и таз -->
+            <path d="M 150,290 Q 155,340 160,360 L 160,410 L 190,415 L 220,410 L 220,360 Q 225,340 230,290"/>
+            <!-- Руки -->
+            <path d="M 120,130 L 95,200 L 80,280 L 75,340 L 78,380"/>
+            <path d="M 260,130 L 285,200 L 300,280 L 305,340 L 302,380"/>
+            <!-- Ноги -->
+            <path d="M 160,410 L 155,500 L 150,580 L 145,600"/>
+            <path d="M 220,410 L 225,500 L 230,580 L 235,600"/>
           </g>
-          <path class="zone" data-nerve="cranial" d="M128,40 C140,20 180,20 192,40 C180,55 140,55 128,40 Z"/>
-          <path class="zone" data-nerve="brachial" d="M120,115 C140,105 180,105 200,115 C190,135 130,135 120,115 Z"/>
-          <path class="zone" data-nerve="radial" d="M200,118 L240,255 L232,262 L196,128 Z"/>
-          <path class="zone" data-nerve="median" d="M120,118 L80,258 L88,262 L126,128 Z"/>
-          <path class="zone" data-nerve="lumbar" d="M135,250 C150,240 170,240 185,250 C175,270 145,270 135,250 Z"/>
-          <path class="zone" data-nerve="sciatic" d="M160,255 L120,415 L128,420 L162,268 Z"/>
-          <path class="zone" data-nerve="tibial" d="M160,255 L200,415 L192,420 L158,268 Z"/>
-          <path class="zone" data-nerve="autonomic" d="M150,160 C158,155 162,155 170,160 L168,240 C162,244 158,244 152,240 Z"/>
-          <text class="lbl" x="120" y="14">Черепные</text>
-          <text class="lbl" x="120" y="100">Плечевое</text>
-          <text class="lbl" x="242" y="180">Лучевой</text>
-          <text class="lbl" x="55" y="180">Средин.</text>
-          <text class="lbl" x="135" y="235">Поясничн.</text>
-          <text class="lbl" x="100" y="340">Седалищ.</text>
-          <text class="lbl" x="205" y="340">Больш.</text>
-          <text class="lbl" x="175" y="205">Вегетат.</text>
+
+          <!-- НЕРВНАЯ СИСТЕМА ВНУТРИ СИЛУЭТА -->
+          <g stroke="#8b1a1a" stroke-width="1.4" opacity="0.85" fill="none">
+            <!-- Головной мозг (упрощённо) -->
+            <ellipse cx="190" cy="50" rx="22" ry="18" fill="rgba(139,26,26,0.25)" stroke="#8b1a1a" stroke-width="1.5"/>
+            <!-- Ствол мозга -->
+            <path d="M 190,68 L 190,110" stroke-width="2"/>
+
+            <!-- ШЕЙНОЕ СПЛЕТЕНИЕ (C1-C4) -->
+            <g class="zone" data-nerve="cranial" stroke-width="2">
+              <path d="M 175,90 Q 165,95 160,100"/>
+              <path d="M 205,90 Q 215,95 220,100"/>
+              <path d="M 170,95 L 155,105"/>
+              <path d="M 210,95 L 225,105"/>
+            </g>
+
+            <!-- ПЛЕЧЕВОЕ СПЛЕТЕНИЕ (C5-T1) -->
+            <g class="zone" data-nerve="brachial" stroke-width="2">
+              <path d="M 170,110 Q 150,115 135,125"/>
+              <path d="M 210,110 Q 230,115 245,125"/>
+              <path d="M 135,125 L 115,140"/>
+              <path d="M 245,125 L 265,140"/>
+            </g>
+
+            <!-- ЛУЧЕВОЙ НЕРВ (правая рука) -->
+            <path class="zone" data-nerve="radial" d="M 265,140 L 285,200 L 300,280 L 305,340" stroke-width="2"/>
+            <!-- СРЕДИННЫЙ НЕРВ (левая рука) -->
+            <path class="zone" data-nerve="median" d="M 115,140 L 95,200 L 80,280 L 75,340" stroke-width="2"/>
+            <!-- ЛОКТЕВОЙ НЕРВ (доп.) -->
+            <path d="M 120,145 L 100,210 L 85,290 L 80,350" stroke-width="1" opacity="0.6"/>
+
+            <!-- ПОЯСНИЧНОЕ СПЛЕТЕНИЕ (L1-L4) -->
+            <path class="zone" data-nerve="lumbar" d="M 175,320 Q 190,315 205,320 Q 210,340 190,345 Q 170,340 175,320 Z" stroke-width="2"/>
+
+            <!-- КРЕСТЦОВОЕ СПЛЕТЕНИЕ -->
+            <path d="M 180,380 Q 190,375 200,380 Q 205,400 190,405 Q 175,400 180,380 Z" fill="rgba(139,26,26,0.15)" stroke="#8b1a1a" stroke-width="1.5"/>
+
+            <!-- СЕДАЛИЩНЫЙ НЕРВ (левая нога) -->
+            <path class="zone" data-nerve="sciatic" d="M 180,405 L 165,450 L 155,520 L 150,580" stroke-width="2.2"/>
+            <!-- БОЛЬШЕБЕРЦОВЫЙ НЕРВ (правая нога) -->
+            <path class="zone" data-nerve="tibial" d="M 200,405 L 215,450 L 225,520 L 230,580" stroke-width="2.2"/>
+            <!-- МАЛОБЕРЦОВЫЙ НЕРВ -->
+            <path d="M 215,480 L 235,510 L 240,570" stroke-width="1" opacity="0.6"/>
+
+            <!-- СИМПАТИЧЕСКИЙ СТВОЛ (вдоль позвоночника) -->
+            <path class="zone" data-nerve="autonomic" d="M 185,115 L 185,400" stroke-width="2.5" opacity="0.7"/>
+            <!-- Ганглии симпатического ствола -->
+            <g fill="#8b1a1a" opacity="0.7">
+              <circle cx="185" cy="140" r="2.5"/>
+              <circle cx="185" cy="170" r="2.5"/>
+              <circle cx="185" cy="200" r="2.5"/>
+              <circle cx="185" cy="230" r="2.5"/>
+              <circle cx="185" cy="260" r="2.5"/>
+              <circle cx="185" cy="290" r="2.5"/>
+              <circle cx="185" cy="320" r="2.5"/>
+              <circle cx="185" cy="350" r="2.5"/>
+              <circle cx="185" cy="380" r="2.5"/>
+            </g>
+            <!-- Ветви к органам -->
+            <path d="M 185,180 L 160,190" stroke-width="1" opacity="0.6"/>
+            <path d="M 185,220 L 210,230" stroke-width="1" opacity="0.6"/>
+            <path d="M 185,260 L 165,270" stroke-width="1" opacity="0.6"/>
+            <path d="M 185,300 L 215,310" stroke-width="1" opacity="0.6"/>
+          </g>
+
+          <!-- Подписи -->
+          <text class="lbl" x="190" y="25" text-anchor="middle">Cerebrum</text>
+          <text class="lbl" x="140" y="105">Plexus cervicalis</text>
+          <text class="lbl" x="240" y="135">Plexus brachialis</text>
+          <text class="lbl" x="310" y="250">N. radialis</text>
+          <text class="lbl" x="40" y="250">N. medianus</text>
+          <text class="lbl" x="220" y="340">Plexus lumbalis</text>
+          <text class="lbl" x="110" y="470">N. ischiadicus</text>
+          <text class="lbl" x="245" y="470">N. tibialis</text>
+          <text class="lbl" x="150" y="250">Truncus sympathicus</text>
+
+          <text x="190" y="610" text-anchor="middle" font-family="EB Garamond,serif" font-style="italic" font-size="10" fill="#3a2a1a" opacity="0.7">— Systema nervosum —</text>
         </svg>
-        <div class="cap">— Fig. IV. Systema nervosum —</div>
+        <div class="cap">— Fig. IV. Systema nervosum humanum —</div>
       </div>
       <div class="info" id="info-s3">
         <span class="cat">Периферическая НС</span>
         <h3>Выберите нерв</h3>
         <p class="lat">Nervi peripherici</p>
-        <p>Слева — схема нервной системы. Нажмите на нерв или сплетение, чтобы узнать его происхождение, иннервацию и симптомы поражения.</p>
+        <p>Слева — схема нервной системы в силуэте человека. Нажмите на нерв или сплетение, чтобы узнать его происхождение, иннервацию и симптомы поражения.</p>
         <div class="hint">12 пар черепных + спинномозговые + вегетативная</div>
         <div class="chips" id="chips-s3"></div>
       </div>
@@ -501,9 +798,10 @@ const brainData = {
 const spineData = {
   C:{t:"Шейные сегменты",lat:"C1–C8",cat:"Шейное утолщение",d:"Иннервация шеи, диафрагмы и верхней конечности. C5–T1 образуют плечевое сплетение.",f:["C3–C5 — диафрагма (n. phrenicus)","C5–C6 — сгибание плеча/локтя","C6–C7 — разгибание, кисть","C8–T1 — мелкие мышцы кисти"],c:"Поражение выше C5 → нарушение дыхания. Рефлекс: бицепс (C5–6), надкостнично-лучевой (C5–6), трицепс (C7–8).",fact:"Диафрагмальный нерв (C3–C5) — «дыхательный кабель». Его повреждение → остановка дыхания."},
   T:{t:"Грудные сегменты",lat:"T1–T12",cat:"Грудной отдел",d:"Иннервация межрёберных мышц и передней стенки живота. Симпатические центры T1–L2.",f:["T1 — мелкие мышцы кисти","T2–T6 — межрёберные, сердце","T7–T12 — мышцы живота","Сидеро-спинальный центр (C8–T2)"],c:"Поражение → парез мышц туловища. Рефлексы: брюшные (T7–12), cremasteric (T12–L1).",fact:"Межрёберные нервы (T1–T11) — единственные спинномозговые нервы, не образующие сплетений."},
-  L:{t:"Поясничные сегменты",lat:"L1–L5",cat:"Поясничное утолщение",d:"Нижняя конечность. Поясничное и крестцовое сплетения.",f:["L2–L4 — сгибание бедра, колено","L4–L5 — тыльное сгибание стопы","L5–S1 — подошвенное сгибание","Рефлекс: коленный (L2–4), ахиллов (S1–2)"],c:"Радикулопатия L5 → «повисшая стопа». Конский хвост (L1–L2 вниз).",fact:"Коленный рефлекс (L2–L4) — самый простой моно синаптический рефлекс: удар по связке → растяжение мышцы → сокращение."},
+  L:{t:"Поясничные сегменты",lat:"L1–L5",cat:"Поясничное утолщение",d:"Нижняя конечность. Поясничное и крестцовое сплетения.",f:["L2–L4 — сгибание бедра, колено","L4–L5 — тыльное сгибание стопы","L5–S1 — подошвенное сгибание","Рефлекс: коленный (L2–4), ахиллов (S1–2)"],c:"Радикулопатия L5 → «повисшая стопа». Конский хвост (L1–L2 вниз).",fact:"Коленный рефлекс (L2–L4) — самый простой моносинаптический рефлекс: удар по связке → растяжение мышцы → сокращение."},
   S:{t:"Крестцовые сегменты",lat:"S1–S5",cat:"Крестцовое утолщение",d:"Тазовые органы, нижняя конечность. Парасимпатические центры S2–S4.",f:["S2–S4 — мочевой пузырь, дефекация, эрекция","S1–S2 — ахиллов рефлекс, стопа","Седалищный нерв (L4–S3)"],c:"Поражение S2–4 → нейрогенный мочевой пузырь, импотенция. Люмбальная пункция — L3–4/L4–5.",fact:"Парасимпатические центры S2–S4 управляют эрекцией. Повреждение → импотенция."},
-  Co:{t:"Копчиковый сегмент",lat:"Co1",cat:"Конус",d:"Минимальная иннервация, зона промежности (анальная область).",f:["Кожица промежности","Сфинктер ануса (частично)"],c:"Конус (conus medullaris) на уровне L1–L2.",fact:"Конский хвост (cauda equina) — это корешки L2–Co1, свисающие ниже конца спинного мозга."}
+  Co:{t:"Копчиковый сегмент",lat:"Co1",cat:"Конус",d:"Минимальная иннервация, зона промежности (анальная область).",f:["Кожица промежности","Сфинктер ануса (частично)"],c:"Конус (conus medullaris) на уровне L1–L2.",fact:"Конский хвост (cauda equina) — это корешки L2–Co1, свисающие ниже конца спинного мозга."},
+  gray:{t:"Серое вещество (бабочка)",lat:"Substantia grisea",cat:"Поперечный срез",d:"На поперечном срезе спинного мозга серое вещество имеет форму бабочки или буквы H. Состоит из тел нейронов и дендритов.",f:["Передние рога — α- и γ-мотонейроны (двигательные)","Задние рога — вставочные нейроны (чувствительные)","Боковые рога (T1–L2, S2–S4) — вегетативные нейроны","Центральный канал — заполнен ликвором"],c:"Поражение передних рогов → вялый паралич (полиомиелит). Поражение задних рогов → выпадение чувствительности на уровне сегмента.",fact:"В передних рогах находятся гигантские мотонейроны Беца — одни из крупнейших клеток организма (до 120 мкм)."}
 };
 
 const nerveData = {
@@ -514,7 +812,7 @@ const nerveData = {
   lumbar:{t:"Поясничное сплетение",lat:"Plexus lumbalis",cat:"Нижняя конечность",d:"L1–L4. Бедро, передняя поверхность.",f:["Бедренный (L2–4) — сгибатели бедра, колено","Запирательный (L2–4) — приводящие","Латеральный кожный бедра"],c:"Поражение бедренного → слабость разгибания колена, выпадение коленного рефлекса.",fact:"Бедренный нерв — самый крупный в поясничном сплетении. Его блокада используется при операциях на колене."},
   sciatic:{t:"Седалищный нерв",lat:"N. ischiadicus",cat:"Крестцовое сплетение",d:"L4–S3. Крупнейший нерв тела. Задняя поверхность бедра.",f:["Разгибатели бедра, сгибатели голени","Делится на большеберцовый и малоберцовый"],c:"Ишиас — боль по задней поверхности ноги.",fact:"Седалищный нерв — толщиной до 2 см. Его раздражение вызывает ишиас — «прострел» в ногу."},
   tibial:{t:"Большеберцовый нерв",lat:"N. tibialis",cat:"Крестцовое сплетение",d:"Ветвь седалищного. Задняя группа голени, стопа.",f:["Подошвенное сгибание","Мышцы стопы, чувств. подошвы"],c:"Поражение → невозможность встать на носки, выпадение ахиллова рефлекса.",fact:"Ахиллов рефлекс (S1–S2) — проверка целостности большеберцового нерва."},
-  autonomic:{t:"Вегетативная НС",lat:"Systema nervosum autonomicum",cat:"Автономная",d:"Симпатика (грудно-поясничная) и парасимпатика (черепно-крестцовая). Управление внутренними органами.",f:["Симпатика: «бей или беги» (T1–L2)","Парасимпатика: «отдых и пищеварение» (X, S2–4)","Солнечное сплетение, узлы"],c:"Синдром Горнера (симпатика шеи), диабетическая нейропатия.",fact:"Солнечное сплетение (plexus coeliacus) — «мозг живота». Удар в него → остановка дыхания."}
+  autonomic:{t:"Вегетативная НС",lat:"Systema nervosum autonomicum",cat:"Автономная",d:"Симпатика (грудно-поясничная) и парасимпатика (черепно-крестцовая). Управление внутренними органами.",f:["Симпатика: «бей или беги» (T1–L2)","Парасимпатика: «отдых и пищеварение» (X, S2–S4)","Солнечное сплетение, узлы"],c:"Синдром Горнера (симпатика шеи), диабетическая нейропатия.",fact:"Солнечное сплетение (plexus coeliacus) — «мозг живота». Удар в него → остановка дыхания."}
 };
 
 const signalSteps = [
@@ -550,13 +848,6 @@ function renderInfo(el,data){
     <p style="color:var(--parch-dim)">${data.c}</p>
     ${data.fact?`<div class="factbox" style="margin-top:14px;background:linear-gradient(135deg,rgba(139,26,26,0.12),rgba(201,162,75,0.12));border:1px solid var(--panel-line);border-radius:2px;padding:14px;font-size:.92rem;color:var(--parch-dim)"><b style="color:var(--gold)">Знаете ли вы:</b> ${data.fact}</div>`:''}`;
 }
-function selectZone(map,data,key){
-  const el=document.getElementById(data);
-  renderInfo(el,map[key]);
-  document.querySelectorAll(`[data-${data.replace('info-','').replace('s1','brain').replace('s2','spine').replace('s3','nerve')}]`).forEach(z=>z.classList.remove('on'));
-  const z=document.querySelector(`[data-brain="${key}"],[data-spine="${key}"],[data-nerve="${key}"]`);
-  if(z)z.classList.add('on');
-}
 
 document.querySelectorAll('[data-brain]').forEach(z=>{
   z.addEventListener('click',()=>{
@@ -566,6 +857,15 @@ document.querySelectorAll('[data-brain]').forEach(z=>{
     document.querySelectorAll('#s1 [data-brain]').forEach(x=>x.classList.remove('on'));
     document.querySelectorAll('#s1 [data-brain="'+k+'"]').forEach(x=>x.classList.add('on'));
     document.querySelectorAll('#chips-s1 .chip').forEach(c=>c.classList.toggle('on',c.dataset.k===k));
+  });
+});
+document.querySelectorAll('[data-spine]').forEach(z=>{
+  z.addEventListener('click',()=>{
+    const k=z.dataset.spine; if(!spineData[k])return;
+    renderInfo(document.getElementById('info-s2'),spineData[k]);
+    document.querySelectorAll('[data-spine]').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('[data-spine="'+k+'"]').forEach(x=>x.classList.add('on'));
+    document.querySelectorAll('#chips-s2 .chip').forEach(c=>c.classList.toggle('on',c.dataset.k===k));
   });
 });
 document.querySelectorAll('[data-nerve]').forEach(z=>{
