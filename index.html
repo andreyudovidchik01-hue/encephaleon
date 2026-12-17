@@ -11,120 +11,114 @@
   --ink:#0c0b09; --ink2:#15130f; --panel:#1c1914; --panel-line:#3a332a;
   --parch:#d9c9a3; --parch-dim:#b8a87f; --cream:#e8dcc0;
   --sepia:#3a2a1a; --blood:#8b1a1a; --blood-bright:#c0392b; --gold:#c9a24b;
-  --blue:#3b82f6; --green:#10b981; --orange:#f59e0b; --purple:#8b5cf6; --pink:#ec4899;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:'EB Garamond',serif;background:var(--ink);color:var(--cream);line-height:1.6;overflow-x:hidden;position:relative}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9998;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");mix-blend-mode:overlay}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9997;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,0.7) 100%)}
 h1,h2,h3,.goth{font-family:'Cormorant Garamond',serif}
 .goth{font-family:'UnifrakturMaguntia',serif}
 
-header{position:sticky;top:0;z-index:100;background:linear-gradient(180deg,rgba(12,11,9,0.97),rgba(12,11,9,0.85));border-bottom:1px solid var(--panel-line);backdrop-filter:blur(6px)}
-.nav{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{font-family:'UnifrakturMaguntia',serif;font-size:1.7rem;color:var(--parch);letter-spacing:1px;cursor:pointer;text-shadow:0 0 18px rgba(201,162,75,0.25)}
-.brand small{font-family:'EB Garamond',serif;font-size:0.7rem;letter-spacing:3px;color:var(--gold);display:block;text-transform:uppercase}
-.menu{display:flex;gap:6px;flex-wrap:wrap}
-.menu button{background:transparent;border:1px solid var(--panel-line);color:var(--parch-dim);font-family:'Cormorant Garamond',serif;font-size:1rem;padding:7px 16px;border-radius:2px;cursor:pointer;transition:.25s;letter-spacing:.5px}
+header{position:sticky;top:0;z-index:100;background:linear-gradient(180deg,rgba(12,11,9,0.97),rgba(12,11,9,0.9));border-bottom:1px solid var(--panel-line);backdrop-filter:blur(6px)}
+.nav{max-width:1200px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font-family:'UnifrakturMaguntia',serif;font-size:1.5rem;color:var(--parch);letter-spacing:1px;cursor:pointer;text-shadow:0 0 18px rgba(201,162,75,0.25);line-height:1.1}
+.brand small{font-family:'EB Garamond',serif;font-size:0.62rem;letter-spacing:2.5px;color:var(--gold);display:block;text-transform:uppercase}
+.menu{display:flex;gap:5px;flex-wrap:wrap}
+.menu button{background:transparent;border:1px solid var(--panel-line);color:var(--parch-dim);font-family:'Cormorant Garamond',serif;font-size:.95rem;padding:6px 12px;border-radius:2px;cursor:pointer;transition:.25s;letter-spacing:.3px}
 .menu button:hover{border-color:var(--gold);color:var(--cream)}
 .menu button.active{background:var(--blood);border-color:var(--blood);color:#fff;box-shadow:0 0 16px rgba(139,26,26,0.5)}
 
-.page{display:none;max-width:1200px;margin:0 auto;padding:36px 24px 80px;animation:fade .5s}
+.page{display:none;max-width:1200px;margin:0 auto;padding:28px 16px 70px;animation:fade .5s}
 .page.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-.eyebrow{font-family:'EB Garamond',serif;text-transform:uppercase;letter-spacing:5px;font-size:.72rem;color:var(--gold);margin-bottom:8px}
-.big-title{font-size:clamp(2rem,5vw,3.4rem);font-weight:700;color:var(--parch);line-height:1.05;margin-bottom:14px}
+.eyebrow{font-family:'EB Garamond',serif;text-transform:uppercase;letter-spacing:4px;font-size:.68rem;color:var(--gold);margin-bottom:6px}
+.big-title{font-size:clamp(1.8rem,6vw,3.4rem);font-weight:700;color:var(--parch);line-height:1.05;margin-bottom:12px}
 .big-title .drop{font-family:'UnifrakturMaguntia',serif;color:var(--blood-bright);font-size:1.15em}
-.lead{font-size:1.15rem;color:var(--parch-dim);max-width:680px;font-style:italic}
+.lead{font-size:clamp(.98rem,2.5vw,1.15rem);color:var(--parch-dim);max-width:680px;font-style:italic}
 
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;margin:30px 0 50px}
-.plate{background:radial-gradient(circle at 30% 20%,rgba(217,201,163,0.12),transparent 60%),var(--panel);border:1px solid var(--panel-line);border-radius:4px;padding:18px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,0.6),inset 0 0 60px rgba(0,0,0,0.5)}
-.plate::before{content:"";position:absolute;inset:8px;border:1px solid rgba(201,162,75,0.25);border-radius:2px;pointer-events:none}
-.plate .cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-style:italic;color:var(--gold);font-size:.85rem;letter-spacing:1px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;margin:24px 0 42px}
+.plate{background:radial-gradient(circle at 30% 20%,rgba(217,201,163,0.12),transparent 60%),var(--panel);border:1px solid var(--panel-line);border-radius:4px;padding:12px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,0.6),inset 0 0 60px rgba(0,0,0,0.5)}
+.plate::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,75,0.25);border-radius:2px;pointer-events:none}
+.plate .cap{position:relative;text-align:center;font-style:italic;color:var(--gold);font-size:.8rem;letter-spacing:1px;margin-top:8px}
 .plate svg,.plate img{width:100%;height:auto;display:block}
 
-.sec-head{display:flex;align-items:baseline;gap:14px;margin:46px 0 22px;border-bottom:1px solid var(--panel-line);padding-bottom:10px}
-.sec-head h2{font-size:1.9rem;color:var(--parch)}
-.sec-head span{font-family:'UnifrakturMaguntia',serif;color:var(--gold);font-size:1.4rem}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:38px 0 18px;border-bottom:1px solid var(--panel-line);padding-bottom:8px}
+.sec-head h2{font-size:clamp(1.4rem,4vw,1.9rem);color:var(--parch)}
+.sec-head span{font-family:'UnifrakturMaguntia',serif;color:var(--gold);font-size:1.3rem}
 
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
-.fact{background:var(--panel);border:1px solid var(--panel-line);border-left:3px solid var(--blood);padding:24px;border-radius:2px;transition:.25s}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.fact{background:var(--panel);border:1px solid var(--panel-line);border-left:3px solid var(--blood);padding:20px;border-radius:2px;transition:.25s}
 .fact:hover{transform:translateY(-3px);border-left-color:var(--gold);box-shadow:0 12px 30px rgba(0,0,0,0.5)}
-.fact .num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:12px}
+.fact .num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:10px}
 .fact .num b{color:var(--blood-bright)}
-.fact p{color:var(--parch-dim);font-size:1rem;line-height:1.7;margin-bottom:10px}
-.fact .src{font-style:italic;font-size:.82rem;color:var(--parch-dim);opacity:.7;border-top:1px solid var(--panel-line);padding-top:8px;margin-top:12px}
+.fact p{color:var(--parch-dim);font-size:.98rem;line-height:1.65;margin-bottom:8px}
+.fact .src{font-style:italic;font-size:.78rem;color:var(--parch-dim);opacity:.7;border-top:1px solid var(--panel-line);padding-top:8px;margin-top:10px}
 
-.timeline{position:relative;padding-left:30px;border-left:1px solid var(--panel-line)}
-.tl-item{position:relative;padding:0 0 26px 22px}
-.tl-item::before{content:"";position:absolute;left:-36px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--ink);border:2px solid var(--blood-bright);box-shadow:0 0 10px rgba(192,57,43,0.6)}
-.tl-year{font-family:'UnifrakturMaguntia',serif;color:var(--gold);font-size:1.25rem}
-.tl-item h3{color:var(--cream);font-size:1.2rem;margin:2px 0}
-.tl-item p{color:var(--parch-dim);font-size:.95rem}
+.timeline{position:relative;padding-left:26px;border-left:1px solid var(--panel-line)}
+.tl-item{position:relative;padding:0 0 22px 18px}
+.tl-item::before{content:"";position:absolute;left:-32px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--ink);border:2px solid var(--blood-bright);box-shadow:0 0 10px rgba(192,57,43,0.6)}
+.tl-year{font-family:'UnifrakturMaguntia',serif;color:var(--gold);font-size:1.2rem}
+.tl-item h3{color:var(--cream);font-size:1.1rem;margin:2px 0}
+.tl-item p{color:var(--parch-dim);font-size:.92rem}
 
-.stages{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px}
-.stage-btn{background:var(--panel);border:1px solid var(--panel-line);color:var(--parch-dim);padding:12px 18px;border-radius:2px;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:1.05rem;transition:.25s;display:flex;align-items:center;gap:8px}
-.stage-btn .st{font-family:'UnifrakturMaguntia',serif;color:var(--gold);font-size:1.2rem}
+.stages{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 22px}
+.stage-btn{background:var(--panel);border:1px solid var(--panel-line);color:var(--parch-dim);padding:10px 14px;border-radius:2px;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:1rem;transition:.25s;display:flex;align-items:center;gap:7px}
+.stage-btn .st{font-family:'UnifrakturMaguntia',serif;color:var(--gold);font-size:1.1rem}
 .stage-btn:hover{border-color:var(--gold);color:var(--cream)}
 .stage-btn.active{background:var(--blood);border-color:var(--blood);color:#fff}
 .stage-btn.active .st{color:#fff}
 .stage{display:none}
 .stage.active{display:block;animation:fade .4s}
 
-.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-@media(max-width:880px){.split{grid-template-columns:1fr}.hero{grid-template-columns:1fr}}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
 
-.info{background:var(--panel);border:1px solid var(--panel-line);border-radius:3px;padding:26px;min-height:340px;position:relative;max-height:700px;overflow-y:auto}
+.info{background:var(--panel);border:1px solid var(--panel-line);border-radius:3px;padding:20px;min-height:300px;position:relative;max-height:700px;overflow-y:auto}
 .info::-webkit-scrollbar{width:6px}
 .info::-webkit-scrollbar-thumb{background:var(--panel-line);border-radius:3px}
-.info .cat{display:inline-block;font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--gold);border:1px solid var(--panel-line);padding:4px 10px;border-radius:20px;margin-bottom:12px}
-.info h3{font-size:1.7rem;color:var(--parch);margin-bottom:4px}
-.info .lat{font-style:italic;color:var(--blood-bright);font-size:1rem;margin-bottom:14px}
-.info p{color:var(--cream);font-size:1.02rem;margin-bottom:14px;line-height:1.7}
-.info .ft{font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;font-size:.82rem;margin:16px 0 8px;border-bottom:1px solid var(--panel-line);padding-bottom:4px}
+.info .cat{display:inline-block;font-size:.66rem;text-transform:uppercase;letter-spacing:2px;color:var(--gold);border:1px solid var(--panel-line);padding:3px 9px;border-radius:20px;margin-bottom:10px}
+.info h3{font-size:clamp(1.3rem,4vw,1.7rem);color:var(--parch);margin-bottom:4px}
+.info .lat{font-style:italic;color:var(--blood-bright);font-size:.95rem;margin-bottom:12px}
+.info p{color:var(--cream);font-size:.98rem;margin-bottom:12px;line-height:1.65}
+.info .ft{font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;font-size:.76rem;margin:14px 0 7px;border-bottom:1px solid var(--panel-line);padding-bottom:4px}
 .info ul{list-style:none;padding:0}
-.info ul li{padding:5px 0 5px 22px;position:relative;color:var(--parch-dim);font-size:.97rem;border-bottom:1px dashed rgba(58,51,42,0.5);line-height:1.6}
+.info ul li{padding:5px 0 5px 20px;position:relative;color:var(--parch-dim);font-size:.93rem;border-bottom:1px dashed rgba(58,51,42,0.5);line-height:1.55}
 .info ul li:last-child{border-bottom:none}
-.info ul li::before{content:"❦";position:absolute;left:0;color:var(--blood-bright);font-size:.8rem;top:7px}
-.hint{margin-top:14px;font-style:italic;color:var(--parch-dim);font-size:.85rem;opacity:.7}
+.info ul li::before{content:"❦";position:absolute;left:0;color:var(--blood-bright);font-size:.78rem;top:7px}
+.hint{margin-top:12px;font-style:italic;color:var(--parch-dim);font-size:.82rem;opacity:.7}
 
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
-.chip{background:transparent;border:1px solid var(--panel-line);color:var(--parch-dim);padding:5px 12px;border-radius:20px;font-size:.85rem;cursor:pointer;transition:.2s;font-family:'EB Garamond',serif;display:inline-flex;align-items:center;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{background:transparent;border:1px solid var(--panel-line);color:var(--parch-dim);padding:5px 10px;border-radius:20px;font-size:.82rem;cursor:pointer;transition:.2s;font-family:'EB Garamond',serif;display:inline-flex;align-items:center;gap:5px}
 .chip:hover{border-color:var(--gold);color:var(--cream)}
 .chip.on{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
-.chip .n{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--blood);color:#fff;font-size:.7rem;font-family:'Cormorant Garamond',serif;font-weight:700;flex-shrink:0}
+.chip .n{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--blood);color:#fff;font-size:.68rem;font-family:'Cormorant Garamond',serif;font-weight:700;flex-shrink:0}
 .chip.on .n{background:var(--ink);color:var(--gold)}
 
-/* Переключатель */
-.view-toggle{display:flex;gap:6px;margin-bottom:12px}
-.view-toggle button{flex:1;background:var(--panel);border:1px solid var(--panel-line);color:var(--parch-dim);padding:8px 12px;border-radius:2px;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:1rem;transition:.2s}
+.view-toggle{display:flex;gap:6px;margin-bottom:10px}
+.view-toggle button{flex:1;background:var(--panel);border:1px solid var(--panel-line);color:var(--parch-dim);padding:8px 10px;border-radius:2px;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:.95rem;transition:.2s}
 .view-toggle button:hover{border-color:var(--gold);color:var(--cream)}
 .view-toggle button.active{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:600}
 
-/* Контейнер схемы */
 .scheme-wrap{position:relative;width:100%;background:#12100d;border-radius:2px;overflow:hidden;border:1px solid var(--panel-line)}
 .scheme-wrap svg{display:block;width:100%;height:auto}
 .scheme-wrap.photo-layer{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .35s;background:#000;display:flex;align-items:center;justify-content:center;z-index:5}
 .scheme-wrap.photo-layer.show{opacity:1;pointer-events:auto}
 .scheme-wrap.photo-layer img{max-width:100%;max-height:100%;object-fit:contain}
-.scheme-wrap.photo-layer .fallback{color:var(--parch-dim);font-style:italic;padding:24px;text-align:center}
+.scheme-wrap.photo-layer .fallback{color:var(--parch-dim);font-style:italic;padding:20px;text-align:center}
 
-/* Хотспоты в стиле референса: белая точка + плашка */
-.hs{cursor:pointer}
-.hs .dot{fill:#fff;stroke:rgba(0,0,0,0.5);stroke-width:1.5;transition:.2s}
-.hs .halo{fill:none;stroke:#fff;stroke-width:1;opacity:.5;animation:pulse 2s infinite;transform-box:fill-box;transform-origin:center}
-.hs:hover .dot,.hs.on .dot{fill:var(--gold);stroke:var(--ink)}
-.hs .tip{opacity:0;transition:.2s;pointer-events:none}
-.hs:hover .tip,.hs.on .tip{opacity:1}
-.hs .tip rect{fill:rgba(12,11,9,0.96);stroke:var(--gold);stroke-width:1;rx:4}
-.hs .tip text{fill:var(--parch);font-family:'Cormorant Garamond',serif;font-size:12px;font-weight:600}
-@keyframes pulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(2);opacity:0}}
+/* Красные точки с номерами и подписями */
+.hs{position:absolute;width:28px;height:28px;border-radius:50%;background:rgba(192,57,43,0.35);border:2px solid var(--blood-bright);cursor:pointer;transition:.25s;transform:translate(-50%,-50%);z-index:10;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:.76rem;color:#fff;text-shadow:0 1px 2px #000;touch-action:manipulation}
+.hs::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--blood-bright);opacity:.5;animation:pulse 2s infinite;pointer-events:none}
+.hs:hover{background:rgba(192,57,43,0.85);transform:translate(-50%,-50%) scale(1.2)}
+.hs.on{background:var(--gold);border-color:var(--gold);color:var(--ink);box-shadow:0 0 18px rgba(201,162,75,0.6)}
+.hs .lbl{position:absolute;left:32px;top:50%;transform:translateY(-50%);white-space:nowrap;background:rgba(12,11,9,0.94);border:1px solid var(--gold);padding:3px 8px;border-radius:3px;font-size:.72rem;color:var(--parch);opacity:0;pointer-events:none;transition:.2s;box-shadow:0 4px 12px rgba(0,0,0,0.5)}
+.hs:hover .lbl,.hs.on .lbl{opacity:1}
+.hs .lbl.left{left:auto;right:32px}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.55);opacity:0}}
 
 /* Signal */
-.signal-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start}
-@media(max-width:880px){.signal-wrap{grid-template-columns:1fr}}
+.signal-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start}
 .signal-svg .flow{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-dasharray:8 8;opacity:.3;stroke-linecap:round}
 .signal-svg .flow.lit{opacity:1;stroke:var(--blood-bright);stroke-width:3.5;filter:drop-shadow(0 0 6px rgba(192,57,43,0.8));animation:dash 1s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-16}}
@@ -136,27 +130,57 @@ header{position:sticky;top:0;z-index:100;background:linear-gradient(180deg,rgba(
 .signal-svg .arrow{fill:var(--gold);opacity:.5}
 .signal-svg .arrow.lit{fill:var(--blood-bright);opacity:1}
 
-.step-list{display:flex;flex-direction:column;gap:6px;margin-top:12px}
-.step-list button{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--panel-line);color:var(--parch-dim);padding:8px 12px;border-radius:2px;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:.95rem;text-align:left;transition:.2s}
+.step-list{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.step-list button{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--panel-line);color:var(--parch-dim);padding:8px 10px;border-radius:2px;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:.9rem;text-align:left;transition:.2s}
 .step-list button:hover{border-color:var(--gold);color:var(--cream)}
 .step-list button.active{background:var(--blood);border-color:var(--blood);color:#fff}
-.step-list .sn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:700;font-size:.75rem;flex-shrink:0}
+.step-list .sn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:700;font-size:.72rem;flex-shrink:0}
 .step-list button.active .sn{background:#fff;color:var(--blood)}
 
-.step-controls{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.step-controls button{background:var(--panel);border:1px solid var(--panel-line);color:var(--cream);padding:9px 16px;border-radius:2px;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:1rem;transition:.2s}
+.step-controls{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.step-controls button{background:var(--panel);border:1px solid var(--panel-line);color:var(--cream);padding:8px 14px;border-radius:2px;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:.95rem;transition:.2s}
 .step-controls button:hover{border-color:var(--gold)}
 .step-controls button:disabled{opacity:.3;cursor:not-allowed}
-.step-box{background:var(--ink2);border:1px solid var(--panel-line);border-left:3px solid var(--gold);padding:16px;margin-top:14px;border-radius:2px;min-height:110px}
-.step-box .sn{font-family:'UnifrakturMaguntia',serif;color:var(--gold);font-size:1.3rem}
-.step-box h4{color:var(--parch);font-size:1.25rem;margin:2px 0 6px}
-.step-box p{color:var(--cream);font-size:.98rem}
-.progress{height:4px;background:var(--panel-line);border-radius:2px;margin-top:12px;overflow:hidden}
+.step-box{background:var(--ink2);border:1px solid var(--panel-line);border-left:3px solid var(--gold);padding:14px;margin-top:12px;border-radius:2px;min-height:100px}
+.step-box .sn{font-family:'UnifrakturMaguntia',serif;color:var(--gold);font-size:1.15rem}
+.step-box h4{color:var(--parch);font-size:1.15rem;margin:2px 0 5px}
+.step-box p{color:var(--cream);font-size:.94rem}
+.progress{height:4px;background:var(--panel-line);border-radius:2px;margin-top:10px;overflow:hidden}
 .progress .bar{height:100%;background:var(--blood-bright);width:0;transition:width .3s}
 
-footer{border-top:1px solid var(--panel-line);margin-top:40px;padding:30px 24px;text-align:center;color:var(--parch-dim);font-size:.85rem}
-footer .goth{font-size:1.3rem;color:var(--gold);display:block;margin-bottom:6px}
-.srcs{max-width:900px;margin:8px auto 0;font-size:.78rem;opacity:.7;font-style:italic}
+footer{border-top:1px solid var(--panel-line);margin-top:36px;padding:26px 16px;text-align:center;color:var(--parch-dim);font-size:.82rem}
+footer .goth{font-size:1.2rem;color:var(--gold);display:block;margin-bottom:5px}
+.srcs{max-width:900px;margin:6px auto 0;font-size:.74rem;opacity:.7;font-style:italic}
+
+/* ===== АДАПТИВ ===== */
+@media(max-width:880px){
+  .split,.signal-wrap,.hero{grid-template-columns:1fr}
+  .info{max-height:none}
+  .scheme-wrap{border-radius:3px}
+}
+@media(max-width:600px){
+  .nav{padding:10px 12px}
+  .brand{font-size:1.3rem}
+  .menu button{font-size:.86rem;padding:5px 9px}
+  .page{padding:20px 12px 60px}
+  .plate{padding:8px}
+  .stages{gap:5px}
+  .stage-btn{flex:1 1 auto;justify-content:center;padding:9px 10px;font-size:.92rem}
+  .hs{width:26px;height:26px;font-size:.72rem}
+  .hs .lbl{font-size:.68rem;padding:2px 6px}
+  .facts{grid-template-columns:1fr}
+  .legend{grid-template-columns:1fr 1fr !important}
+  .legend .chip{font-size:.78rem;padding:4px 7px}
+  .chip .n{width:16px;height:16px;font-size:.64rem}
+  .step-controls button{flex:1 1 auto;justify-content:center}
+  .step-list button{font-size:.86rem}
+  .info{padding:16px}
+  .signal-svg .ntxt{font-size:10px}
+}
+@media(hover:none){
+  .hs .lbl{opacity:0}
+  .hs.on .lbl{opacity:1}
+}
 </style>
 </head>
 <body>
@@ -182,28 +206,18 @@ footer .goth{font-size:1.3rem;color:var(--gold);display:block;margin-bottom:6px}
   <div class="hero">
     <div class="plate">
       <div class="scheme-wrap">
-        <!-- Мини-превью мозга в стиле референса -->
         <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <radialGradient id="bgHome" cx="50%" cy="40%"><stop offset="0%" stop-color="#1c1914"/><stop offset="100%" stop-color="#0c0b09"/></radialGradient>
-            <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
           </defs>
           <rect width="420" height="360" fill="url(#bgHome)"/>
-          <!-- Силуэт мозга (латеральная поверхность, вид слева) -->
           <g transform="translate(10,10)">
-            <!-- Лобная доля (синяя) -->
             <path d="M200 60 C140 60 95 85 85 130 C80 155 95 170 120 175 C150 180 175 170 200 160 Z" fill="#1d4ed8" opacity="0.85" stroke="#93c5fd" stroke-width="1.5"/>
-            <!-- Теменная (зелёная) -->
             <path d="M200 60 C255 60 305 85 315 130 C320 155 305 175 280 180 C250 185 220 170 200 160 Z" fill="#0f766e" opacity="0.85" stroke="#5eead4" stroke-width="1.5"/>
-            <!-- Височная (оранжевая) -->
             <path d="M95 180 C130 175 170 180 195 205 C210 225 200 255 170 260 C135 265 100 245 90 215 Z" fill="#b45309" opacity="0.85" stroke="#fcd34d" stroke-width="1.5"/>
-            <!-- Затылочная (фиолетовая) -->
             <path d="M315 155 C330 195 325 235 295 260 C265 250 255 210 270 180 Z" fill="#6d28d9" opacity="0.85" stroke="#c4b5fd" stroke-width="1.5"/>
-            <!-- Мозжечок (розовый) -->
             <path d="M230 260 C260 240 300 250 305 280 C300 305 260 315 230 300 C218 285 218 270 230 260 Z" fill="#9d174d" opacity="0.85" stroke="#f9a8d4" stroke-width="1.5"/>
-            <!-- Ствол (бирюзовый) -->
             <path d="M190 255 L220 255 L215 320 L195 320 Z" fill="#0d9488" opacity="0.85" stroke="#99f6e4" stroke-width="1.5"/>
-            <!-- Борозды -->
             <path d="M200 60 C205 100 200 130 200 160" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
             <path d="M120 175 C160 170 180 165 200 160" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.2"/>
           </g>
@@ -214,45 +228,21 @@ footer .goth{font-size:1.3rem;color:var(--gold);display:block;margin-bottom:6px}
     </div>
     <div>
       <div class="eyebrow">Quid est cerebrum?</div>
-      <h2 style="font-size:2rem;color:var(--parch);margin-bottom:14px">Мозг — дирижёр тела</h2>
-      <p style="color:var(--cream);font-size:1.08rem;margin-bottom:14px">Головной мозг массой всего <b style="color:var(--gold)">~1,4 кг</b> содержит около <b style="color:var(--blood-bright)">86 миллиардов нейронов</b> и столько же глиальных клеток. Он потребляет <b style="color:var(--gold)">20% всей энергии тела</b>, хотя составляет лишь 2% его массы.</p>
-      <p style="color:var(--parch-dim);font-size:1.02rem;margin-bottom:18px">Нажмите на любую структуру на схеме слева — и откройте её анатомию, функции, кровоснабжение и клинические синдромы.</p>
+      <h2 style="font-size:clamp(1.5rem,4vw,2rem);color:var(--parch);margin-bottom:12px">Мозг — дирижёр тела</h2>
+      <p style="color:var(--cream);font-size:1rem;margin-bottom:12px">Головной мозг массой всего <b style="color:var(--gold)">~1,4 кг</b> содержит около <b style="color:var(--blood-bright)">86 миллиардов нейронов</b> и столько же глиальных клеток. Он потребляет <b style="color:var(--gold)">20% всей энергии тела</b>, хотя составляет лишь 2% его массы.</p>
+      <p style="color:var(--parch-dim);font-size:.98rem;margin-bottom:16px">Нажмите на любую структуру на схеме слева — и откройте её анатомию, функции, кровоснабжение и клинические синдромы.</p>
       <button class="stage-btn active" style="display:inline-flex" onclick="go('interactive')">Открыть интерактив →</button>
     </div>
   </div>
 
   <div class="sec-head"><span>❦</span><h2>Анатомические факты</h2></div>
   <div class="facts">
-    <div class="fact">
-      <div class="num"><b>86</b> млрд</div>
-      <p>В головном мозге человека насчитывается около 86 миллиардов нейронов (Neurona) и сопоставимое число глиальных клеток (астроцитов, олигодендроцитов, микроглии). Каждый нейрон образует до 10 000 синапсов (synapses), создавая сеть из более чем 100 триллионов связей. При этом около 69 млрд нейронов (почти 80%) сосредоточено в компактном мозжечке (cerebellum).</p>
-      <div class="src">Herculano-Houzel, 2009 · Атлас Синельникова</div>
-    </div>
-    <div class="fact">
-      <div class="num"><b>20</b>%</div>
-      <p>Составляя всего 2% от массы тела (~1350 г), головной мозг потребляет до 20% всего кислорода и глюкозы организма. Нейроны почти не имеют запасов гликогена, поэтому критически зависят от непрерывного кровотока: прекращение перфузии на 10–15 секунд вызывает потерю сознания, а через 4–6 минут начинается необратимая гибель клеток коры.</p>
-      <div class="src">Raichle &amp; Gusnard, 2002 · Физиология Гайтона</div>
-    </div>
-    <div class="fact">
-      <div class="num"><b>120</b> м/с</div>
-      <p>Скорость проведения импульса по толстым миелинизированным волокнам типа Aα (fibrae myelinatae) достигает 70–120 м/с за счёт сальтаторного (скачкообразного) проведения между перехватами Ранвье (nodi Ranvieri). В безмиелиновых болевых C-волокнах сигнал идёт непрерывно и медленно — всего 0,5–2 м/с.</p>
-      <div class="src">Гайтон, Холл · Медицинская физиология</div>
-    </div>
-    <div class="fact">
-      <div class="num"><b>~45</b> см</div>
-      <p>Спинной мозг (medulla spinalis) короче позвоночного канала и заканчивается мозговым конусом (conus medullaris) на уровне L1–L2, так как в эмбриогенезе позвоночник растёт быстрее нервной трубки. Нижние корешки спускаются пучком, образуя «конский хвост» (cauda equina). Ниже L2 безопасно выполняют люмбальную пункцию.</p>
-      <div class="src">Синельников · Атлас анатомии человека</div>
-    </div>
-    <div class="fact">
-      <div class="num"><b>12</b> + 31</div>
-      <p>Периферическая нервная система включает 12 пар черепных нервов (nervi craniales), отходящих от головного мозга, и 31 пару спинномозговых нервов (nervi spinales: 8 шейных, 12 грудных, 5 поясничных, 5 крестцовых, 1 копчиковый), формирующих соматические сплетения и вегетативные ганглии.</p>
-      <div class="src">Gray's Anatomy · Привес М.Г.</div>
-    </div>
-    <div class="fact">
-      <div class="num"><b>500</b> мл</div>
-      <p>Столько спинномозговой жидкости (liquor cerebrospinalis) вырабатывают сосудистые сплетения желудочков за сутки при общем объёме системы 130–150 мл (полное обновление 3–4 раза в день). Ликвор обеспечивает механическую защиту, снижая эффективный вес мозга в полости черепа с 1400 г до ~50 г.</p>
-      <div class="src">Netter · Atlas of Human Anatomy</div>
-    </div>
+    <div class="fact"><div class="num"><b>86</b> млрд</div><p>В головном мозге человека насчитывается около 86 миллиардов нейронов (Neurona) и сопоставимое число глиальных клеток. Каждый нейрон образует до 10 000 синапсов. Около 69 млрд нейронов (почти 80%) сосредоточено в мозжечке (cerebellum).</p><div class="src">Herculano-Houzel, 2009 · Атлас Синельникова</div></div>
+    <div class="fact"><div class="num"><b>20</b>%</div><p>Составляя всего 2% от массы тела (~1350 г), головной мозг потребляет до 20% всего кислорода и глюкозы. Прекращение перфузии на 10–15 секунд вызывает потерю сознания, через 4–6 минут начинается необратимая гибель клеток коры.</p><div class="src">Raichle &amp; Gusnard, 2002 · Физиология Гайтона</div></div>
+    <div class="fact"><div class="num"><b>120</b> м/с</div><p>Скорость проведения импульса по толстым миелинизированным волокнам типа Aα достигает 70–120 м/с за счёт сальтаторного проведения между перехватами Ранвье. В безмиелиновых C-волокнах сигнал идёт 0,5–2 м/с.</p><div class="src">Гайтон, Холл · Медицинская физиология</div></div>
+    <div class="fact"><div class="num"><b>~45</b> см</div><p>Спинной мозг короче позвоночного канала и заканчивается мозговым конусом на уровне L1–L2. Нижние корешки образуют «конский хвост» (cauda equina). Ниже L2 безопасно выполняют люмбальную пункцию.</p><div class="src">Синельников · Атлас анатомии человека</div></div>
+    <div class="fact"><div class="num"><b>12</b> + 31</div><p>Периферическая нервная система включает 12 пар черепных нервов и 31 пару спинномозговых нервов (8 шейных, 12 грудных, 5 поясничных, 5 крестцовых, 1 копчиковый).</p><div class="src">Gray's Anatomy · Привес М.Г.</div></div>
+    <div class="fact"><div class="num"><b>500</b> мл</div><p>Столько спинномозговой жидкости вырабатывают сосудистые сплетения желудочков за сутки при общем объёме 130–150 мл. Ликвор снижает эффективный вес мозга с 1400 г до ~50 г.</p><div class="src">Netter · Atlas of Human Anatomy</div></div>
   </div>
 
   <div class="sec-head"><span>❦</span><h2>Хроника открытий</h2></div>
@@ -260,9 +250,9 @@ footer .goth{font-size:1.3rem;color:var(--gold);display:block;margin-bottom:6px}
     <div class="tl-item"><div class="tl-year">1543</div><h3>Везалий, «De humani corporis fabrica»</h3><p>Первая точная анатомия на основе вскрытий; гравюры мозга, ставшие эталоном на века.</p></div>
     <div class="tl-item"><div class="tl-year">1824</div><h3>Жан-Батист Брока</h3><p>Локализовал центр речи (зона Брока) — рождение нейроанатомии функций.</p></div>
     <div class="tl-item"><div class="tl-year">1861–74</div><h3>Вернике и гомункулус</h3><p>Зона понимания речи (Вернике); позже Пенфилд построит «карту тела» на коре.</p></div>
-    <div class="tl-item"><div class="tl-year">1891</div><h3>Нейронная доктрина</h3><p>Вальдейер-Гартц и Кахаль доказали: нервная система — из отдельных клеток, а не сплошной сети (спор с Гольджи).</p></div>
+    <div class="tl-item"><div class="tl-year">1891</div><h3>Нейронная доктрина</h3><p>Вальдейер-Гартц и Кахаль доказали: нервная система — из отдельных клеток, а не сплошной сети.</p></div>
     <div class="tl-item"><div class="tl-year">1952</div><h3>Ходжкин и Хаксли</h3><p>Математическая модель потенциала действия кальмара — Нобелевская премия 1963.</p></div>
-    <div class="tl-item"><div class="tl-year">1953</div><h3>Пациент H.M. (Генри Молейсон)</h3><p>Удаление гиппокампов показало их роль в памяти — «самая важная пациентка в истории нейронауки».</p></div>
+    <div class="tl-item"><div class="tl-year">1953</div><h3>Пациент H.M. (Генри Молейсон)</h3><p>Удаление гиппокампов показало их роль в памяти.</p></div>
     <div class="tl-item"><div class="tl-year">1990-е</div><h3>ФМРТ и оптогенетика</h3><p>Неинвазивная визуализация и управление нейронами светом — новая эра атласов.</p></div>
   </div>
 </section>
@@ -271,7 +261,7 @@ footer .goth{font-size:1.3rem;color:var(--gold);display:block;margin-bottom:6px}
 <section class="page" id="interactive">
   <div class="eyebrow">Studia Interactiva</div>
   <h1 class="big-title"><span class="drop">I</span>nteractivum</h1>
-  <p class="lead">Три этапа. Точки — белые «булавки» с подписью при наведении, как на референсе. Нажмите на точку или номер в легенде — справа откроется описание.</p>
+  <p class="lead">Три этапа. Красные точки пронумерованы и привязаны к областям. Нажмите на точку или номер в легенде — справа откроется описание.</p>
 
   <div class="stages">
     <button class="stage-btn active" data-s="s1" onclick="stage('s1',this)"><span class="st">I</span> Головной мозг</button>
@@ -279,7 +269,7 @@ footer .goth{font-size:1.3rem;color:var(--gold);display:block;margin-bottom:6px}
     <button class="stage-btn" data-s="s3" onclick="stage('s3',this)"><span class="st">III</span> Нервы и узлы</button>
   </div>
 
-  <!-- ЭТАП 1: МОЗГ (в стиле референса: цветные доли + белые точки) -->
+  <!-- ЭТАП 1 -->
   <div class="stage active" id="s1">
     <div class="split">
       <div class="plate">
@@ -289,69 +279,58 @@ footer .goth{font-size:1.3rem;color:var(--gold);display:block;margin-bottom:6px}
         </div>
         <div class="scheme-wrap" id="cont-s1">
           <svg viewBox="0 0 460 420" xmlns="http://www.w3.org/2000/svg" id="svg-s1">
-            <defs>
-              <radialGradient id="bg1" cx="50%" cy="40%"><stop offset="0%" stop-color="#1c1914"/><stop offset="100%" stop-color="#0c0b09"/></radialGradient>
-            </defs>
+            <defs><radialGradient id="bg1" cx="50%" cy="40%"><stop offset="0%" stop-color="#1c1914"/><stop offset="100%" stop-color="#0c0b09"/></radialGradient></defs>
             <rect width="460" height="420" fill="url(#bg1)"/>
-            <!-- Схема мозга в стиле референса: латеральная поверхность -->
             <g transform="translate(20,30)">
-              <!-- Лобная доля -->
               <path d="M210 70 C150 70 105 95 95 140 C90 165 105 180 130 185 C160 190 185 180 210 170 Z" fill="rgba(59,130,246,0.55)" stroke="#93c5fd" stroke-width="2"/>
-              <!-- Теменная -->
               <path d="M210 70 C265 70 315 95 325 140 C330 165 315 185 290 190 C260 195 230 180 210 170 Z" fill="rgba(16,185,129,0.55)" stroke="#5eead4" stroke-width="2"/>
-              <!-- Височная -->
               <path d="M105 190 C140 185 180 190 205 215 C220 235 210 265 180 270 C145 275 110 255 100 225 Z" fill="rgba(245,158,11,0.55)" stroke="#fcd34d" stroke-width="2"/>
-              <!-- Затылочная -->
               <path d="M325 165 C340 205 335 245 305 270 C275 260 265 220 280 190 Z" fill="rgba(139,92,246,0.55)" stroke="#c4b5fd" stroke-width="2"/>
-              <!-- Мозжечок -->
               <path d="M240 270 C270 250 310 260 315 290 C310 315 270 325 240 310 C228 295 228 280 240 270 Z" fill="rgba(236,72,153,0.55)" stroke="#f9a8d4" stroke-width="2"/>
-              <!-- Ствол -->
               <path d="M200 265 L230 265 L225 330 L205 330 Z" fill="rgba(13,148,136,0.55)" stroke="#99f6e4" stroke-width="2"/>
-              <!-- Борозды -->
               <path d="M210 70 C215 110 210 140 210 170" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
               <path d="M130 185 C170 180 190 175 210 170" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.2"/>
               <path d="M280 190 C260 180 230 175 210 170" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.2"/>
             </g>
-            <text x="230" y="26" text-anchor="middle" fill="#d9c9a3" font-family="Cormorant Garamond" font-size="15">Cerebrum — латеральная поверхность (доли)</text>
+            <text x="230" y="24" text-anchor="middle" fill="#d9c9a3" font-family="Cormorant Garamond" font-size="15">Cerebrum — латеральная поверхность (доли)</text>
             <text x="40" y="400" fill="#b8a87f" font-family="EB Garamond" font-size="11" font-style="italic">Спереди (лоб)</text>
             <text x="340" y="400" fill="#b8a87f" font-family="EB Garamond" font-size="11" font-style="italic">Сзади (затылок)</text>
           </svg>
-          <!-- Хотспоты: белые булавки -->
-          <div class="hs" data-brain="frontal" style="position:absolute;top:28%;left:28%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="130" height="26"><rect x="0" y="1" width="128" height="24" rx="4"/><text x="10" y="17">Лобная доля</text></svg></div></div>
-          <div class="hs" data-brain="parietal" style="position:absolute;top:28%;left:64%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="140" height="26"><rect x="0" y="1" width="138" height="24" rx="4"/><text x="10" y="17">Теменная доля</text></svg></div></div>
-          <div class="hs" data-brain="temporal" style="position:absolute;top:54%;left:28%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="140" height="26"><rect x="0" y="1" width="138" height="24" rx="4"/><text x="10" y="17">Височная доля</text></svg></div></div>
-          <div class="hs" data-brain="occipital" style="position:absolute;top:52%;left:78%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="150" height="26"><rect x="0" y="1" width="148" height="24" rx="4"/><text x="10" y="17">Затылочная доля</text></svg></div></div>
-          <div class="hs" data-brain="cerebellum" style="position:absolute;top:72%;left:66%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="110" height="26"><rect x="0" y="1" width="108" height="24" rx="4"/><text x="10" y="17">Мозжечок</text></svg></div></div>
-          <div class="hs" data-brain="brainstem" style="position:absolute;top:82%;left:48%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:-140px;top:-4px"><svg width="130" height="26"><rect x="0" y="1" width="128" height="24" rx="4"/><text x="10" y="17">Ствол мозга</text></svg></div></div>
-          <div class="hs" data-brain="corpuscallosum" style="position:absolute;top:40%;left:50%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="160" height="26"><rect x="0" y="1" width="158" height="24" rx="4"/><text x="10" y="17">Мозолистое тело</text></svg></div></div>
-          <div class="hs" data-brain="thalamus" style="position:absolute;top:50%;left:52%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="100" height="26"><rect x="0" y="1" width="98" height="24" rx="4"/><text x="10" y="17">Таламус</text></svg></div></div>
-          <div class="hs" data-brain="hypothalamus" style="position:absolute;top:58%;left:44%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:-160px;top:-4px"><svg width="150" height="26"><rect x="0" y="1" width="148" height="24" rx="4"/><text x="10" y="17">Гипоталамус</text></svg></div></div>
-          <div class="hs" data-brain="pituitary" style="position:absolute;top:66%;left:38%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:-120px;top:-4px"><svg width="110" height="26"><rect x="0" y="1" width="108" height="24" rx="4"/><text x="10" y="17">Гипофиз</text></svg></div></div>
-          <div class="hs" data-brain="hippocampus" style="position:absolute;top:58%;left:36%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:-130px;top:-4px"><svg width="120" height="26"><rect x="0" y="1" width="118" height="24" rx="4"/><text x="10" y="17">Гиппокамп</text></svg></div></div>
-          <div class="hs" data-brain="ventricles" style="position:absolute;top:44%;left:44%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:-130px;top:-4px"><svg width="120" height="26"><rect x="0" y="1" width="118" height="24" rx="4"/><text x="10" y="17">Желудочки</text></svg></div></div>
-          <div class="hs" data-brain="insula" style="position:absolute;top:52%;left:40%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:-170px;top:-4px"><svg width="160" height="26"><rect x="0" y="1" width="158" height="24" rx="4"/><text x="10" y="17">Островковая доля</text></svg></div></div>
-          <div class="hs" data-brain="basalganglia" style="position:absolute;top:52%;left:58%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="170" height="26"><rect x="0" y="1" width="168" height="24" rx="4"/><text x="10" y="17">Базальные ганглии</text></svg></div></div>
-          <div class="hs" data-brain="limbic" style="position:absolute;top:46%;left:36%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:-180px;top:-4px"><svg width="170" height="26"><rect x="0" y="1" width="168" height="24" rx="4"/><text x="10" y="17">Лимбическая система</text></svg></div></div>
-          <div class="hs" data-brain="meninges" style="position:absolute;top:34%;left:48%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="150" height="26"><rect x="0" y="1" width="148" height="24" rx="4"/><text x="10" y="17">Оболочки мозга</text></svg></div></div>
-          <div class="hs" data-brain="bloodsupply" style="position:absolute;top:40%;left:54%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="150" height="26"><rect x="0" y="1" width="148" height="24" rx="4"/><text x="10" y="17">Кровоснабжение</text></svg></div></div>
-          <div class="hs" data-brain="cranialnerves" style="position:absolute;top:76%;left:50%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:-150px;top:-4px"><svg width="150" height="26"><rect x="0" y="1" width="148" height="24" rx="4"/><text x="10" y="17">Черепные нервы</text></svg></div></div>
+          <div class="hs" data-brain="frontal" style="top:28%;left:28%">1<span class="lbl">Лобная доля</span></div>
+          <div class="hs" data-brain="parietal" style="top:28%;left:64%">2<span class="lbl">Теменная доля</span></div>
+          <div class="hs" data-brain="temporal" style="top:54%;left:28%">3<span class="lbl">Височная доля</span></div>
+          <div class="hs" data-brain="occipital" style="top:52%;left:78%">4<span class="lbl">Затылочная доля</span></div>
+          <div class="hs" data-brain="cerebellum" style="top:72%;left:66%">5<span class="lbl">Мозжечок</span></div>
+          <div class="hs" data-brain="brainstem" style="top:82%;left:48%">6<span class="lbl">Ствол мозга</span></div>
+          <div class="hs" data-brain="corpuscallosum" style="top:40%;left:50%">7<span class="lbl">Мозолистое тело</span></div>
+          <div class="hs" data-brain="thalamus" style="top:50%;left:52%">8<span class="lbl">Таламус</span></div>
+          <div class="hs" data-brain="hypothalamus" style="top:58%;left:44%">9<span class="lbl left">Гипоталамус</span></div>
+          <div class="hs" data-brain="pituitary" style="top:66%;left:38%">10<span class="lbl left">Гипофиз</span></div>
+          <div class="hs" data-brain="hippocampus" style="top:58%;left:36%">11<span class="lbl left">Гиппокамп</span></div>
+          <div class="hs" data-brain="ventricles" style="top:44%;left:44%">12<span class="lbl left">Желудочки</span></div>
+          <div class="hs" data-brain="insula" style="top:52%;left:40%">13<span class="lbl left">Островковая доля</span></div>
+          <div class="hs" data-brain="basalganglia" style="top:52%;left:58%">14<span class="lbl">Базальные ганглии</span></div>
+          <div class="hs" data-brain="limbic" style="top:46%;left:36%">15<span class="lbl left">Лимбическая система</span></div>
+          <div class="hs" data-brain="meninges" style="top:34%;left:48%">16<span class="lbl">Оболочки мозга</span></div>
+          <div class="hs" data-brain="bloodsupply" style="top:40%;left:54%">17<span class="lbl">Кровоснабжение</span></div>
+          <div class="hs" data-brain="cranialnerves" style="top:76%;left:50%">18<span class="lbl left">Черепные нервы</span></div>
           <div class="scheme-wrap photo-layer" id="photo-s1"><img src="brain.jpg" alt="Гравюра мозга" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=\'fallback\'>brain.jpg не найдена — показана схема.</div>'"></div>
         </div>
-        <div class="legend" id="legend-s1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:14px"></div>
+        <div class="legend" id="legend-s1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:12px"></div>
         <div class="cap">— Fig. II. Cerebrum, aspectus lateralis —</div>
       </div>
       <div class="info" id="info-s1">
         <span class="cat">Головной мозг</span>
         <h3>Выберите структуру</h3>
         <p class="lat">Encephalon</p>
-        <p>На схеме показаны доли и глубинные структуры в стиле референса. Белые точки — интерактивные области. Нажмите на точку или номер в легенде.</p>
-        <div class="hint">Подписи появляются при наведении на точку.</div>
+        <p>На схеме показаны доли и глубинные структуры. Красные точки пронумерованы и привязаны к областям. Нажмите на точку или номер в легенде.</p>
+        <div class="hint">Подписи появляются при наведении/нажатии на точку.</div>
         <div class="chips" id="chips-s1"></div>
       </div>
     </div>
   </div>
 
-  <!-- ЭТАП 2: СПИННОЙ МОЗГ -->
+  <!-- ЭТАП 2 -->
   <div class="stage" id="s2">
     <div class="split">
       <div class="plate">
@@ -363,24 +342,17 @@ footer .goth{font-size:1.3rem;color:var(--gold);display:block;margin-bottom:6px}
           <svg viewBox="0 0 360 480" xmlns="http://www.w3.org/2000/svg" id="svg-s2">
             <defs><radialGradient id="bg2" cx="50%" cy="40%"><stop offset="0%" stop-color="#1c1914"/><stop offset="100%" stop-color="#0c0b09"/></radialGradient></defs>
             <rect width="360" height="480" fill="url(#bg2)"/>
-            <!-- Силуэт человека (вид сбоку) -->
             <g transform="translate(30,20)">
-              <!-- голова -->
               <ellipse cx="150" cy="40" rx="26" ry="32" fill="rgba(201,162,75,0.15)" stroke="#c9a24b" stroke-width="1.6"/>
-              <!-- шея -->
               <path d="M140 70 L160 70 L162 90 L138 90 Z" fill="rgba(201,162,75,0.12)" stroke="#c9a24b" stroke-width="1.2"/>
-              <!-- туловище -->
               <path d="M120 90 C100 100 95 130 100 170 L110 240 C115 270 125 295 135 310 L165 310 C175 295 185 270 190 240 L200 170 C205 130 200 100 180 90 Z" fill="rgba(201,162,75,0.1)" stroke="#c9a24b" stroke-width="1.6"/>
-              <!-- позвоночник -->
               <path d="M150 85 C145 140 155 200 150 260 C145 300 150 330 150 360" fill="none" stroke="#3a332a" stroke-width="18" stroke-linecap="round"/>
               <path d="M150 85 C145 140 155 200 150 260 C145 300 150 330 150 360" fill="none" stroke="#c9a24b" stroke-width="1.8" stroke-dasharray="4 6"/>
-              <!-- отделы цветом -->
               <path d="M150 90 L150 150" stroke="#3b82f6" stroke-width="10" stroke-linecap="round" opacity="0.7"/>
               <path d="M150 155 L150 240" stroke="#f59e0b" stroke-width="10" stroke-linecap="round" opacity="0.6"/>
               <path d="M150 245 L150 300" stroke="#c0392b" stroke-width="10" stroke-linecap="round" opacity="0.7"/>
               <path d="M150 305 L150 340" stroke="#10b981" stroke-width="10" stroke-linecap="round" opacity="0.7"/>
               <path d="M150 345 L150 365" stroke="#8b5cf6" stroke-width="10" stroke-linecap="round" opacity="0.7"/>
-              <!-- конус и хвост -->
               <path d="M150 300 L142 318 L158 318 Z" fill="rgba(192,57,43,0.6)" stroke="#c0392b" stroke-width="1"/>
               <path d="M142 318 C130 340 140 370 150 400 M158 318 C170 340 160 370 150 400" fill="none" stroke="#c9a24b" stroke-width="1.2" stroke-dasharray="3 3"/>
             </g>
@@ -391,30 +363,30 @@ footer .goth{font-size:1.3rem;color:var(--gold);display:block;margin-bottom:6px}
             <text x="240" y="325" fill="#10b981" font-family="Cormorant Garamond" font-size="11">S1–S5</text>
             <text x="240" y="360" fill="#8b5cf6" font-family="Cormorant Garamond" font-size="11">Co1</text>
           </svg>
-          <div class="hs" data-spine="C" style="position:absolute;top:22%;left:50%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="140" height="26"><rect x="0" y="1" width="138" height="24" rx="4"/><text x="10" y="17">Шейный отдел</text></svg></div></div>
-          <div class="hs" data-spine="T" style="position:absolute;top:42%;left:50%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="140" height="26"><rect x="0" y="1" width="138" height="24" rx="4"/><text x="10" y="17">Грудной отдел</text></svg></div></div>
-          <div class="hs" data-spine="L" style="position:absolute;top:62%;left:50%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="150" height="26"><rect x="0" y="1" width="148" height="24" rx="4"/><text x="10" y="17">Поясничный отдел</text></svg></div></div>
-          <div class="hs" data-spine="S" style="position:absolute;top:74%;left:50%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="150" height="26"><rect x="0" y="1" width="148" height="24" rx="4"/><text x="10" y="17">Крестцовый отдел</text></svg></div></div>
-          <div class="hs" data-spine="Co" style="position:absolute;top:84%;left:50%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:-150px;top:-4px"><svg width="150" height="26"><rect x="0" y="1" width="148" height="24" rx="4"/><text x="10" y="17">Копчиковый отдел</text></svg></div></div>
-          <div class="hs" data-spine="conus" style="position:absolute;top:60%;left:50%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="150" height="26"><rect x="0" y="1" width="148" height="24" rx="4"/><text x="10" y="17">Мозговой конус</text></svg></div></div>
-          <div class="hs" data-spine="cauda" style="position:absolute;top:70%;left:50%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="140" height="26"><rect x="0" y="1" width="138" height="24" rx="4"/><text x="10" y="17">Конский хвост</text></svg></div></div>
+          <div class="hs" data-spine="C" style="top:22%;left:50%">1<span class="lbl">Шейный отдел</span></div>
+          <div class="hs" data-spine="T" style="top:42%;left:50%">2<span class="lbl">Грудной отдел</span></div>
+          <div class="hs" data-spine="L" style="top:62%;left:50%">3<span class="lbl">Поясничный отдел</span></div>
+          <div class="hs" data-spine="S" style="top:74%;left:50%">4<span class="lbl">Крестцовый отдел</span></div>
+          <div class="hs" data-spine="Co" style="top:84%;left:50%">5<span class="lbl left">Копчиковый отдел</span></div>
+          <div class="hs" data-spine="conus" style="top:60%;left:50%">6<span class="lbl">Мозговой конус</span></div>
+          <div class="hs" data-spine="cauda" style="top:70%;left:50%">7<span class="lbl">Конский хвост</span></div>
           <div class="scheme-wrap photo-layer" id="photo-s2"><img src="spine.jpg" alt="Гравюра спинного мозга" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=\'fallback\'>spine.jpg не найдена — показана схема.</div>'"></div>
         </div>
-        <div class="legend" id="legend-s2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:14px"></div>
+        <div class="legend" id="legend-s2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:12px"></div>
         <div class="cap">— Fig. III. Medulla spinalis in corpore —</div>
       </div>
       <div class="info" id="info-s2">
         <span class="cat">Спинной мозг</span>
         <h3>Выберите отдел</h3>
         <p class="lat">Medulla spinalis</p>
-        <p>На схеме показаны отделы спинного мозга. Белые точки — интерактивные области. Нажмите на точку — и узнайте о сегментах, дерматомах и рефлексах.</p>
+        <p>На схеме показаны отделы спинного мозга. Красные точки пронумерованы. Нажмите на точку — и узнайте о сегментах, дерматомах и рефлексах.</p>
         <div class="hint">C1–C8 · T1–T12 · L1–L5 · S1–S5 · Co1</div>
         <div class="chips" id="chips-s2"></div>
       </div>
     </div>
   </div>
 
-  <!-- ЭТАП 3: НЕРВЫ -->
+  <!-- ЭТАП 3 -->
   <div class="stage" id="s3">
     <div class="split">
       <div class="plate">
@@ -426,23 +398,15 @@ footer .goth{font-size:1.3rem;color:var(--gold);display:block;margin-bottom:6px}
           <svg viewBox="0 0 420 560" xmlns="http://www.w3.org/2000/svg" id="svg-s3">
             <defs><radialGradient id="bg3" cx="50%" cy="40%"><stop offset="0%" stop-color="#1c1914"/><stop offset="100%" stop-color="#0c0b09"/></radialGradient></defs>
             <rect width="420" height="560" fill="url(#bg3)"/>
-            <!-- Манекен в стиле референса -->
             <g transform="translate(60,20)">
-              <!-- голова -->
               <ellipse cx="150" cy="50" rx="28" ry="36" fill="rgba(201,162,75,0.14)" stroke="#c9a24b" stroke-width="1.8"/>
-              <!-- шея -->
               <path d="M140 84 L160 84 L163 108 L137 108 Z" fill="rgba(201,162,75,0.12)" stroke="#c9a24b" stroke-width="1.4"/>
-              <!-- плечи/туловище -->
               <path d="M110 115 C80 125 65 150 70 190 L78 260 C82 300 95 330 110 350 L190 350 C205 330 218 300 222 260 L230 190 C235 150 220 125 190 115 Z" fill="rgba(201,162,75,0.1)" stroke="#c9a24b" stroke-width="1.8"/>
-              <!-- руки -->
               <path d="M110 120 C80 140 60 180 55 230 C50 270 55 300 58 325" fill="none" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
               <path d="M190 120 C220 140 240 180 245 230 C250 270 245 300 242 325" fill="none" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
-              <!-- ноги -->
               <path d="M120 350 C115 400 112 450 110 500" fill="none" stroke="#c0392b" stroke-width="3.5" stroke-linecap="round"/>
               <path d="M180 350 C185 400 188 450 190 500" fill="none" stroke="#c0392b" stroke-width="3.5" stroke-linecap="round"/>
-              <!-- ось ЦНС -->
               <path d="M150 100 L150 350" stroke="#c9a24b" stroke-width="3" stroke-dasharray="6 4"/>
-              <!-- сплетения -->
               <circle cx="150" cy="120" r="10" fill="rgba(192,57,43,0.5)" stroke="#c0392b" stroke-width="1.4"/>
               <circle cx="105" cy="145" r="8" fill="rgba(192,57,43,0.5)" stroke="#c0392b" stroke-width="1.4"/>
               <circle cx="195" cy="145" r="8" fill="rgba(192,57,43,0.5)" stroke="#c0392b" stroke-width="1.4"/>
@@ -450,27 +414,27 @@ footer .goth{font-size:1.3rem;color:var(--gold);display:block;margin-bottom:6px}
             </g>
             <text x="210" y="22" text-anchor="middle" fill="#d9c9a3" font-family="Cormorant Garamond" font-size="15">Systema nervosum — схема</text>
           </svg>
-          <div class="hs" data-nerve="cranial" style="position:absolute;top:10%;left:50%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="150" height="26"><rect x="0" y="1" width="148" height="24" rx="4"/><text x="10" y="17">Черепные нервы</text></svg></div></div>
-          <div class="hs" data-nerve="cervical" style="position:absolute;top:24%;left:50%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="150" height="26"><rect x="0" y="1" width="148" height="24" rx="4"/><text x="10" y="17">Шейное сплетение</text></svg></div></div>
-          <div class="hs" data-nerve="brachial" style="position:absolute;top:30%;left:34%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:-170px;top:-4px"><svg width="160" height="26"><rect x="0" y="1" width="158" height="24" rx="4"/><text x="10" y="17">Плечевое сплетение</text></svg></div></div>
-          <div class="hs" data-nerve="radial" style="position:absolute;top:48%;left:22%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:-160px;top:-4px"><svg width="150" height="26"><rect x="0" y="1" width="148" height="24" rx="4"/><text x="10" y="17">Лучевой нерв</text></svg></div></div>
-          <div class="hs" data-nerve="median" style="position:absolute;top:48%;left:78%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="150" height="26"><rect x="0" y="1" width="148" height="24" rx="4"/><text x="10" y="17">Срединный нерв</text></svg></div></div>
-          <div class="hs" data-nerve="ulnar" style="position:absolute;top:58%;left:74%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="140" height="26"><rect x="0" y="1" width="138" height="24" rx="4"/><text x="10" y="17">Локтевой нерв</text></svg></div></div>
-          <div class="hs" data-nerve="lumbar" style="position:absolute;top:58%;left:50%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="160" height="26"><rect x="0" y="1" width="158" height="24" rx="4"/><text x="10" y="17">Поясничное сплетение</text></svg></div></div>
-          <div class="hs" data-nerve="sciatic" style="position:absolute;top:74%;left:38%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:-160px;top:-4px"><svg width="150" height="26"><rect x="0" y="1" width="148" height="24" rx="4"/><text x="10" y="17">Седалищный нерв</text></svg></div></div>
-          <div class="hs" data-nerve="tibial" style="position:absolute;top:90%;left:40%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:-180px;top:-4px"><svg width="170" height="26"><rect x="0" y="1" width="168" height="24" rx="4"/><text x="10" y="17">Большеберцовый нерв</text></svg></div></div>
-          <div class="hs" data-nerve="fibular" style="position:absolute;top:90%;left:60%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="160" height="26"><rect x="0" y="1" width="158" height="24" rx="4"/><text x="10" y="17">Малоберцовый нерв</text></svg></div></div>
-          <div class="hs" data-nerve="autonomic" style="position:absolute;top:64%;left:50%"><svg viewBox="0 0 30 30" width="30" height="30"><circle class="halo" cx="15" cy="15" r="12"/><circle class="dot" cx="15" cy="15" r="7"/></svg><div class="tip" style="position:absolute;left:34px;top:-4px"><svg width="150" height="26"><rect x="0" y="1" width="148" height="24" rx="4"/><text x="10" y="17">Вегетативная НС</text></svg></div></div>
+          <div class="hs" data-nerve="cranial" style="top:10%;left:50%">1<span class="lbl">Черепные нервы</span></div>
+          <div class="hs" data-nerve="cervical" style="top:24%;left:50%">2<span class="lbl">Шейное сплетение</span></div>
+          <div class="hs" data-nerve="brachial" style="top:30%;left:34%">3<span class="lbl left">Плечевое сплетение</span></div>
+          <div class="hs" data-nerve="radial" style="top:48%;left:22%">4<span class="lbl left">Лучевой нерв</span></div>
+          <div class="hs" data-nerve="median" style="top:48%;left:78%">5<span class="lbl">Срединный нерв</span></div>
+          <div class="hs" data-nerve="ulnar" style="top:58%;left:74%">6<span class="lbl">Локтевой нерв</span></div>
+          <div class="hs" data-nerve="lumbar" style="top:58%;left:50%">7<span class="lbl">Поясничное сплетение</span></div>
+          <div class="hs" data-nerve="sciatic" style="top:74%;left:38%">8<span class="lbl left">Седалищный нерв</span></div>
+          <div class="hs" data-nerve="tibial" style="top:90%;left:40%">9<span class="lbl left">Большеберцовый нерв</span></div>
+          <div class="hs" data-nerve="fibular" style="top:90%;left:60%">10<span class="lbl">Малоберцовый нерв</span></div>
+          <div class="hs" data-nerve="autonomic" style="top:64%;left:50%">11<span class="lbl">Вегетативная НС</span></div>
           <div class="scheme-wrap photo-layer" id="photo-s3"><img src="nerves.jpg" alt="Гравюра нервной системы" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=\'fallback\'>nerves.jpg не найдена — показана схема.</div>'"></div>
         </div>
-        <div class="legend" id="legend-s3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:14px"></div>
+        <div class="legend" id="legend-s3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:12px"></div>
         <div class="cap">— Fig. IV. Systema nervosum —</div>
       </div>
       <div class="info" id="info-s3">
         <span class="cat">Периферическая НС</span>
         <h3>Выберите нерв</h3>
         <p class="lat">Nervi peripherici</p>
-        <p>На схеме показана нервная система. Белые точки — интерактивные области. Нажмите на точку — и узнайте о нерве, его функциях и клинике.</p>
+        <p>На схеме показана нервная система. Красные точки пронумерованы. Нажмите на точку — и узнайте о нерве, его функциях и клинике.</p>
         <div class="hint">12 пар черепных + спинномозговые + вегетативная</div>
         <div class="chips" id="chips-s3"></div>
       </div>
@@ -478,13 +442,13 @@ footer .goth{font-size:1.3rem;color:var(--gold);display:block;margin-bottom:6px}
   </div>
 </section>
 
-<!-- ПРОВЕДЕНИЕ СИГНАЛА -->
+<!-- СИГНАЛ -->
 <section class="page" id="signal">
   <div class="eyebrow">Via Nervorum</div>
   <h1 class="big-title"><span class="drop">V</span>ia · <span class="drop">S</span>igni</h1>
   <p class="lead">Как рождается и проходит нервный импульс: от укола пальца до движения руки. Нажимайте «Далее» или номер шага — путь загорается шаг за шагом.</p>
 
-  <div class="signal-wrap" style="margin-top:26px">
+  <div class="signal-wrap" style="margin-top:22px">
     <div class="plate">
       <svg viewBox="0 0 500 540" class="signal-svg" xmlns="http://www.w3.org/2000/svg">
         <defs><radialGradient id="bgS" cx="50%" cy="40%"><stop offset="0%" stop-color="#1c1914"/><stop offset="100%" stop-color="#0c0b09"/></radialGradient></defs>
@@ -544,13 +508,13 @@ footer .goth{font-size:1.3rem;color:var(--gold);display:block;margin-bottom:6px}
   <div class="eyebrow">Bibliographia</div>
   <h1 class="big-title"><span class="drop">S</span>ources</h1>
   <p class="lead">Материалы составлены по классическим университетским учебникам и атласам.</p>
-  <div class="facts" style="margin-top:24px">
-    <div class="fact"><h3 style="color:var(--parch);font-size:1.2rem">Атлас анатомии человека</h3><p>Р.Д. Синельников, Я.Р. Синельников — том 2 (нервная система).</p></div>
-    <div class="fact"><h3 style="color:var(--parch);font-size:1.2rem">Анатомия человека</h3><p>М.Г. Привес, Н.К. Лысенков, В.И. Бушкович.</p></div>
-    <div class="fact"><h3 style="color:var(--parch);font-size:1.2rem">Медицинская физиология</h3><p>А. Гайтон, Дж. Холл — разделы о нервной системе.</p></div>
-    <div class="fact"><h3 style="color:var(--parch);font-size:1.2rem">Gray's Anatomy</h3><p>The Anatomical Basis of Clinical Practice, 42nd ed.</p></div>
-    <div class="fact"><h3 style="color:var(--parch);font-size:1.2rem">Atlas of Human Anatomy</h3><p>Frank H. Netter.</p></div>
-    <div class="fact"><h3 style="color:var(--parch);font-size:1.2rem">Гравюры (общ. достояние)</h3><p>Wellcome Collection, Wikimedia Commons — Везалий, Грей, Кросс.</p></div>
+  <div class="facts" style="margin-top:20px">
+    <div class="fact"><h3 style="color:var(--parch);font-size:1.15rem">Атлас анатомии человека</h3><p>Р.Д. Синельников, Я.Р. Синельников — том 2 (нервная система).</p></div>
+    <div class="fact"><h3 style="color:var(--parch);font-size:1.15rem">Анатомия человека</h3><p>М.Г. Привес, Н.К. Лысенков, В.И. Бушкович.</p></div>
+    <div class="fact"><h3 style="color:var(--parch);font-size:1.15rem">Медицинская физиология</h3><p>А. Гайтон, Дж. Холл — разделы о нервной системе.</p></div>
+    <div class="fact"><h3 style="color:var(--parch);font-size:1.15rem">Gray's Anatomy</h3><p>The Anatomical Basis of Clinical Practice, 42nd ed.</p></div>
+    <div class="fact"><h3 style="color:var(--parch);font-size:1.15rem">Atlas of Human Anatomy</h3><p>Frank H. Netter.</p></div>
+    <div class="fact"><h3 style="color:var(--parch);font-size:1.15rem">Гравюры (общ. достояние)</h3><p>Wellcome Collection, Wikimedia Commons — Везалий, Грей, Кросс.</p></div>
   </div>
 </section>
 
@@ -616,7 +580,6 @@ const signalSteps = [
   {n:"Этап VII · Эффекторное звено",t:"Нервно-мышечный синапс и сокращение мышцы",p:"Аксон α-мотонейрона выходит через передний корешок спинного мозга и достигает скелетной мышцы. В нервно-мышечном синапсе выбрасывается ацетилхолин, открывающий Н-холинорецепторы сарколеммы. Волна деполяризации запускает выход ионов Ca2+ из саркоплазматического ретикулума — актин и миозин взаимодействуют, мышца сокращается и рука отдёргивается.",nodes:["cortex","efferent","effector"],flows:["3"]}
 ];
 
-/* ===== НАВИГАЦИЯ ===== */
 function go(p){
   document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
   document.getElementById(p).classList.add('active');
@@ -629,8 +592,6 @@ function stage(id,btn){
   document.querySelectorAll('.stage-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
 }
-
-/* ===== ПЕРЕКЛЮЧАТЕЛЬ ===== */
 function toggleView(stageId,mode){
   const cont=document.getElementById('cont-'+stageId);
   const photo=document.getElementById('photo-'+stageId);
@@ -638,13 +599,9 @@ function toggleView(stageId,mode){
   if(mode==='photo'){photo.classList.add('show');}else{photo.classList.remove('show');}
   cont.closest('.plate').querySelectorAll('.view-toggle button').forEach(b=>b.classList.toggle('active',b.dataset.view===mode));
 }
-
-/* ===== РЕНДЕР ИНФО ===== */
 function renderInfo(el,data){
-  el.innerHTML=`<span class="cat">${data.cat}</span><h3>${data.t}</h3><p class="lat">${data.lat}</p><p>${data.d}</p><div class="ft">Функции и строение</div><ul>${(data.f||[]).map(x=>`<li>${x}</li>`).join('')}</ul><div class="ft">Клиника · Кровоснабжение</div><p style="color:var(--parch-dim)">${data.c}</p>${data.fact?`<div class="factbox" style="margin-top:14px;background:linear-gradient(135deg,rgba(139,26,26,0.12),rgba(201,162,75,0.12));border:1px solid var(--panel-line);border-radius:2px;padding:14px;font-size:.92rem;color:var(--parch-dim)"><b style="color:var(--gold)">Знаете ли вы:</b> ${data.fact}</div>`:''}`;
+  el.innerHTML=`<span class="cat">${data.cat}</span><h3>${data.t}</h3><p class="lat">${data.lat}</p><p>${data.d}</p><div class="ft">Функции и строение</div><ul>${(data.f||[]).map(x=>`<li>${x}</li>`).join('')}</ul><div class="ft">Клиника · Кровоснабжение</div><p style="color:var(--parch-dim)">${data.c}</p>${data.fact?`<div class="factbox" style="margin-top:14px;background:linear-gradient(135deg,rgba(139,26,26,0.12),rgba(201,162,75,0.12));border:1px solid var(--panel-line);border-radius:2px;padding:14px;font-size:.9rem;color:var(--parch-dim)"><b style="color:var(--gold)">Знаете ли вы:</b> ${data.fact}</div>`:''}`;
 }
-
-/* ===== ЛЕГЕНДА ===== */
 function buildLegend(containerId,dataObj,infoId,attr){
   const c=document.getElementById(containerId);
   const keys=Object.keys(dataObj);
@@ -670,18 +627,13 @@ function selectItem(k,dataObj,infoId,attr){
   document.querySelectorAll(`#${legId} .chip`).forEach(c=>c.classList.toggle('on',c.dataset.k===k));
   document.getElementById(infoId).scrollTop=0;
 }
-
-/* ===== ТОЧКИ ===== */
 document.querySelectorAll('[data-brain]').forEach(z=>z.addEventListener('click',()=>selectItem(z.dataset.brain,brainData,'info-s1','brain')));
 document.querySelectorAll('[data-spine]').forEach(z=>z.addEventListener('click',()=>selectItem(z.dataset.spine,spineData,'info-s2','spine')));
 document.querySelectorAll('[data-nerve]').forEach(z=>z.addEventListener('click',()=>selectItem(z.dataset.nerve,nerveData,'info-s3','nerve')));
-
-/* ===== СБОРКА ЛЕГЕНД ===== */
 buildLegend('legend-s1',brainData,'info-s1','brain');
 buildLegend('legend-s2',spineData,'info-s2','spine');
 buildLegend('legend-s3',nerveData,'info-s3','nerve');
 
-/* ===== СИГНАЛ ===== */
 let curStep=-1;
 function buildStepList(){
   const list=document.getElementById('stepList');if(!list)return;
@@ -714,7 +666,6 @@ function applyStep(i){
 }
 function step(d){if(d===0){curStep=-1;applyStep(curStep);return;}curStep=Math.max(-1,Math.min(signalSteps.length-1,curStep+d));applyStep(curStep);}
 
-/* ===== ЧАСТИЦЫ ===== */
 (function dust(){
   const h=document.createElement('div');
   h.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden';
