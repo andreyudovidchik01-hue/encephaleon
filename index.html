@@ -3,677 +3,623 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEURO ATLAS — Интерактивный анатомический атлас нервной системы</title>
+<title>NeuroAtlas — Интерактивный атлас нервной системы</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0c0b09;          /* почти чёрный фон */
-  --ink2:#15130f;
-  --panel:#1c1914;        /* тёмная панель */
-  --panel-line:#3a332a;
-  --parch:#d9c9a3;        /* пергамент */
-  --parch-dim:#b8a87f;
-  --cream:#e8dcc0;        /* текст на тёмном */
-  --sepia:#3a2a1a;        /* контур гравюры */
-  --blood:#8b1a1a;        /* акцент крови */
-  --blood-bright:#c0392b;
-  --gold:#c9a24b;
+  --bg:#0d1117; --bg2:#11161d; --panel:#161b22; --panel2:#1c232c;
+  --line:#2a313c; --line2:#3a4351;
+  --txt:#e6edf3; --dim:#9aa7b4; --faint:#6e7b8a;
+  --blue:#3b82f6; --green:#10b981; --orange:#d97706; --violet:#8b5cf6; --pink:#ec4899; --teal:#059669; --red:#ef4444; --gold:#f59e0b;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-  font-family:'EB Garamond',serif;
-  background:var(--ink);
-  color:var(--cream);
-  line-height:1.6;
-  overflow-x:hidden;
-  position:relative;
-}
-/* зерно + виньетка поверх всего */
-body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:9998;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
-  mix-blend-mode:overlay;
-}
-body::after{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:9997;
-  background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,0.7) 100%);
-}
-h1,h2,h3,.goth{font-family:'Cormorant Garamond',serif}
-.goth{font-family:'UnifrakturMaguntia',serif}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--txt);line-height:1.65;overflow-x:hidden}
+.mono{font-family:'JetBrains Mono',monospace}
+a{color:var(--blue);text-decoration:none}
 
-/* ===== НАВИГАЦИЯ ===== */
-header{
-  position:sticky;top:0;z-index:100;
-  background:linear-gradient(180deg,rgba(12,11,9,0.97),rgba(12,11,9,0.85));
-  border-bottom:1px solid var(--panel-line);
-  backdrop-filter:blur(6px);
-}
-.nav{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{font-family:'UnifrakturMaguntia',serif;font-size:1.7rem;color:var(--parch);letter-spacing:1px;cursor:pointer;text-shadow:0 0 18px rgba(201,162,75,0.25)}
-.brand small{font-family:'EB Garamond',serif;font-size:0.7rem;letter-spacing:3px;color:var(--gold);display:block;text-transform:uppercase}
-.menu{display:flex;gap:6px;flex-wrap:wrap}
-.menu button{
-  background:transparent;border:1px solid var(--panel-line);color:var(--parch-dim);
-  font-family:'Cormorant Garamond',serif;font-size:1rem;padding:7px 16px;border-radius:2px;cursor:pointer;transition:.25s;letter-spacing:.5px;
-}
-.menu button:hover{border-color:var(--gold);color:var(--cream)}
-.menu button.active{background:var(--blood);border-color:var(--blood);color:#fff;box-shadow:0 0 16px rgba(139,26,26,0.5)}
+/* NAV */
+header{position:sticky;top:0;z-index:50;background:rgba(13,17,23,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1240px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;cursor:pointer}
+.brand .dot{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;font-size:16px}
+.brand small{display:block;font-weight:500;font-size:.62rem;letter-spacing:2px;color:var(--faint);text-transform:uppercase}
+.menu{display:flex;gap:4px;flex-wrap:wrap}
+.menu button{background:transparent;border:1px solid transparent;color:var(--dim);padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit;font-size:.92rem;font-weight:500;transition:.2s}
+.menu button:hover{color:var(--txt);background:var(--panel)}
+.menu button.active{color:#fff;background:var(--blue);border-color:var(--blue)}
 
-/* ===== СТРАНИЦЫ ===== */
-.page{display:none;max-width:1200px;margin:0 auto;padding:36px 24px 80px;animation:fade .5s}
+.page{display:none;max-width:1240px;margin:0 auto;padding:34px 22px 90px;animation:fade .45s}
 .page.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:8px}
+h1.title{font-size:clamp(1.9rem,4.5vw,3rem);font-weight:800;letter-spacing:-1px;line-height:1.08;margin-bottom:14px}
+.lead{font-size:1.12rem;color:var(--dim);max-width:760px;margin-bottom:26px}
+.prose{font-size:1.04rem;color:#cdd7e1;max-width:780px}
+.prose p{margin-bottom:14px}
+.prose b{color:var(--txt)}
+.prose .hl{color:var(--blue);font-weight:600}
 
-.eyebrow{font-family:'EB Garamond',serif;text-transform:uppercase;letter-spacing:5px;font-size:.72rem;color:var(--gold);margin-bottom:8px}
-.big-title{font-size:clamp(2rem,5vw,3.4rem);font-weight:700;color:var(--parch);line-height:1.05;margin-bottom:14px}
-.big-title .drop{font-family:'UnifrakturMaguntia',serif;color:var(--blood-bright);font-size:1.15em}
-.lead{font-size:1.15rem;color:var(--parch-dim);max-width:680px;font-style:italic}
+/* cards / grids */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:880px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:1.15rem;margin-bottom:8px}
+.stat{font-size:2.1rem;font-weight:800;color:var(--blue);line-height:1}
+.stat b{color:var(--pink)}
+.tag{display:inline-block;font-size:.74rem;font-weight:600;padding:4px 11px;border-radius:20px;background:var(--panel2);border:1px solid var(--line2);color:var(--dim);margin:3px 3px 0 0}
 
-/* ===== HERO ГЛАВНОЙ ===== */
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;margin:30px 0 50px}
-.plate{
-  background:
-    radial-gradient(circle at 30% 20%,rgba(217,201,163,0.12),transparent 60%),
-    var(--panel);
-  border:1px solid var(--panel-line);border-radius:4px;padding:18px;position:relative;
-  box-shadow:0 20px 50px rgba(0,0,0,0.6),inset 0 0 60px rgba(0,0,0,0.5);
-}
-.plate::before{content:"";position:absolute;inset:8px;border:1px solid rgba(201,162,75,0.25);border-radius:2px;pointer-events:none}
-.plate .cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-style:italic;color:var(--gold);font-size:.85rem;letter-spacing:1px}
-.plate svg{width:100%;height:auto;display:block}
+.sec{margin:54px 0 22px;display:flex;align-items:center;gap:12px}
+.sec h2{font-size:1.7rem;font-weight:800}
+.sec .bar{flex:1;height:1px;background:var(--line)}
 
-/* кликабельные зоны гравюры */
-.zone{fill:rgba(139,26,26,0.0);stroke:rgba(58,42,26,0.55);stroke-width:1.4;cursor:pointer;transition:.25s}
-.zone:hover{fill:rgba(192,57,43,0.28);stroke:var(--blood-bright);stroke-width:2.4}
-.zone.on{fill:rgba(192,57,43,0.42);stroke:var(--blood-bright);stroke-width:2.6}
-.lbl{font-family:'Cormorant Garamond',serif;font-size:13px;fill:var(--sepia);font-weight:700;pointer-events:none}
-.lbl-l{fill:var(--cream)}
-.hatchline{stroke:rgba(58,42,26,0.18);stroke-width:0.6}
+/* ===== BRAIN STAGE ===== */
+.viewtabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.viewtabs button{background:var(--panel);border:1px solid var(--line);color:var(--dim);padding:9px 16px;border-radius:9px;cursor:pointer;font:inherit;font-weight:600;font-size:.9rem}
+.viewtabs button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.brainstage{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+@media(max-width:920px){.brainstage{grid-template-columns:1fr}}
+.canvas{background:radial-gradient(circle at 50% 35%,#1a2230,#0d1117 75%);border:1px solid var(--line);border-radius:18px;padding:14px;position:relative}
+.canvas .axis{position:absolute;bottom:12px;font-size:.74rem;color:var(--faint);font-weight:600}
+.canvas .axis.l{left:16px}.canvas .axis.r{right:16px}
+.canvas svg{width:100%;height:auto;display:block}
+.zone{cursor:pointer;transition:.2s;stroke:#0d1117;stroke-width:2}
+.zone:hover{filter:brightness(1.25) saturate(1.1)}
+.zone.on{stroke:#fff;stroke-width:3;filter:drop-shadow(0 0 14px currentColor) brightness(1.2)}
+.marker{fill:#fff;stroke:#0d1117;stroke-width:2;cursor:pointer;transition:.2s}
+.marker:hover,.marker.on{fill:var(--gold);r:7}
+.tip{position:absolute;pointer-events:none;background:#0d1117;border:1px solid var(--line2);color:var(--txt);font-size:.82rem;font-weight:600;padding:6px 11px;border-radius:8px;opacity:0;transform:translate(-50%,-130%);transition:opacity .15s;white-space:nowrap;z-index:5}
+.tip.show{opacity:1}
 
-/* ===== ФАКТЫ ===== */
-.sec-head{display:flex;align-items:baseline;gap:14px;margin:46px 0 22px;border-bottom:1px solid var(--panel-line);padding-bottom:10px}
-.sec-head h2{font-size:1.9rem;color:var(--parch)}
-.sec-head span{font-family:'UnifrakturMaguntia',serif;color:var(--gold);font-size:1.4rem}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.fact{background:var(--panel);border:1px solid var(--panel-line);border-left:3px solid var(--blood);padding:20px;border-radius:2px;transition:.25s}
-.fact:hover{transform:translateY(-3px);border-left-color:var(--gold);box-shadow:0 12px 30px rgba(0,0,0,0.5)}
-.fact .num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--gold);line-height:1}
-.fact .num b{color:var(--blood-bright)}
-.fact p{color:var(--parch-dim);font-size:.98rem;margin-top:8px}
-.fact .src{font-style:italic;font-size:.78rem;color:var(--parch-dim);opacity:.7;margin-top:8px}
+.infopanel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;position:sticky;top:90px}
+.infopanel .row1{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.infopanel .cdot{width:13px;height:13px;border-radius:50%}
+.infopanel h3{font-size:1.5rem;font-weight:800}
+.infopanel .cat{font-size:.78rem;font-weight:600;color:var(--faint);background:var(--panel2);padding:3px 10px;border-radius:20px;border:1px solid var(--line)}
+.infopanel .vol{margin-left:auto;font-size:.85rem;color:var(--dim);font-weight:600}
+.infopanel .lat{font-style:italic;color:var(--faint);font-size:.92rem;margin-bottom:12px}
+.infopanel .desc{color:#cdd7e1;font-size:1rem;margin-bottom:14px}
+.fh{font-size:.74rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);font-weight:700;margin:16px 0 8px;border-top:1px solid var(--line);padding-top:14px}
+.fh:first-of-type{border-top:none;padding-top:0}
+.fn{display:flex;gap:9px;margin-bottom:7px;font-size:.95rem;color:#cdd7e1}
+.fn::before{content:"▸";color:var(--pink);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.chips button{background:var(--panel2);border:1px solid var(--line2);color:var(--dim);padding:6px 12px;border-radius:8px;cursor:pointer;font:inherit;font-size:.82rem;font-weight:600;transition:.2s}
+.chips button:hover{color:var(--txt);border-color:var(--blue)}
+.chips button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.factbox{margin-top:14px;background:linear-gradient(135deg,rgba(59,130,246,.12),rgba(139,92,246,.12));border:1px solid var(--line2);border-radius:12px;padding:14px;font-size:.92rem;color:#cdd7e1}
+.factbox b{color:var(--gold)}
 
-/* ===== ИСТОРИЯ (таймлайн) ===== */
-.timeline{position:relative;padding-left:30px;border-left:1px solid var(--panel-line)}
-.tl-item{position:relative;padding:0 0 26px 22px}
-.tl-item::before{content:"";position:absolute;left:-36px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--ink);border:2px solid var(--blood-bright);box-shadow:0 0 10px rgba(192,57,43,0.6)}
-.tl-year{font-family:'UnifrakturMaguntia',serif;color:var(--gold);font-size:1.25rem}
-.tl-item h3{color:var(--cream);font-size:1.2rem;margin:2px 0}
-.tl-item p{color:var(--parch-dim);font-size:.95rem}
+/* ===== SPINE ===== */
+.spine-stage{display:grid;grid-template-columns:.7fr 1.3fr;gap:22px;align-items:start}
+@media(max-width:920px){.spine-stage{grid-template-columns:1fr}}
+.seg{cursor:pointer;transition:.2s;stroke:#0d1117;stroke-width:1.5}
+.seg:hover{filter:brightness(1.3)}
+.seg.on{stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 0 8px currentColor)}
 
-/* ===== ИНТЕРАКТИВ ===== */
-.stages{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px}
-.stage-btn{background:var(--panel);border:1px solid var(--panel-line);color:var(--parch-dim);padding:12px 18px;border-radius:2px;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:1.05rem;transition:.25s;display:flex;align-items:center;gap:8px}
-.stage-btn .st{font-family:'UnifrakturMaguntia',serif;color:var(--gold);font-size:1.2rem}
-.stage-btn:hover{border-color:var(--gold);color:var(--cream)}
-.stage-btn.active{background:var(--blood);border-color:var(--blood);color:#fff}
-.stage-btn.active .st{color:#fff}
-.stage{display:none}
-.stage.active{display:block;animation:fade .4s}
+/* ===== NERVES ===== */
+.nerve-canvas{background:#000;border:1px solid var(--line);border-radius:18px;padding:10px;position:relative;overflow:hidden}
+.nerve-canvas img{width:100%;display:block;opacity:.92;mix-blend-mode:screen}
+.nerve-canvas .overlay{position:absolute;inset:0}
+.nerve-canvas .overlay svg{width:100%;height:100%}
+.nzone{fill:rgba(245,158,11,.06);stroke:rgba(245,158,11,.5);stroke-width:1.6;cursor:pointer;transition:.2s}
+.nzone:hover,.nzone.on{fill:rgba(245,158,11,.32);stroke:var(--gold);stroke-width:2.4;filter:drop-shadow(0 0 10px rgba(245,158,11,.6))}
 
-.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-@media(max-width:880px){.split{grid-template-columns:1fr}.hero{grid-template-columns:1fr}}
+/* ===== SIGNAL ===== */
+.sig-stage{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:920px){.sig-stage{grid-template-columns:1fr}}
+.flow{fill:none;stroke:var(--line2);stroke-width:4;stroke-linecap:round}
+.flow.lit{stroke:var(--blue);filter:drop-shadow(0 0 6px var(--blue))}
+.pulse{fill:var(--gold);filter:drop-shadow(0 0 8px var(--gold))}
+.node{fill:var(--panel2);stroke:var(--line2);stroke-width:2;cursor:pointer;transition:.2s}
+.node.lit{fill:var(--blue);stroke:#fff}
+.ntxt{font-size:11px;fill:var(--dim);font-weight:600;font-family:'Inter'}
+.stepctl{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.stepctl button{background:var(--panel);border:1px solid var(--line2);color:var(--txt);padding:10px 16px;border-radius:9px;cursor:pointer;font:inherit;font-weight:600}
+.stepctl button:hover:not(:disabled){border-color:var(--blue)}
+.stepctl button:disabled{opacity:.35;cursor:not-allowed}
+.stepbox{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:18px;min-height:120px}
+.stepbox .sn{font-size:.74rem;letter-spacing:2px;text-transform:uppercase;color:var(--blue);font-weight:700}
+.stepbox h4{font-size:1.25rem;margin:4px 0 8px}
+.stepbox p{color:#cdd7e1;font-size:.98rem}
 
-.info{background:var(--panel);border:1px solid var(--panel-line);border-radius:3px;padding:26px;min-height:340px;position:relative}
-.info .cat{display:inline-block;font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--gold);border:1px solid var(--panel-line);padding:4px 10px;border-radius:20px;margin-bottom:12px}
-.info h3{font-size:1.7rem;color:var(--parch);margin-bottom:4px}
-.info .lat{font-style:italic;color:var(--blood-bright);font-size:1rem;margin-bottom:14px}
-.info p{color:var(--cream);font-size:1.02rem;margin-bottom:14px}
-.info .ft{font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;font-size:.82rem;margin:16px 0 8px;border-bottom:1px solid var(--panel-line);padding-bottom:4px}
-.info ul{list-style:none;padding:0}
-.info ul li{padding:5px 0 5px 22px;position:relative;color:var(--parch-dim);font-size:.97rem;border-bottom:1px dashed rgba(58,51,42,0.5)}
-.info ul li:last-child{border-bottom:none}
-.info ul li::before{content:"❦";position:absolute;left:0;color:var(--blood-bright);font-size:.8rem;top:7px}
-.hint{margin-top:14px;font-style:italic;color:var(--parch-dim);font-size:.85rem;opacity:.7}
+/* organs sim */
+.organs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+@media(max-width:560px){.organs{grid-template-columns:1fr}}
+.organ{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;transition:.3s}
+.organ .ic{font-size:2rem}
+.organ .nm{font-weight:700;margin:4px 0}
+.organ .st{font-size:.85rem;color:var(--dim);min-height:34px}
+.organ.symp{border-color:var(--red);box-shadow:0 0 18px rgba(239,68,68,.18)}
+.organ.para{border-color:var(--teal);box-shadow:0 0 18px rgba(5,150,105,.18)}
+.modebtns{display:flex;gap:8px;margin:18px 0}
+.modebtns button{flex:1;padding:12px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);color:var(--dim);font:inherit;font-weight:700;cursor:pointer;transition:.2s}
+.modebtns button.symp.on{background:var(--red);color:#fff;border-color:var(--red)}
+.modebtns button.para.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.heart{display:inline-block;font-size:2rem}
+.heart.beat{animation:beat .8s infinite}
+.heart.slow{animation:beat 1.6s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.25)}40%{transform:scale(1)}}
 
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
-.chip{background:transparent;border:1px solid var(--panel-line);color:var(--parch-dim);padding:5px 12px;border-radius:20px;font-size:.85rem;cursor:pointer;transition:.2s;font-family:'EB Garamond',serif}
-.chip:hover{border-color:var(--gold);color:var(--cream)}
-.chip.on{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
-
-/* спинной мозг — столб сегментов */
-.spine-svg .zone{stroke-width:1}
-.spine-svg text{font-size:11px;fill:var(--cream);font-family:'Cormorant Garamond',serif;font-weight:700}
-
-/* нервы */
-.nerve-svg .zone{stroke:rgba(217,201,163,0.5)}
-.nerve-svg .zone:hover,.nerve-svg .zone.on{fill:rgba(192,57,43,0.3);stroke:var(--blood-bright)}
-
-/* сигнал — анимация */
-.signal-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-@media(max-width:880px){.signal-wrap{grid-template-columns:1fr}}
-.signal-svg .flow{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-dasharray:8 8;opacity:.35}
-.signal-svg .flow.lit{opacity:1;stroke:var(--blood-bright);stroke-width:3.5;filter:drop-shadow(0 0 6px rgba(192,57,43,0.8));animation:dash 1s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-16}}
-.signal-svg .node{fill:var(--panel);stroke:var(--parch-dim);stroke-width:1.5;cursor:pointer;transition:.25s}
-.signal-svg .node:hover{stroke:var(--gold)}
-.signal-svg .node.lit{fill:var(--blood);stroke:var(--blood-bright);filter:drop-shadow(0 0 8px rgba(192,57,43,0.7))}
-.signal-svg .ntxt{font-size:11px;fill:var(--cream);font-family:'Cormorant Garamond',serif;font-weight:700;pointer-events:none}
-.step-controls{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.step-controls button{background:var(--panel);border:1px solid var(--panel-line);color:var(--cream);padding:9px 16px;border-radius:2px;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:1rem;transition:.2s}
-.step-controls button:hover{border-color:var(--gold)}
-.step-controls button:disabled{opacity:.3;cursor:not-allowed}
-.step-box{background:var(--ink2);border:1px solid var(--panel-line);border-left:3px solid var(--gold);padding:16px;margin-top:14px;border-radius:2px;min-height:90px}
-.step-box .sn{font-family:'UnifrakturMaguntia',serif;color:var(--gold);font-size:1.3rem}
-.step-box h4{color:var(--parch);font-size:1.25rem;margin:2px 0 6px}
-.step-box p{color:var(--cream);font-size:.98rem}
-
-footer{border-top:1px solid var(--panel-line);margin-top:40px;padding:30px 24px;text-align:center;color:var(--parch-dim);font-size:.85rem}
-footer .goth{font-size:1.3rem;color:var(--gold);display:block;margin-bottom:6px}
-.srcs{max-width:900px;margin:8px auto 0;font-size:.78rem;opacity:.7;font-style:italic}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:30px 22px;text-align:center;color:var(--faint);font-size:.85rem}
+.note{background:var(--panel);border:1px dashed var(--line2);border-radius:12px;padding:16px;font-size:.9rem;color:var(--dim);margin:18px 0}
+.note b{color:var(--gold)}
 </style>
 </head>
 <body>
 
 <header>
   <div class="nav">
-    <div class="brand" onclick="go('home')">Neuro Atlas<small>Atlas Anatomiae Nervorum</small></div>
+    <div class="brand" onclick="go('home')"><div class="dot">🧠</div><div>NeuroAtlas<small>Interactive Atlas</small></div></div>
     <div class="menu">
-      <button data-p="home" class="active" onclick="go('home')">Главная</button>
-      <button data-p="interactive" onclick="go('interactive')">Интерактив</button>
-      <button data-p="signal" onclick="go('signal')">Проведение сигнала</button>
-      <button data-p="sources" onclick="go('sources')">Источники</button>
+      <button data-p="home" class="active" onclick="go('home')">Обзор</button>
+      <button data-p="brain" onclick="go('brain')">Головной мозг</button>
+      <button data-p="spine" onclick="go('spine')">Спинной мозг</button>
+      <button data-p="nerves" onclick="go('nerves')">Нервы</button>
+      <button data-p="signal" onclick="go('signal')">Проведение</button>
     </div>
   </div>
 </header>
 
-<!-- ============ ГЛАВНАЯ ============ -->
+<!-- ===================== ОБЗОР ===================== -->
 <section class="page active" id="home">
-  <div class="eyebrow">Studia Anatomiae · MMXXVI</div>
-  <h1 class="big-title"><span class="drop">N</span>ervus · <span class="drop">C</span>ortex · <span class="drop">S</span>ignum</h1>
-  <p class="lead">Готический интерактивный атлас головного и спинного мозга, периферических нервов и проведения нервных импульсов. Основан на классических учебниках анатомии.</p>
+  <div class="eyebrow">Atlas Nervosum · для студентов-медиков</div>
+  <h1 class="title">Нервная система человека</h1>
+  <p class="lead">Полный интерактивный атлас: головной и спинной мозг, периферические нервы и проведение импульса. Каждая структура разобрана подробно — строение, функции, кровоснабжение, клинические синдромы и интересные исследования. Нажимайте на цветные зоны, чтобы погрузиться внутрь.</p>
 
-  <div class="hero">
-    <div class="plate">
-      <!-- ГРАВЮРА: латеральный мозг, кликабельные доли -->
-      <svg viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <pattern id="hatch" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
-            <line x1="0" y1="0" x2="0" y2="6" class="hatchline"/>
-          </pattern>
-          <radialGradient id="pg" cx="40%" cy="35%"><stop offset="0%" stop-color="#e6d8b4"/><stop offset="100%" stop-color="#cbb888"/></radialGradient>
-        </defs>
-        <!-- фон-пергамент -->
-        <rect x="20" y="20" width="480" height="380" rx="6" fill="url(#pg)"/>
-        <rect x="20" y="20" width="480" height="380" rx="6" fill="url(#hatch)"/>
-        <!-- контур мозга -->
-        <path d="M90,210 C70,150 110,90 180,70 C250,50 340,60 400,110 C440,150 445,210 420,250 C400,285 360,300 320,300 L300,300 C290,330 270,350 250,350 L245,300 C200,300 150,280 120,250 C100,235 95,225 90,210 Z"
-              fill="none" stroke="#3a2a1a" stroke-width="2.5"/>
-        <!-- борозды (декор) -->
-        <path d="M150,110 Q180,140 160,180 M200,90 Q230,130 210,170 M260,80 Q290,120 270,160 M320,95 Q350,130 330,170 M380,140 Q400,180 370,210 M140,200 Q170,230 150,260 M220,210 Q250,240 230,270 M300,210 Q330,240 310,270"
-              fill="none" stroke="#3a2a1a" stroke-width="1" opacity="0.5"/>
-        <!-- латеральная борозда -->
-        <path d="M120,210 Q220,235 360,215" fill="none" stroke="#3a2a1a" stroke-width="1.6" opacity="0.7"/>
-
-        <!-- ДОЛИ (кликабельные) -->
-        <path class="zone" data-brain="frontal" d="M95,205 C75,150 110,95 175,75 C210,90 215,150 200,200 C160,225 120,220 95,205 Z"/>
-        <path class="zone" data-brain="parietal" d="M185,72 C250,52 330,60 385,105 C370,150 320,165 270,160 C230,150 205,110 185,72 Z"/>
-        <path class="zone" data-brain="temporal" d="M120,215 C170,235 250,240 320,225 C330,260 300,290 250,295 C200,295 150,270 120,215 Z"/>
-        <path class="zone" data-brain="occipital" d="M385,105 C430,145 442,205 418,248 C395,280 350,292 320,280 C330,230 360,160 385,105 Z"/>
-        <path class="zone" data-brain="cerebellum" d="M320,285 C360,285 400,300 405,330 C400,360 360,372 325,368 C300,360 295,320 320,285 Z"/>
-        <path class="zone" data-brain="brainstem" d="M250,300 C270,300 285,315 285,340 C285,360 275,378 260,385 C250,375 245,340 245,320 C245,310 248,302 250,300 Z"/>
-
-        <!-- подписи -->
-        <text class="lbl" x="120" y="150">Лобная</text>
-        <text class="lbl" x="250" y="115">Теменная</text>
-        <text class="lbl" x="180" y="262">Височная</text>
-        <text class="lbl" x="360" y="200">Затылочная</text>
-        <text class="lbl" x="330" y="330">Мозжечок</text>
-        <text class="lbl" x="292" y="360">Ствол</text>
-        <!-- указатели -->
-        <line x1="150" y1="155" x2="175" y2="170" stroke="#3a2a1a" stroke-width="0.8"/>
-        <line x1="300" y1="120" x2="300" y2="140" stroke="#3a2a1a" stroke-width="0.8"/>
-        <line x1="220" y1="258" x2="240" y2="255" stroke="#3a2a1a" stroke-width="0.8"/>
-        <line x1="395" y1="205" x2="395" y2="220" stroke="#3a2a1a" stroke-width="0.8"/>
-        <line x1="360" y1="335" x2="350" y2="330" stroke="#3a2a1a" stroke-width="0.8"/>
-      </svg>
-      <div class="cap">— Fig. I. Cerebrum, facies lateralis —</div>
-    </div>
-    <div>
-      <div class="eyebrow">Quid est cerebrum?</div>
-      <h2 style="font-size:2rem;color:var(--parch);margin-bottom:14px">Мозг — дирижёр тела</h2>
-      <p style="color:var(--cream);font-size:1.08rem;margin-bottom:14px">Головной мозг массой всего <b style="color:var(--gold)">~1,4 кг</b> содержит около <b style="color:var(--blood-bright)">86 миллиардов нейронов</b> и столько же глиальных клеток. Он потребляет <b style="color:var(--gold)">20% всей энергии тела</b>, хотя составляет лишь 2% его массы.</p>
-      <p style="color:var(--parch-dim);font-size:1.02rem;margin-bottom:18px">Нажмите на любую долю на гравюре слева — и откройте её анатомию, функции, кровоснабжение и клинические синдромы.</p>
-      <button class="stage-btn active" style="display:inline-flex" onclick="go('interactive')">Открыть интерактив →</button>
-    </div>
+  <div class="grid g4" style="margin:26px 0">
+    <div class="card"><div class="stat"><b>86</b> млрд</div><p style="color:var(--dim);margin-top:6px">нейронов в мозге человека — больше, чем звёзд в Млечном Пути.</p></div>
+    <div class="card"><div class="stat"><b>~100</b> трлн</div><p style="color:var(--dim);margin-top:6px">синапсов — связей между нейронами. Это «интернет» внутри черепа.</p></div>
+    <div class="card"><div class="stat"><b>20</b>%</div><p style="color:var(--dim);margin-top:6px">энергии и кислорода тела потребляет мозг при массе всего 2%.</p></div>
+    <div class="card"><div class="stat"><b>120</b> м/с</div><p style="color:var(--dim);margin-top:6px">скорость импульса по миелиновому волокну — быстрееFormula болида.</p></div>
   </div>
 
-  <!-- ФАКТЫ -->
-  <div class="sec-head"><span>❦</span><h2>Анатомические факты</h2></div>
-  <div class="facts">
-    <div class="fact"><div class="num"><b>86</b> млрд</div><p>Нейронов в коре и подкорке. Синапсов — до <b>1000 раз больше</b> (~100–150 трлн).</p><div class="src">Herculano-Houzel, 2009</div></div>
-    <div class="fact"><div class="num"><b>20</b>%</div><p>Энергии и кислорода тела уходит на мозг, несмотря на 2% массы. Нейроны работают на глюкозе почти без запасов.</p><div class="src">Raichle & Gusnard, 2002</div></div>
-    <div class="fact"><div class="num"><b>120</b> м/с</div><p>Скорость проведения по миелинизированным волокнам (сальтаторное проведение). Без миелина — ~1 м/с.</p><div class="src">Гайтон, Физиология</div></div>
-    <div class="fact"><div class="num"><b>~45</b> см</div><p>Длина спинного мозга. Он короче позвоночного канала, поэтому нижние корешки образуют «конский хвост».</p><div class="src">Синельников, Атлас</div></div>
-    <div class="fact"><div class="num"><b>12</b> + 31</div><p>12 пар черепных нервов и 31 пара спинномозговых. Всего 43 пары «кабелей» ЦНС.</p><div class="src">Gray's Anatomy</div></div>
-    <div class="fact"><div class="num"><b>2,5</b> ч</div><p>Сколько ликвора (CSF) обновляется полностью за сутки; всего в системе ~150 мл.</p><div class="src">Netter, Атлас</div></div>
+  <div class="prose">
+    <p>Нервная система делится на <span class="hl">центральную</span> (головной и спинной мозг) и <span class="hl">периферическую</span> (12 пар черепных и 31 пара спинномозговых нервов, вегетативная нервная система). Её задача — принимать информацию из внешнего и внутреннего мира, обрабатывать её и давать ответ: движение, секрецию, изменение тонуса сосудов.</p>
+    <p>Базовая единица — <b>нейрон</b>: тело (сома) с дендритами и длинный аксон, покрытый миелином. Импульс — это волна изменения заряда мембраны (потенциал действия), которая бежит по аксону «прыжками» от перехвата Ранвье к перехвату — это и есть та самая «скорость тока», которую мы смоделируем в разделе <a onclick="go('signal')">Проведение</a>.</p>
+    <p>Интересный факт для запоминания: <b>сам мозг боли не чувствует</b> — в нём нет ноцицепторов. Болит только его оболочки и сосуды. Поэтому операции на открытом мозге делают под местной анестезией, и пациент может разговаривать, пока хирург работает.</p>
   </div>
 
-  <!-- ИСТОРИЯ -->
-  <div class="sec-head"><span>❦</span><h2>Хроника открытий</h2></div>
-  <div class="timeline">
-    <div class="tl-item"><div class="tl-year">1543</div><h3>Везалий, «De humani corporis fabrica»</h3><p>Первая точная анатомия на основе вскрытий; гравюры мозга, ставшие эталоном на века.</p></div>
-    <div class="tl-item"><div class="tl-year">1824</div><h3>Жан-Батист Брока</h3><p>Локализовал центр речи (зона Брока) — рождение нейроанатомии функций.</p></div>
-    <div class="tl-item"><div class="tl-year">1861–74</div><h3>Вернике и гомункулус</h3><p>Зона понимания речи (Вернике); позже Пенфилд построит «карту тела» на коре.</p></div>
-    <div class="tl-item"><div class="tl-year">1891</div><h3>Нейронная доктрина</h3><p>Вальдейер-Гартц и Кахаль доказали: нервная система — из отдельных клеток, а не сплошной сети (спор с Гольджи).</p></div>
-    <div class="tl-item"><div class="tl-year">1952</div><h3>Ходжкин и Хаксли</h3><p>Математическая модель потенциала действия кальмара — Нобелевская премия 1963.</p></div>
-    <div class="tl-item"><div class="tl-year">1953</div><h3>Пациент H.M. (Генри Молейсон)</h3><p>Удаление гиппокампов показало их роль в памяти — «самая важная пациентка в истории нейронауки».</p></div>
-    <div class="tl-item"><div class="tl-year">1990-е</div><h3>ФМРТ и оптогенетика</h3><p>Неинвазивная визуализация и управление нейронами светом — новая эра атласов.</p></div>
+  <div class="sec"><h2>Хроника открытий</h2><div class="bar"></div></div>
+  <div class="grid g3">
+    <div class="card"><div class="mono" style="color:var(--gold)">1543</div><h3>Везалий</h3><p style="color:var(--dim);font-size:.92rem">«De humani corporis fabrica» — первая точная анатомия по вскрытиям. Его гравюры мозга использовались 300 лет.</p></div>
+    <div class="card"><div class="mono" style="color:var(--gold)">1861</div><h3>Брока</h3><p style="color:var(--dim);font-size:.92rem">Нашёл центр речи у пациента с моторной афазией. Доказал, что функции мозга локализованы.</p></div>
+    <div class="card"><div class="mono" style="color:var(--gold)">1906</div><h3>Кахаль</h3><p style="color:var(--dim);font-size:.92rem">Доказал нейронную доктрину: нервная система — из отдельных клеток, а не сплошной сети. Нобелевская премия.</p></div>
+    <div class="card"><div class="mono" style="color:var(--gold)">1952</div><h3>Ходжкин & Хаксли</h3><p style="color:var(--dim);font-size:.92rem">Описали математику потенциала действия на гигантском аксоне кальмара. Фундамент всей нейрофизиологии.</p></div>
+    <div class="card"><div class="mono" style="color:var(--gold)">1953</div><h3>Пациент H.M.</h3><p style="color:var(--dim);font-size:.92rem">Удалили оба гиппокампа — и он перестал запоминать новое. Так открыли роль гиппокампа в памяти.</p></div>
+    <div class="card"><div class="mono" style="color:var(--gold)">1990-е</div><h3>ФМРТ и оптогенетика</h3><p style="color:var(--dim);font-size:.92rem">Можно видеть активный мозг в реальном времени и включать/выключать нейроны светом.</p></div>
   </div>
 </section>
 
-<!-- ============ ИНТЕРАКТИВ (3 этапа) ============ -->
-<section class="page" id="interactive">
-  <div class="eyebrow">Studia Interactiva</div>
-  <h1 class="big-title"><span class="drop">I</span>nteractivum</h1>
-  <p class="lead">Три этапа исследования. Нажимайте на структуры на гравюре слева — справа откроется анатомия, функции и клиника.</p>
+<!-- ===================== ГОЛОВНОЙ МОЗГ ===================== -->
+<section class="page" id="brain">
+  <div class="eyebrow">Этап I · Encephalon</div>
+  <h1 class="title">Головной мозг</h1>
+  <p class="lead">Переключайте проекции и кликайте по зонам. Слева — схема, справа — подробный разбор отдела.</p>
 
-  <div class="stages">
-    <button class="stage-btn active" data-s="s1" onclick="stage('s1',this)"><span class="st">I</span> Головной мозг</button>
-    <button class="stage-btn" data-s="s2" onclick="stage('s2',this)"><span class="st">II</span> Спинной мозг</button>
-    <button class="stage-btn" data-s="s3" onclick="stage('s3',this)"><span class="st">III</span> Нервы и узлы</button>
+  <div class="viewtabs">
+    <button class="active" onclick="brainView('lat',this)">Латеральный вид (доли)</button>
+    <button onclick="brainView('med',this)">Сагиттальный (медиальный)</button>
   </div>
 
-  <!-- ЭТАП 1: ГОЛОВНОЙ МОЗГ -->
-  <div class="stage active" id="s1">
-    <div class="split">
-      <div class="plate">
-        <svg viewBox="0 0 460 420" class="spine-svg" xmlns="http://www.w3.org/2000/svg">
-          <rect x="10" y="10" width="440" height="400" rx="6" fill="url(#pg)"/>
-          <rect x="10" y="10" width="440" height="400" rx="6" fill="url(#hatch)"/>
-          <!-- сагиттальный разрез -->
-          <path d="M230,40 C330,40 400,110 400,210 C400,270 370,310 330,330 L310,360 L290,360 L285,335 C260,345 230,345 210,335 C160,320 120,270 120,210 C120,110 130,40 230,40 Z" fill="none" stroke="#3a2a1a" stroke-width="2.5"/>
-          <!-- мозолистое тело -->
-          <path class="zone" data-brain="corpuscallosum" d="M180,150 C210,120 280,120 320,150 C300,165 260,150 230,150 C205,150 190,160 180,150 Z"/>
-          <!-- таламус -->
-          <ellipse class="zone" data-brain="thalamus" cx="250" cy="200" rx="45" ry="32"/>
-          <!-- гипоталамус -->
-          <ellipse class="zone" data-brain="hypothalamus" cx="235" cy="245" rx="32" ry="18"/>
-          <!-- гипофиз -->
-          <circle class="zone" data-brain="pituitary" cx="210" cy="275" r="16"/>
-          <!-- гиппокамп -->
-          <path class="zone" data-brain="hippocampus" d="M160,235 C180,225 210,230 220,245 C215,260 185,262 168,252 C158,246 155,240 160,235 Z"/>
+  <div class="brainstage">
+    <div class="canvas">
+      <div class="tip" id="tip"></div>
+      <!-- ЛАТЕРАЛЬНЫЙ -->
+      <svg id="svg-lat" viewBox="0 0 520 440" xmlns="http://www.w3.org/2000/svg">
+        <path class="zone" data-k="frontal" style="color:var(--blue)" fill="var(--blue)" d="M70,250 C55,160 110,80 210,60 C250,80 250,170 235,235 C180,260 110,270 70,250 Z"/>
+        <path class="zone" data-k="parietal" style="color:var(--green)" fill="var(--green)" d="M215,58 C320,45 420,80 455,170 C440,210 380,215 320,205 C270,180 240,110 215,58 Z"/>
+        <path class="zone" data-k="temporal" style="color:var(--orange)" fill="var(--orange)" d="M120,250 C200,270 320,270 400,245 C410,300 360,340 280,345 C200,345 140,305 120,250 Z"/>
+        <path class="zone" data-k="occipital" style="color:var(--violet)" fill="var(--violet)" d="M455,170 C480,230 470,300 430,330 C410,300 405,250 400,245 C410,215 440,190 455,170 Z"/>
+        <path class="zone" data-k="cerebellum" style="color:var(--pink)" fill="var(--pink)" d="M330,350 C380,345 430,360 435,395 C420,425 360,430 320,415 C305,395 310,365 330,350 Z"/>
+        <path class="zone" data-k="brainstem" style="color:var(--teal)" fill="var(--teal)" d="M255,340 C280,340 295,360 298,390 L298,430 L262,430 L258,390 C255,365 250,350 255,340 Z"/>
+        <path class="zone" data-k="insula" style="color:#0ea5e9" fill="#0ea5e9" opacity=".85" d="M235,250 C260,245 285,250 295,265 C285,280 255,282 238,272 C230,265 230,255 235,250 Z"/>
+        <!-- борозды -->
+        <path d="M120,250 Q250,275 400,245" fill="none" stroke="#0d1117" stroke-width="2.5" opacity=".5"/>
+        <path d="M235,235 Q245,180 235,120" fill="none" stroke="#0d1117" stroke-width="2" opacity=".4"/>
+        <path d="M320,205 Q330,150 320,90" fill="none" stroke="#0d1117" stroke-width="2" opacity=".4"/>
+        <!-- маркеры -->
+        <circle class="marker" data-k="frontal" cx="150" cy="150" r="5"/>
+        <circle class="marker" data-k="parietal" cx="330" cy="130" r="5"/>
+        <circle class="marker" data-k="temporal" cx="250" cy="300" r="5"/>
+        <circle class="marker" data-k="occipital" cx="430" cy="250" r="5"/>
+        <circle class="marker" data-k="cerebellum" cx="375" cy="390" r="5"/>
+        <circle class="marker" data-k="brainstem" cx="280" cy="400" r="5"/>
+        <circle class="marker" data-k="insula" cx="265" cy="263" r="4"/>
+      </svg>
+      <!-- МЕДИАЛЬНЫЙ -->
+      <svg id="svg-med" viewBox="0 0 520 440" xmlns="http://www.w3.org/2000/svg" style="display:none">
+        <path class="zone" data-k="cortex" style="color:var(--blue)" fill="var(--blue)" d="M90,250 C70,150 130,70 260,60 C400,55 470,150 460,250 C440,230 400,210 360,210 C300,210 250,180 200,200 C150,220 120,240 90,250 Z"/>
+        <path class="zone" data-k="corpuscallosum" style="color:var(--green)" fill="var(--green)" d="M170,210 C210,170 320,170 380,200 C360,215 300,200 250,205 C210,210 185,220 170,210 Z"/>
+        <ellipse class="zone" data-k="thalamus" style="color:var(--violet)" fill="var(--violet)" cx="270" cy="245" rx="55" ry="38"/>
+        <ellipse class="zone" data-k="hypothalamus" style="color:var(--orange)" fill="var(--orange)" cx="250" cy="295" rx="40" ry="22"/>
+        <circle class="zone" data-k="pituitary" style="color:var(--pink)" fill="var(--pink)" cx="215" cy="330" r="20"/>
+        <path class="zone" data-k="hippocampus" style="color:#0ea5e9" fill="#0ea5e9" d="M180,270 C210,258 250,265 265,285 C255,305 210,308 185,295 C172,285 172,278 180,270 Z"/>
+        <path class="zone" data-k="brainstem" style="color:var(--teal)" fill="var(--teal)" d="M250,310 C275,310 290,330 292,360 L292,420 L250,420 L248,360 C245,335 245,320 250,310 Z"/>
+        <path class="zone" data-k="cerebellum" style="color:var(--pink)" fill="var(--pink)" d="M330,300 C380,290 440,315 445,370 C435,410 370,420 330,400 C315,370 315,325 330,300 Z"/>
+        <path class="zone" data-k="ventricles" style="color:#64748b" fill="#64748b" opacity=".7" d="M210,225 C235,215 270,220 285,235 C270,248 235,248 218,238 C210,232 208,228 210,225 Z"/>
+        <circle class="marker" data-k="cortex" cx="300" cy="110" r="5"/>
+        <circle class="marker" data-k="corpuscallosum" cx="270" cy="190" r="5"/>
+        <circle class="marker" data-k="thalamus" cx="270" cy="245" r="5"/>
+        <circle class="marker" data-k="hypothalamus" cx="250" cy="295" r="5"/>
+        <circle class="marker" data-k="pituitary" cx="215" cy="330" r="5"/>
+        <circle class="marker" data-k="hippocampus" cx="220" cy="285" r="5"/>
+        <circle class="marker" data-k="brainstem" cx="270" cy="370" r="5"/>
+        <circle class="marker" data-k="cerebellum" cx="380" cy="350" r="5"/>
+        <circle class="marker" data-k="ventricles" cx="245" cy="232" r="4"/>
+      </svg>
+      <div class="axis l">Спереди (лоб)</div><div class="axis r">Сзади (затылок)</div>
+    </div>
+    <div class="infopanel" id="brain-info">
+      <div class="row1"><span class="cdot" style="background:var(--blue)"></span><h3>Головной мозг</h3><span class="cat">ЦНС</span><span class="vol">Масса ~1,4 кг</span></div>
+      <div class="lat">Encephalon</div>
+      <p class="desc">Нажмите на цветную зону или точку. Здесь появится подробный разбор: строение, функции, кровоснабжение, клинические синдромы и интересный факт.</p>
+      <div class="chips" id="brain-chips"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== СПИННОЙ МОЗГ ===================== -->
+<section class="page" id="spine">
+  <div class="eyebrow">Этап II · Medulla spinalis</div>
+  <h1 class="title">Спинной мозг</h1>
+  <p class="lead">Спинной мозг — это «кабель», идущий от ствола мозга вниз по позвоночному каналу. Он не только передаёт сигналы, но и сам обрабатывает их: здесь живут рефлексы. Кликните по отделу или сегменту.</p>
+
+  <div class="prose" style="margin-bottom:24px">
+    <p>Длина спинного мозга — <b>41–45 см</b>, масса ~34–38 г. Он короче позвоночника (поэтому у взрослого заканчивается на уровне <b>L1–L2</b>), и ниже него корешки свисают в виде <span class="hl">«конского хвоста»</span> — cauda equina. Именно поэтому люмбальную пункцию делают ниже L2, чтобы не повредить мозг.</p>
+    <p>В поперечном разрезе видно <b>серое вещество</b> в форме бабочки (тела нейронов) и <b>белое вещество</b> вокруг (проводящие пути). Передние рога — двигательные, задние — чувствительные, боковые — вегетативные.</p>
+  </div>
+
+  <div class="spine-stage">
+    <div class="canvas">
+      <svg viewBox="0 0 220 560" xmlns="http://www.w3.org/2000/svg" id="spine-svg">
+        <rect x="60" y="20" width="100" height="520" rx="50" fill="var(--panel2)" stroke="var(--line2)"/>
+        <g id="seg-group"></g>
+        <text x="110" y="14" text-anchor="middle" class="ntxt" fill="var(--dim)">продолговатый мозг</text>
+        <text x="110" y="552" text-anchor="middle" class="ntxt" fill="var(--dim)">конус · cauda equina</text>
+      </svg>
+    </div>
+    <div class="infopanel" id="spine-info" style="position:static">
+      <div class="row1"><span class="cdot" style="background:var(--teal)"></span><h3>Спинной мозг</h3><span class="cat">ЦНС</span></div>
+      <div class="lat">Medulla spinalis</div>
+      <p class="desc">Выберите отдел слева (шейный, грудной, поясничный, крестцовый, копчиковый) или кликните по конкретному сегменту.</p>
+      <div class="chips" id="spine-chips"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== НЕРВЫ ===================== -->
+<section class="page" id="nerves">
+  <div class="eyebrow">Этап III · Systema nervosum</div>
+  <h1 class="title">Периферические нервы</h1>
+  <p class="lead">От мозга отходят 12 пар черепных и 31 пара спинномозговых нервов — они оплетают всё тело, как корни дерева. Кликните по зоне на силуэте, чтобы узнать нерв, его функции и что будет при повреждении.</p>
+
+  <div class="nerve-stage" style="display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;align-items:start">
+    <div class="nerve-canvas">
+      <!-- РЕПЛИКА жёлтой нервной системы (замените на своё фото — см. инструкцию ниже) -->
+      <svg viewBox="0 0 320 600" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
+        <g stroke="#e8c874" fill="none" stroke-width="1.1" opacity=".9">
+          <!-- мозг -->
+          <ellipse cx="160" cy="40" rx="34" ry="26" fill="#caa24a" stroke="#8a6a2a"/>
           <!-- ствол -->
-          <path class="zone" data-brain="brainstem" d="M230,285 C250,285 265,300 268,330 L268,380 L232,380 L230,330 C228,310 225,295 230,285 Z"/>
-          <!-- мозжечок -->
-          <path class="zone" data-brain="cerebellum" d="M290,290 C330,280 380,300 385,340 C380,375 330,385 295,372 C280,350 280,310 290,290 Z"/>
-          <!-- желудочки -->
-          <path class="zone" data-brain="ventricles" d="M200,170 C220,160 250,165 260,180 C250,190 220,190 205,182 C198,178 198,174 200,170 Z"/>
-
-          <text class="lbl" x="185" y="140">Мозолистое тело</text>
-          <text class="lbl" x="255" y="195">Таламус</text>
-          <text class="lbl" x="180" y="248">Гипотал.</text>
-          <text class="lbl" x="160" y="285">Гипофиз</text>
-          <text class="lbl" x="120" y="240">Гиппокамп</text>
-          <text class="lbl" x="275" y="345">Ствол</text>
-          <text class="lbl" x="300" y="335">Мозжечок</text>
-          <text class="lbl" x="205" y="178">Желуд.</text>
-        </svg>
-        <div class="cap">— Fig. II. Sectio sagittalis —</div>
-      </div>
-      <div class="info" id="info-s1">
-        <span class="cat">Головной мозг</span>
-        <h3>Выберите структуру</h3>
-        <p class="lat">Encephalon</p>
-        <p>На гравюре слева показан медиальный (сагиттальный) разрез. Нажмите на отдел — и справа появится его описание.</p>
-        <div class="hint">Совет: используйте кнопки ниже для быстрого перехода.</div>
-        <div class="chips" id="chips-s1"></div>
-      </div>
+          <path d="M160,66 L160,520" stroke-width="3"/>
+          <!-- сегментарные нервы -->
+          <g id="seg-nerves"></g>
+          <!-- плечевые -->
+          <path d="M160,95 Q110,120 80,200 Q60,260 50,330"/>
+          <path d="M160,95 Q210,120 240,200 Q260,260 270,330"/>
+          <path d="M80,200 Q70,250 75,300 M240,200 Q250,250 245,300"/>
+          <!-- пояснично-крестцовые -->
+          <path d="M160,430 Q120,470 105,560 M160,430 Q200,470 215,560"/>
+          <path d="M105,560 L95,595 M105,560 L115,595 M215,560 L205,595 M215,560 L225,595"/>
+        </g>
+        <!-- кликабельные зоны -->
+        <circle class="nzone" data-k="cranial" cx="160" cy="40" r="30"/>
+        <path class="nzone" data-k="brachial" d="M120,90 Q160,80 200,90 Q210,120 160,130 Q110,120 120,90 Z"/>
+        <path class="nzone" data-k="radial" d="M200,95 Q245,150 268,320 L252,325 Q230,160 192,110 Z"/>
+        <path class="nzone" data-k="median" d="M120,95 Q75,150 52,320 L68,325 Q90,160 128,110 Z"/>
+        <path class="nzone" data-k="lumbar" d="M130,300 Q160,290 190,300 Q185,340 160,345 Q135,340 130,300 Z"/>
+        <path class="nzone" data-k="sciatic" d="M160,420 Q120,470 100,560 L118,565 Q140,480 168,435 Z"/>
+        <path class="nzone" data-k="tibial" d="M160,420 Q200,470 220,560 L202,565 Q180,480 152,435 Z"/>
+        <path class="nzone" data-k="autonomic" d="M150,150 Q160,145 170,150 L170,420 Q160,425 150,420 Z"/>
+      </svg>
+      <div class="tip" id="ntip"></div>
+    </div>
+    <div class="infopanel" id="nerve-info" style="position:static">
+      <div class="row1"><span class="cdot" style="background:var(--gold)"></span><h3>Нервная система</h3><span class="cat">ПНС</span></div>
+      <div class="lat">Plexus & Nervi</div>
+      <p class="desc">Кликните по зоне на схеме (черепные нервы, плечевое сплетение, седалищный и т.д.) или по кнопкам ниже.</p>
+      <div class="chips" id="nerve-chips"></div>
     </div>
   </div>
-
-  <!-- ЭТАП 2: СПИННОЙ МОЗГ -->
-  <div class="stage" id="s2">
-    <div class="split">
-      <div class="plate">
-        <svg viewBox="0 0 200 560" class="spine-svg" xmlns="http://www.w3.org/2000/svg">
-          <rect x="5" y="5" width="190" height="550" rx="6" fill="url(#pg)"/>
-          <rect x="5" y="5" width="190" height="550" rx="6" fill="url(#hatch)"/>
-          <!-- столб сегментов -->
-          <g id="spineSeg"></g>
-          <text class="lbl" x="14" y="22">C1</text>
-          <text class="lbl" x="14" y="540">Co</text>
-        </svg>
-        <div class="cap">— Fig. III. Medulla spinalis —</div>
-      </div>
-      <div class="info" id="info-s2">
-        <span class="cat">Спинной мозг</span>
-        <h3>Выберите сегмент</h3>
-        <p class="lat">Segmenta medullae spinalis</p>
-        <p>Слева — столб сегментов. Нажмите на шейный, грудной, поясничный, крестцовый или копчиковый сегмент, чтобы узнать его дерматом, миотом и рефлексы.</p>
-        <div class="hint">C1–C8 · T1–T12 · L1–L5 · S1–S5 · Co1</div>
-        <div class="chips" id="chips-s2"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ЭТАП 3: НЕРВЫ -->
-  <div class="stage" id="s3">
-    <div class="split">
-      <div class="plate">
-        <svg viewBox="0 0 320 560" class="nerve-svg" xmlns="http://www.w3.org/2000/svg">
-          <rect x="5" y="5" width="310" height="550" rx="6" fill="url(#pg)"/>
-          <rect x="5" y="5" width="310" height="550" rx="6" fill="url(#hatch)"/>
-          <!-- силуэт -->
-          <g fill="none" stroke="#3a2a1a" stroke-width="1.6" opacity="0.8">
-            <circle cx="160" cy="60" r="34"/>
-            <path d="M160,94 L160,250"/>
-            <path d="M160,120 L95,150 L80,260 M160,120 L225,150 L240,260"/>
-            <path d="M160,250 L120,420 L115,520 M160,250 L200,420 L205,520"/>
-          </g>
-          <!-- нервы (кликабельные) -->
-          <path class="zone" data-nerve="cranial" d="M128,40 C140,20 180,20 192,40 C180,55 140,55 128,40 Z"/>
-          <path class="zone" data-nerve="brachial" d="M120,115 C140,105 180,105 200,115 C190,135 130,135 120,115 Z"/>
-          <path class="zone" data-nerve="radial" d="M200,118 L240,255 L232,262 L196,128 Z"/>
-          <path class="zone" data-nerve="median" d="M120,118 L80,258 L88,262 L126,128 Z"/>
-          <path class="zone" data-nerve="lumbar" d="M135,250 C150,240 170,240 185,250 C175,270 145,270 135,250 Z"/>
-          <path class="zone" data-nerve="sciatic" d="M160,255 L120,415 L128,420 L162,268 Z"/>
-          <path class="zone" data-nerve="tibial" d="M160,255 L200,415 L192,420 L158,268 Z"/>
-          <path class="zone" data-nerve="autonomic" d="M150,160 C158,155 162,155 170,160 L168,240 C162,244 158,244 152,240 Z"/>
-
-          <text class="lbl" x="120" y="14">Черепные</text>
-          <text class="lbl" x="120" y="100">Плечевое</text>
-          <text class="lbl" x="242" y="180">Лучевой</text>
-          <text class="lbl" x="55" y="180">Средин.</text>
-          <text class="lbl" x="135" y="235">Поясничн.</text>
-          <text class="lbl" x="100" y="340">Седалищ.</text>
-          <text class="lbl" x="205" y="340">Больш.</text>
-          <text class="lbl" x="175" y="205">Вегетат.</text>
-        </svg>
-        <div class="cap">— Fig. IV. Systema nervosum —</div>
-      </div>
-      <div class="info" id="info-s3">
-        <span class="cat">Периферическая НС</span>
-        <h3>Выберите нерв</h3>
-        <p class="lat">Nervi peripherici</p>
-        <p>Слева — схема нервной системы. Нажмите на нерв или сплетение, чтобы узнать его происхождение, иннервацию и симптомы поражения.</p>
-        <div class="hint">12 пар черепных + спинномозговые + вегетативная</div>
-        <div class="chips" id="chips-s3"></div>
-      </div>
-    </div>
-  </div>
+  <div class="note">📷 <b>Как вставить твою картинку нервной системы:</b> сохрани её как <span class="mono">nerves.jpg</span> рядом с index.html и замени блок <span class="mono">&lt;svg ...&gt;...&lt;/svg&gt;</span> внутри <span class="mono">.nerve-canvas</span> на <span class="mono">&lt;img src="nerves.jpg" alt="нервы"&gt;</span> (стили для img уже прописаны). Кликабельные зоны можно оставить поверх как прозрачный SVG-оверлей.</div>
 </section>
 
-<!-- ============ ПРОВЕДЕНИЕ СИГНАЛА ============ -->
+<!-- ===================== ПРОВЕДЕНИЕ ===================== -->
 <section class="page" id="signal">
-  <div class="eyebrow">Via Nervorum</div>
-  <h1 class="big-title"><span class="drop">V</span>ia · <span class="drop">S</span>igni</h1>
-  <p class="lead">Как рождается и проходит нервный импульс: от укола пальца до движения руки. Нажимайте «Далее» — путь загорается шаг за шагом.</p>
+  <div class="eyebrow">Нейрофизиология · Via Nervorum</div>
+  <h1 class="title">Проведение сигнала</h1>
+  <p class="lead">Разберём на живом примере: <b>вы коснулись горячей чашки</b>. Как сигнал доходит до мозга, как рождается движение и как нерв влияет на органы. Нажмите «Далее» — и следите за бегущим импульсом.</p>
 
-  <div class="signal-wrap" style="margin-top:26px">
-    <div class="plate">
-      <svg viewBox="0 0 460 520" class="signal-svg" xmlns="http://www.w3.org/2000/svg">
-        <rect x="10" y="10" width="440" height="500" rx="6" fill="url(#pg)"/>
-        <rect x="10" y="10" width="440" height="500" rx="6" fill="url(#hatch)"/>
-        <!-- человек -->
-        <g fill="none" stroke="#3a2a1a" stroke-width="1.6" opacity="0.85">
-          <circle cx="230" cy="70" r="34"/>
-          <path d="M230,104 L230,300"/>
-          <path d="M230,140 L120,200 L90,300"/>
-          <path d="M230,140 L340,200 L370,300"/>
-          <path d="M230,300 L180,470 M230,300 L280,470"/>
+  <div class="sig-stage">
+    <div class="canvas">
+      <svg viewBox="0 0 460 520" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="var(--line2)" stroke-width="1.6" opacity=".7">
+          <circle cx="230" cy="80" r="36"/><path d="M230,116 L230,320"/>
+          <path d="M230,150 L110,210 L80,320"/><path d="M230,150 L350,210 L380,320"/>
+          <path d="M230,320 L180,480 M230,320 L280,480"/>
         </g>
-        <!-- пути -->
-        <path class="flow" data-flow="1" d="M90,300 C70,250 120,210 160,190 C200,170 220,150 230,120"/>
-        <path class="flow" data-flow="2" d="M230,120 C230,90 230,80 230,70"/>
-        <path class="flow" data-flow="3" d="M230,70 C230,90 230,110 230,130 C240,160 260,180 280,200 C320,230 350,260 370,300"/>
-        <!-- узлы -->
-        <circle class="node" data-node="receptor" cx="90" cy="300" r="11"/>
-        <circle class="node" data-node="afferent" cx="160" cy="190" r="9"/>
-        <circle class="node" data-node="spinal" cx="230" cy="130" r="10"/>
-        <circle class="node" data-node="thalamus" cx="230" cy="95" r="9"/>
-        <circle class="node" data-node="cortex" cx="230" cy="70" r="11"/>
-        <circle class="node" data-node="efferent" cx="300" cy="210" r="9"/>
-        <circle class="node" data-node="effector" cx="370" cy="300" r="11"/>
-        <text class="ntxt" x="60" y="325">Рецептор</text>
-        <text class="ntxt" x="120" y="180">Афферент</text>
-        <text class="ntxt" x="245" y="132">Спин.мозг</text>
-        <text class="ntxt" x="245" y="98">Таламус</text>
-        <text class="ntxt" x="248" y="62">Кора</text>
-        <text class="ntxt" x="305" y="212">Эфферент</text>
-        <text class="ntxt" x="350" y="325">Мышца</text>
+        <path class="flow" data-f="1" d="M80,320 C60,260 120,220 160,200 C200,180 220,150 230,120"/>
+        <path class="flow" data-f="2" d="M230,120 C230,100 230,90 230,80"/>
+        <path class="flow" data-f="3" d="M230,80 C230,100 230,120 230,140 C240,170 260,190 280,210 C320,240 360,270 380,320"/>
+        <circle class="node" data-n="receptor" cx="80" cy="320" r="12"/>
+        <circle class="node" data-n="afferent" cx="160" cy="200" r="9"/>
+        <circle class="node" data-n="spinal" cx="230" cy="140" r="11"/>
+        <circle class="node" data-n="thalamus" cx="230" cy="105" r="9"/>
+        <circle class="node" data-n="cortex" cx="230" cy="80" r="12"/>
+        <circle class="node" data-n="efferent" cx="300" cy="215" r="9"/>
+        <circle class="node" data-n="effector" cx="380" cy="320" r="12"/>
+        <text class="ntxt" x="48" y="345">Рецептор</text>
+        <text class="ntxt" x="120" y="190">Афферент</text>
+        <text class="ntxt" x="245" y="142">Спинной мозг</text>
+        <text class="ntxt" x="245" y="108">Таламус</text>
+        <text class="ntxt" x="250" y="72">Кора</text>
+        <text class="ntxt" x="305" y="218">Эфферент</text>
+        <text class="ntxt" x="360" y="345">Мышца</text>
+        <!-- бегущий импульс -->
+        <circle class="pulse" r="6" id="pulse" style="display:none">
+          <animateMotion id="am" dur="1.2s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#mp"/></animateMotion>
+        </circle>
+        <path id="mp" fill="none" stroke="none" d="M80,320 C60,260 120,220 160,200 C200,180 220,150 230,120 C230,100 230,90 230,80"/>
       </svg>
-      <div class="cap">— Fig. V. Via reflexa et voluntaria —</div>
     </div>
     <div>
-      <div class="info" style="min-height:auto">
-        <span class="cat">Нейрофизиология</span>
-        <h3>Путь нервного импульса</h3>
-        <p class="lat">Receptor → Via afferens → Centrum → Via efferens → Effector</p>
-        <p>Разберём по шагам, как сигнал от боли в пальце доходит до мозга и обратно — и как рождается движение.</p>
-        <div class="step-controls">
-          <button id="prevStep" onclick="step(-1)" disabled>← Назад</button>
-          <button id="nextStep" onclick="step(1)">Далее →</button>
-          <button onclick="step(0)">Сброс</button>
-        </div>
-        <div class="step-box" id="stepBox">
-          <div class="sn">Исходная точка</div>
-          <h4>Укол пальца</h4>
-          <p>Нажмите «Далее», чтобы проследить путь сигнала по шагам.</p>
-        </div>
+      <div class="stepctl">
+        <button id="prev" onclick="step(-1)" disabled>← Назад</button>
+        <button id="next" onclick="step(1)">Далее →</button>
+        <button onclick="step(0)">Сброс</button>
+        <button id="play" onclick="togglePlay()">▶ Симуляция тока</button>
       </div>
+      <div class="stepbox" id="stepbox"><div class="sn">Исходная точка</div><h4>🔥 Горячая чашка</h4><p>Пальц касается обжигающей поверхности. Нажмите «Далее» — и проследите путь сигнала по шагам.</p></div>
     </div>
   </div>
-</section>
 
-<!-- ============ ИСТОЧНИКИ ============ -->
-<section class="page" id="sources">
-  <div class="eyebrow">Bibliographia</div>
-  <h1 class="big-title"><span class="drop">S</span>ources</h1>
-  <p class="lead">Материалы составлены по классическим университетским учебникам и атласам.</p>
-  <div class="facts" style="margin-top:24px">
-    <div class="fact"><h3 style="color:var(--parch);font-size:1.2rem">Атлас анатомии человека</h3><p>Р.Д. Синельников, Я.Р. Синельников — том 2 (нервная система).</p></div>
-    <div class="fact"><h3 style="color:var(--parch);font-size:1.2rem">Анатомия человека</h3><p>М.Г. Привес, Н.К. Лысенков, В.И. Бушкович.</p></div>
-    <div class="fact"><h3 style="color:var(--parch);font-size:1.2rem">Медицинская физиология</h3><p>А. Гайтон, Дж. Холл — разделы о нервной системе.</p></div>
-    <div class="fact"><h3 style="color:var(--parch);font-size:1.2rem">Gray's Anatomy</h3><p>The Anatomical Basis of Clinical Practice, 42nd ed.</p></div>
-    <div class="fact"><h3 style="color:var(--parch);font-size:1.2rem">Atlas of Human Anatomy</h3><p>Frank H. Netter.</p></div>
-    <div class="fact"><h3 style="color:var(--parch);font-size:1.2rem">Гравюры (общ. достояние)</h3><p>Wellcome Collection, Wikimedia Commons — Везалий, Грей, Кросс.</p></div>
+  <div class="sec"><h2>Симуляция: влияние на органы</h2><div class="bar"></div></div>
+  <div class="prose" style="margin-bottom:14px">
+    <p>Вегетативная нервная система управляет внутренними органами и работает <b>автономно</b> — вы не можете сознательно ускорить сердце. Она делится на два «противоположных» отдела. Переключите режим и смотрите, как «меняется настройка» органов в реальном времени.</p>
   </div>
+  <div class="modebtns">
+    <button class="symp" onclick="setMode('symp')">⚡ Симпатика · «бей или беги»</button>
+    <button class="para on" onclick="setMode('para')">🌿 Парасимпатика · «отдых и пищеварение»</button>
+  </div>
+  <div class="organs" id="organs"></div>
 </section>
 
-<footer>
-  <span class="goth">Neuro Atlas</span>
-  Образовательный проект по анатомии нервной системы · MMXXVI
-  <div class="srcs">Синельников · Привес · Гайтон · Gray's Anatomy · Netter · Herculano-Houzel · Hodgekin & Huxley</div>
-</footer>
+<footer>NeuroAtlas · образовательный интерактивный атлас нервной системы · MMXXVI<br>Источники данных: Синельников, Привес, Гайтон & Холл, Gray's Anatomy, Netter, Herculano-Houzel (2009).</footer>
 
 <script>
-/* ================= ДАННЫЕ ================= */
-const brainData = {
-  frontal:{t:"Лобная доля",lat:"Lobus frontalis",cat:"Конечный мозг",d:"Самая крупная доля (~1/3 коры). Впереди центральной (Роландовой) борозды. Отвечает за произвольные движения, речь, планирование и личность.",f:["Первичная моторная кора — прецентральная извилина (поле 4 Бродмана)","Центр Брока (поля 44–45) — моторная речь","Префронтальная кора — планирование, контроль, личность","Фронтальное глазодвигательное поле (поле 8)"],c:"Поражение: контралатеральный паралич, моторная афазия, лобный синдром (расторможенность/апатия). Кровоснабжение: передняя и средняя мозговые артерии."},
-  parietal:{t:"Теменная доля",lat:"Lobus parietalis",cat:"Конечный мозг",d:"Позади центральной борозды. Первичная соматосенсорная кора — «карта тела» (гомункулус Пенфилда).",f:["Постцентральная извилина — осязание, боль, температура (поля 1–3)","Пространственная ориентация, внимание","Угловая извилина — чтение, счёт","Надкраевая извилина"],c:"Поражение справа — левосторонний игнор (аносогнозия); слева — апраксия, синдром Герстмана. Кровоснабжение: средняя мозговая артерия."},
-  temporal:{t:"Височная доля",lat:"Lobus temporalis",cat:"Конечный мозг",d:"Ниже латеральной (Сильвиевой) борозды. Слух, понимание речи, память, эмоции.",f:["Первичная слуховая кора — извилины Гешля (поля 41–42)","Центр Вернике (поле 22) — понимание речи","Гиппокамп и парагиппокампальная извилина — память","Веретенообразная извилина — узнавание лиц"],c:"Поражение: сенсорная афазия, прозопагнозия, височная эпилепсия. Кровоснабжение: средняя и задняя мозговые артерии."},
-  occipital:{t:"Затылочная доля",lat:"Lobus occipitalis",cat:"Конечный мозг",d:"Задняя доля — центр зрения. Первичная кора V1 лежит на дне шпорной борозды.",f:["V1 (поле 17) — первичная зрительная кора","V2–V5 — цвет, движение, форма","Зрительная радиация (пучок Грациоле)"],c:"Поражение: гомонимная гемианопсия, корковая слепота, зрительная агнозия. Кровоснабжение: задняя мозговая артерия."},
-  cerebellum:{t:"Мозжечок",lat:"Cerebellum",cat:"Задний мозг",d:"В задней черепной ямке. ~50% всех нейронов мозга! Координация, баланс, моторное обучение. Кора из 3 слоёв, белое вещество — arbor vitae.",f:["Червь — поза и равновесие","Полушария — координация движений","Зубчатое ядро — выход к коре","Ножки: верхние, средние, нижние"],c:"Поражение: атаксия, интенционный тремор, дизартрия, нистагм. Кровоснабжение: SCA, AICA, PICA."},
-  brainstem:{t:"Ствол мозга",lat:"Truncus encephali",cat:"Ствол",d:"Средний мозг + мост + продолговатый. Жизненно важные центры и ядра черепных нервов III–XII.",f:["Средний мозг: четверохолмие, красное ядро, чёрная субстанция","Мост: ядра V–VIII, мостовые ядра","Продолговатый: дыхательный и сосудодвигательный центры","Ретикулярная формация — сознание"],c:"Поражение: альтернирующие синдромы, кома, нарушение дыхания. Синдром «запертого человека» (базильная часть моста)."},
-  corpuscallosum:{t:"Мозолистое тело",lat:"Corpus callosum",cat:"Белое вещество",d:"Крупнейшая спайка (~200 млн аксонов), соединяет полушария. Колено, тело, валик.",f:["Обмен информацией между полушариями","Интеграция сенсорных и моторных сигналов"],c:"Разрыв: синдром «расщеплённого мозга», тактильная анонимия левой руки."},
-  thalamus:{t:"Таламус",lat:"Thalamus",cat:"Промежуточный мозг",d:"Парный «зрительный бугор», релейная станция: вся чувствительность (кроме обоняния) идёт через него в кору.",f:["VPL/VPM — тело и лицо","LGN — зрение, MGN — слух","Медиальное дорсальное — префронтальная кора","Управление сном и бодрствованием"],c:"Поражение: таламический синдром Дежерина-Русси (гемипотерия с жгучими болями). Кровоснабжение: задняя мозговая артерия."},
-  hypothalamus:{t:"Гипоталамус",lat:"Hypothalamus",cat:"Промежуточный мозг",d:"Маленький (~4 г), но главный центр гомеостаза и эндокринного контроля через гипофиз.",f:["Супрахиазматическое ядро — циркадные ритмы","Вентромедиальное — насыщение, латеральное — голод","Паравентрикулярное/супраоптическое — окситоцин, АДГ","Мамиллярные тела — память"],c:"Поражение: несахарный диабет, ожирение/кахексия, нарушения сна. Синдром Вернике–Корсакова (мамиллярные тела)."},
-  pituitary:{t:"Гипофиз",lat:"Hypophysis",cat:"Эндокринная",d:"«Дирижёр» желез. В турецком седле, связан воронкой с гипоталамусом.",f:["Аденогипофиз: СТГ, ТТГ, АКТГ, ФСГ, ЛГ, пролактин","Нейрогипофиз: окситоцин, вазопрессин"],c:"Опухоль → битемпоральная гемианопсия (давление на хиазму). Нанизм/гигантизм, болезнь Кушинга."},
-  hippocampus:{t:"Гиппокамп",lat:"Hippocampus",cat:"Лимбическая система",d:"В медиальной височной доле. Перевод кратковременной памяти в долговременную, пространственная навигация.",f:["Формирование декларативной памяти","Клетки места — «GPS» мозга","Консолидация во сне"],c:"Двустороннее удаление → антероградная амнезия (пациент H.M.). Ранняя атрофия при болезни Альцгеймера."},
-  ventricles:{t:"Желудочки мозга",lat:"Ventriculi cerebri",cat:"Ликворная система",d:"Система полостей с ликвором: боковые, III, IV, водопровод. Сосудистые сплетения продуцируют CSF (~0,35 мл/мин).",f:["Амортизация, питание, удаление метаболитов","Поддержание внутричерепного давления"],c:"Закупорка → гидроцефалия. Кровоизлияние в желудочки — у новорождённых."},
-  insula:{t:"Островковая доля",lat:"Insula",cat:"Конечный мозг",d:"Скрыта в глубине латеральной борозды под крышечками.",f:["Вкус, интероцепция, эмоции","Вегетативная регуляция, эмпатия"],c:"Поражение: нарушение вкуса, интроспекции."},
-  limbic:{t:"Лимбическая система",lat:"Systema limbicum",cat:"Функциональная",d:"Поясная извилина, гиппокамп, миндалина, свод, мамиллярные тела — «эмоциональный мозг».",f:["Эмоции, мотивация, память","Реакция страха (амигдала)","Вегетативные компоненты"],c:"Поражение: синдром Клювера–Бьюси, аффективные расстройства, эпилепсия."},
-  basalganglia:{t:"Базальные ганглии",lat:"Ganglia basales",cat:"Подкорка",d:"Хвостатое ядро, скорлупа, бледный шар, чёрная субстанция, субталамус. Регуляция инициации движений.",f:["Запуск и торможение движений","Моторное обучение, привычки","Процедурная память"],c:"Паркинсон (дегенерация чёрной субстанции), хорея Гентингтона, гемибаллизм."},
-  meninges:{t:"Оболочки мозга",lat:"Meninges",cat:"Защита",d:"Твёрдая (dura), паутинная (arachnoidea), мягкая (pia). Субарахноидальное пространство с ликвором.",f:["Механическая защита","Венозные синусы в dura","Паутинные грануляции — отток CSF"],c:"Менингит; эпидуральная/субдуральная гематома; субарахноидальное кровоизлияние."},
-  bloodsupply:{t:"Кровоснабжение",lat:"Circulus arteriosus",cat:"Сосуды",d:"Виллизиев круг соединяет передний (сонные) и задний (базилярная) бассейны. Гематоэнцефалический барьер.",f:["ACA, MCA, PCA","Венозные синусы → яремная вена"],c:"Ишемический/геморрагический инсульт; аневризма Виллизиева круга."},
-  cranialnerves:{t:"Черепные нервы",lat:"Nervi craniales",cat:"Периферия",d:"12 пар, отходящих от мозга. I–II от переднего мозга, III–XII от ствола.",f:["I обонят., II зрит. — чувств.","III, IV, VI — глазодвиг.","V тройнич. — лицо; VII лицев.","VIII слух; IX, X — глотка/висцер.","XI, XII — шея/язык"],c:"Паралич Белла (VII), тригеминальная невралгия (V), птоз (III)."}
+/* ============ ДАННЫЕ ============ */
+const B={
+ frontal:{t:"Лобная доля",lat:"Lobus frontalis",cat:"Конечный мозг",c:"var(--blue)",vol:"Доля объёма: 41%",
+  d:"Самая крупная доля коры — около трети всей площади. Именно здесь живёт то, что мы называем «личностью»: планирование, контроль импульсов, речь и произвольные движения. Прецентральная извилина (перед центральной бороздой) — моторная карта тела, где каждая область управляет своей группой мышц.",
+  f:["Первичная моторная кора (поле 4 Бродмана) — произвольные движения","Центр Брока (поля 44–45) — моторная организация речи","Префронтальная кора — планирование, решения, рабочая память","Фронтальное глазодвигательное поле (поле 8) — произвольные движения глаз"],
+  b:"Передняя мозговая артерия (медиальная поверхность) и средняя мозговая артерия (латеральная).",
+  cl:"Поражение: контралатеральный гемипарез, моторная (экспрессивная) афазия Брока, лобный синдром — расторможенность или апатия, потеря критики.",
+  fact:"Классика: случай Финеаса Гейджа (1848) — после сквозного ранения лобных долей он выжил, но стал другим человеком. Так впервые связали лобную кору с личностью."},
+ parietal:{t:"Теменная доля",lat:"Lobus parietalis",cat:"Конечный мозг",c:"var(--green)",vol:"Доля объёма: 19%",
+  d:"Позади центральной борозды лежит постцентральная извилина — первичная соматосенсорная кора, где тело представлено в виде «гомункулуса»: губы и кисти занимают непропорционально много места, потому что чувствительнее всего. Теменная доля интегрирует осязание, боль, температуру и положение конечностей в единый образ.",
+  f:["Постцентральная извилина (поля 1–3) — осязание, боль, температура, проприоцепция","Пространственная ориентация и внимание (особенно правая доля)","Угловая извилина — чтение и счёт","Надкраевая извилина — праксис (сложные движения)"],
+  b:"Средняя мозговая артерия (латеральная), передняя мозговая (медиальная).",
+  cl:"Поражение справа — левосторонний игнор (больной не замечает левую половину тела); слева — апраксия, синдром Герстмана (agraphia, acalculia, агнозия пальцев).",
+  fact:"Гомункулус Пенфилда (1937): стимулируя кору во время операций, хирург «вызывал» ощущения в конкретных точках тела — так построили сенсорную карту."},
+ temporal:{t:"Височная доля",lat:"Lobus temporalis",cat:"Конечный мозг",c:"var(--orange)",vol:"Доля объёма: 16%",
+  d:"Ниже латеральной (Сильвиевой) борозды. Здесь обрабатывается слух и понимание речи, а во внутренней части лежат гиппокамп и миндалина — память и эмоции. Височная доля буквально «расшифровывает» слова, которые вы слышите.",
+  f:["Извилины Гешля (поля 41–42) — первичная слуховая кора","Центр Вернике (поле 22) — понимание речи","Гиппокамп — долговременная память","Веретенообразная извилина — узнавание лиц","Миндалина (амигдала) — страх и эмоции"],
+  b:"Средняя мозговая артерия (латеральная), задняя мозговая (медиальная/нижняя).",
+  cl:"Поражение: сенсорная (импрессивная) афазия Вернике — речь плавная, но бессмысленная; прозопагнозия (не узнаёт лица); височная эпилепсия с обонятельными/эмоциональными аурами.",
+  fact:"При височной эпилепсии люди иногда ощущают запахи или «дежавю» до приступа — это разряд в лимбических структурах."},
+ occipital:{t:"Затылочная доля",lat:"Lobus occipitalis",cat:"Конечный мозг",c:"var(--violet)",vol:"Доля объёма: 12%",
+  d:"Самая маленькая доля, но именно здесь рождается зрение. Первичная зрительная кора V1 лежит на дне шпорной борозды и получает информацию от латерального коленчатого тела таламуса. Отсюда сигнал расходится в зоны V2–V5 — цвет, форма, движение.",
+  f:["V1 (поле 17) — первичная зрительная кора","V4 — восприятие цвета","V5/MT — восприятие движения","Зрительная радиация (пучок Грациоле)"],
+  b:"Задняя мозговая артерия.",
+  cl:"Поражение: гомонимная гемианопсия (выпадает половина поля зрения), корковая слепота при двустороннем поражении, ахроматопсия (не видит цвета).",
+  fact:"Мозг обрабатывает зрение «наоборот»: нижняя часть сетчатки проецируется в верхние отделы V1 и наоборот — всё перевёрнуто и инвертировано."},
+ cerebellum:{t:"Мозжечок",lat:"Cerebellum",cat:"Задний мозг",c:"var(--pink)",vol:"Доля объёма: 10%",
+  d:"«Малый мозг» в задней черепной ямке. В нём сосредоточено около половины всех нейронов мозга — при массе всего ~150 г. Мозжечок не начинает движение, а сравнивает задуманное с выполнением и корректирует его в реальном времени, делая движения плавными и точными.",
+  f:["Червь — поза и равновесие","Полушария — координация и точность движений","Зубчатое ядро — выход к коре (моторное обучение)","Кора: молекулярный, ганглионарный (клетки Пуркинье), зернистый слои"],
+  b:"Верхняя (SCA), передняя нижняя (AICA) и задняя нижняя (PICA) мозжечковые артерии.",
+  cl:"Поражение: атаксия (неуверенная походка), интенционный тремор, дизартрия («скандированная» речь), нистагм, гипотония.",
+  fact:"Алкоголь первым делом «отключает» мозжечок — отсюда шаткая походка и нарушение координации у пьяного."},
+ brainstem:{t:"Ствол мозга",lat:"Truncus encephali",cat:"Ствол",c:"var(--teal)",vol:"Жизненно важный",
+  d:"Соединяет мозг со спинным. Состоит из среднего мозга, моста (Варолиев мост) и продолговатого мозга. Здесь — ядра черепных нервов III–XII и центры дыхания, сердцебиения и давления. Повреждение ствола часто несовместимо с жизнью.",
+  f:["Средний мозг: четверохолмие (ориентировочные рефлексы), красное ядро, чёрная субстанция (дофамин)","Мост: ядра V–VIII, мостовые ядра к мозжечку","Продолговатый: дыхательный и сосудодвигательный центры, пирамиды","Ретикулярная формация — уровень сознания и сна"],
+  b:"Базилярная и позвоночные артерии, задние мозговые артерии.",
+  cl:"Альтернирующие синдромы (перекрёстные параличи), кома при поражении ретикулярной формации, синдром «запертого человека» (базильная часть моста).",
+  fact:"Чёрная субстанция производит дофамин. Её гибель — причина болезни Паркинсона (тремор, скованность)."},
+ insula:{t:"Островковая доля",lat:"Insula",cat:"Конечный мозг",c:"#0ea5e9",vol:"Скрытая доля",
+  d:"Спрятана в глубине латеральной борозды под крышечками лобной, теменной и височной долей. Видна только если раздвинуть борозду. Отвечает за вкус, интероцепцию — ощущение внутреннего состояния тела — и эмоциональное осознание.",
+  f:["Первичная вкусовая кора","Интероцепция — ощущение голода, тошноты, сердцебиения","Эмпатия и социальное познание","Вегетативная регуляция"],
+  b:"Островковые ветви средней мозговой артерии.",
+  cl:"Поражение: нарушение вкуса, снижение осознания своих эмоций, вегетативные расстройства.",
+  fact:"Островок активируется при ощущении «тошноты от чужих страданий» — его называют центром эмпатии."},
+ cortex:{t:"Кора полушарий",lat:"Neocortex",cat:"Конечный мозг",c:"var(--blue)",vol:"Доля объёма: 77%",
+  d:"Медиальная (внутренняя) поверхность коры окружает мозолистое тело и включает поясную извилину — часть лимбической системы. Кора — это 6 слоёв нейронов толщиной всего 1,5–4,5 мм, но если её развернуть, это лист площадью ~2 м².",
+  f:["Высшая когнитивная интеграция","Эмоциональная регуляция (поясная кора)","Сенсомоторная обработка","Анализ зрительных и слуховых образов"],
+  b:"Передняя, средняя и задняя мозговые артерии.",
+  cl:"Диффузное поражение (гипоксия, болезнь Альцгеймера) — деменция, утрата памяти и личности.",
+  fact:"Нейроны коры образуют ~70% серого вещества мозга, но занимают меньше 3% его массы — всё благодаря тонкости и складчатости."},
+ corpuscallosum:{t:"Мозолистое тело",lat:"Corpus callosum",cat:"Белое вещество",c:"var(--green)",vol:"200+ млн волокон",
+  d:"Крупнейшая спайка мозга — пучок из 200–250 миллионов миелинизированных аксонов, соединяющий левое и правое полушария. Состоит из рострума, колена, тела и валика. Без него полушария работали бы как два независимых мозга.",
+  f:["Обмен информацией между полушариями","Координация совместной работы при сложных задачах","Интеграция сенсорных и моторных сигналов"],
+  b:"Передняя мозговая (колено, тело), задняя мозговая (валик).",
+  cl:"Разрыв → синдром «расщеплённого мозга»: левая рука «не слушается» правого полушария, тактильная анонимия.",
+  fact:"При тяжёлой эпилепсии мозолистое тело иногда намеренно рассекают (каллозотомия), чтобы остановить распространение судорог между полушариями."},
+ thalamus:{t:"Таламус",lat:"Thalamus",cat:"Промежуточный мозг",c:"var(--violet)",vol:"Релейная станция",
+  d:"Парный «зрительный бугор» над стволом. Вся чувствительность (кроме обоняния) сначала проходит через таламус, который фильтрует и направляет её в нужную зону коры. Это «главный диспетчер» сознания.",
+  f:["VPL/VPM — чувствительность тела и лица","LGN — зрение, MGN — слух","Медиальное дорсальное ядро — связь с префронтальной корой","Регуляция сна и бодрствования"],
+  b:"Таламогенные ветви задней мозговой артерии.",
+  cl:"Таламический синдром Дежерина–Русси: контралатеральная потеря чувствительности с последующими жгучими болями.",
+  fact:"Во время сна таламус «закрывает ворота» сенсорной информации — именно поэтому мы не просыпаемся от каждого прикосновения."},
+ hypothalamus:{t:"Гипоталамус",lat:"Hypothalamus",cat:"Промежуточный мозг",c:"var(--orange)",vol:"Масса ~4 г",
+  d:"Несмотря на крошечный размер, это главный центр гомеостаза: температура, голод, жажда, сон, эмоции и эндокринная система. Он управляет гипофизом и связывает нервную и гормональную системы.",
+  f:["Супрахиазматическое ядро — циркадные ритмы (часы тела)","Вентромедиальное — насыщение, латеральное — голод","Паравентрикулярное/супраоптическое — окситоцин и вазопрессин","Мамиллярные тела — память"],
+  b:"Ветви передней и задней мозговых артерий, задняя соединительная.",
+  cl:"Поражение: несахарный диабет, ожирение/кахексия, нарушения сна, синдром Вернике–Корсакова (мамиллярные тела).",
+  fact:"Гипоталамус — единственный отдел, напрямую «видящий» состав крови: там есть терморецепторы и осморецепторы."},
+ pituitary:{t:"Гипофиз",lat:"Hypophysis",cat:"Эндокринная",c:"var(--pink)",vol:"Размер с горошину",
+  d:"«Дирижёр» всех желёз тела, висящий на воронке под гипоталамусом в турецком седле. Передняя доля (аденогипофиз) синтезирует тропные гормоны, задняя (нейрогипофиз) хранит окситоцин и вазопрессин.",
+  f:["Аденогипофиз: СТГ (рост), ТТГ, АКТГ, ФСГ, ЛГ, пролактин","Нейрогипофиз: окситоцин, вазопрессин (АДГ)"],
+  b:"Гипофизарная портальная система (от гипоталамуса).",
+  cl:"Опухоль → битемпоральная гемианопсия (давит на зрительный перекрёст). Избыток СТГ → акромегалия/гигантизм.",
+  fact:"Гипофиз вырабатывает гормоны роста, лактации, стресса и половые — всего более 7 ключевых гормонов."},
+ hippocampus:{t:"Гиппокамп",lat:"Hippocampus",cat:"Лимбическая система",c:"#0ea5e9",vol:"Память",
+  d:"Извитая структура в медиальной височной доле, по форме напоминающая морского конька. Ключевая для перевода кратковременной памяти в долговременную и для пространственной навигации — «клетки места».",
+  f:["Формирование декларативной (событийной) памяти","Консолидация во время сна","Пространственная навигация (клетки места)","Эпизодическая память"],
+  b:"Медиальная височная ветвь задней мозговой артерии.",
+  cl:"Двустороннее удаление → антероградная амнезия (пациент H.M.). Ранняя атрофия — маркер болезни Альцгеймера.",
+  fact:"У лондонских таксистов гиппокамп крупнее среднего — тренировка пространственной памяти буквально меняла размер мозга."},
+ ventricles:{t:"Желудочки мозга",lat:"Ventriculi cerebri",cat:"Ликворная система",c:"#64748b",vol:"~150 мл CSF",
+  d:"Система сообщающихся полостей, заполненных спинномозговой жидкостью (ликвором). Сосудистые сплетения продуцируют ~0,35 мл/мин, весь ликвор обновляется 3–4 раза в сутки.",
+  f:["Амортизация мозга","Питание и удаление метаболитов","Поддержание внутричерепного давления"],
+  b:"Хориоидальные артерии.",
+  cl:"Закупорка водопровода → гидроцефалия (увеличение головы у детей).",
+  fact:"Во время сна мозг буквально «промывается»: глифматическая система усиливает отток ликвора, вымывая токсины."}
 };
-
-const spineData = {
-  C:{t:"Шейные сегменты",lat:"C1–C8",cat:"Шейное утолщение",d:"Иннервация шеи, диафрагмы и верхней конечности. C5–T1 образуют плечевое сплетение.",f:["C3–C5 — диафрагма (n. phrenicus)","C5–C6 — сгибание плеча/локтя","C6–C7 — разгибание, кисть","C8–T1 — мелкие мышцы кисти"],c:"Поражение выше C5 → нарушение дыхания. Рефлекс: бицепс (C5–6), надкостнично-лучевой (C5–6), трицепс (C7–8)."},
-  T:{t:"Грудные сегменты",lat:"T1–T12",cat:"Грудной отдел",d:"Иннервация межрёберных мышц и передней стенки живота. Симпатические центры T1–L2.",f:["T1 — мелкие мышцы кисти","T2–T6 — межрёберные, сердце","T7–T12 — мышцы живота","Сидеро-спинальный центр (C8–T2)"],c:"Поражение → парез мышц туловища. Рефлексы: брюшные (T7–12), cremasteric (T12–L1)."},
-  L:{t:"Поясничные сегменты",lat:"L1–L5",cat:"Поясничное утолщение",d:"Нижняя конечность. Поясничное и крестцовое сплетения.",f:["L2–L4 — сгибание бедра, колено","L4–L5 — тыльное сгибание стопы","L5–S1 — подошвенное сгибание","Рефлекс: коленный (L2–4), ахиллов (S1–2)"],c:"Радикулопатия L5 → «повисшая стопа». Конский хвост (L1–L2 вниз)."},
-  S:{t:"Крестцовые сегменты",lat:"S1–S5",cat:"Крестцовое утолщение",d:"Тазовые органы, нижняя конечность. Парасимпатические центры S2–S4.",f:["S2–S4 — мочевой пузырь, дефекация, эрекция","S1–S2 — ахиллов рефлекс, стопа","Седалищный нерв (L4–S3)"],c:"Поражение S2–4 → нейрогенный мочевой пузырь, импотенция. Люмбальная пункция — L3–4/L4–5."},
-  Co:{t:"Копчиковый сегмент",lat:"Co1",cat:"Конус",d:"Минимальная иннервация, зона промежности (анальная область).",f:["Кожица промежности","Сфинктер ануса (частично)"],c:"Конус (conus medullaris) на уровне L1–L2."}
+const S={
+ C:{t:"Шейные сегменты",lat:"C1–C8",cat:"Шейное утолщение",c:"var(--blue)",
+  d:"Иннервация шеи, диафрагмы и верхней конечности. Из C5–T1 формируется плечевое сплетение. C3–C5 дают диафрагмальный нерв.",
+  f:["C3–C5 — диафрагма (n. phrenicus) — дыхание","C5–C6 — сгибатели плеча и локтя","C6–C7 — разгибатели, кисть","C8–T1 — мелкие мышцы кисти"],
+  b:"Рефлексы: бицепс (C5–6), надкостнично-лучевой (C5–6), трицепс (C7–8).",
+  cl:"Поражение выше C5 → нарушение дыхания и тетраплегия."},
+ T:{t:"Грудные сегменты",lat:"T1–T12",cat:"Грудной отдел",c:"var(--green)",
+  d:"Иннервация межрёберных мышц и передней брюшной стенки. Здесь боковые рога — симпатические центры (T1–L2).",
+  f:["T1 — мелкие мышцы кисти","T2–T6 — межрёберные мышцы","T7–T12 — мышцы живота","Сидеро-спинальный центр (C8–T2) — зрачок"],
+  b:"Рефлексы: брюшные (T7–12), кремастерный (T12–L1).",
+  cl:"Поражение → парез мышц туловища, нарушение дыхания (межрёберные)."},
+ L:{t:"Поясничные сегменты",lat:"L1–L5",cat:"Поясничное утолщение",c:"var(--orange)",
+  d:"Нижняя конечность. Поясничное сплетение (L1–L4) и часть крестцового.",
+  f:["L2–L4 — сгибатели бедра, разгибатели колена","L4–L5 — тыльное сгибание стопы","L5–S1 — подошвенное сгибание","Рефлекс: коленный (L2–4), ахиллов (S1–2)"],
+  b:"Бедренный нерв (L2–4), запирательный (L2–4).",
+  cl:"Радикулопатия L5 → «повисшая стопа» (foot drop)."},
+ S:{t:"Крестцовые сегменты",lat:"S1–S5",cat:"Крестцовое утолщение",c:"var(--violet)",
+  d:"Тазовые органы и нижняя конечность. Парасимпатические центры S2–S4 управляют мочевым пузырём и дефекацией.",
+  f:["S2–S4 — мочевой пузырь, дефекация, эрекция","S1–S2 — ахиллов рефлекс, стопа","Седалищный нерв (L4–S3)"],
+  b:"Крестцовое сплетение.",
+  cl:"Поражение S2–4 → нейрогенный мочевой пузырь, импотенция, выпадение ахиллова рефлекса."},
+ Co:{t:"Копчиковый сегмент",lat:"Co1",cat:"Конус",c:"var(--pink)",
+  d:"Минимальная иннервация кожи промежности (анальная зона). Конус спинного мозга на уровне L1–L2.",
+  f:["Кожа промежности","Сфинктер ануса (частично)"],
+  b:"Копчиковые нервы.",
+  cl:"Синдром конуса: нарушения тазовых функций, седловидная анестезия."}
 };
-
-const nerveData = {
-  cranial:{t:"Черепные нервы",lat:"Nervi craniales I–XII",cat:"Головной мозг",d:"12 пар. Обоняние, зрение, движения глаз, лицо, слух, глотание, язык.",f:["I–II — чувствительные","III, IV, VI, XI, XII — двигательные","V, VII, IX, X — смешанные","III, VII, IX, X — парасимпатика"],c:"Ключевые: VII (лицевой) — паралич Белла; X (блуждающий) — висцеральная иннервация."},
-  brachial:{t:"Плечевое сплетение",lat:"Plexus brachialis",cat:"Верхняя конечность",d:"Из C5–T1. Даёт все нервы руки.",f:["Мышечно-кожный (C5–6) — сгибатели плеча","Подмышечный (C5–6) — дельта, плечо","Срединный (C6–T1) — ладонь","Локтевой (C8–T1) — мизинец","Лучевой (C5–T1) — разгибатели"],c:"Верхний паралич (Erb, C5–6), нижний (Klumpke, C8–T1)."},
-  radial:{t:"Лучевой нерв",lat:"N. radialis",cat:"Плечевое сплетение",d:"C5–T1. Разгибатели плеча, предплечья, кисти.",f:["Трицепс, разгибатели запястья/пальцев","Тыл кисти (чувств.)"],c:"Поражение — «висячая кисть» (drop hand), травма в канале плечевой кости."},
-  median:{t:"Срединный нерв",lat:"N. medianus",cat:"Плечевое сплетение",d:"C6–T1. Сгибатели предплечья, ладонь, I–III пальцы.",f:["Пронация, сгибание запястья","Мышцы тенара (противопоставление)","Чувств. ладонной пов. I–III п."],c:"Запястный канал → синдром карпального канала; «рука обезьяны»."},
-  lumbar:{t:"Поясничное сплетение",lat:"Plexus lumbalis",cat:"Нижняя конечность",d:"L1–L4. Бедро, передняя поверхность.",f:["Бедренный (L2–4) — сгибатели бедра, колено","Запирательный (L2–4) — приводящие","Латеральный кожный бедра"],c:"Поражение бедренного → слабость разгибания колена, выпадение коленного рефлекса."},
-  sciatic:{t:"Седалищный нерв",lat:"N. ischiadicus",cat:"Крестцовое сплетение",d:"L4–S3. Крупнейший нерв тела. Задняя поверхность бедра.",f:["Разгибатели бедра, сгибатели голени","Делится на большеберцовый и малоберцовый"],c:"Ишиас — боль по задней поверхности ноги."},
-  tibial:{t:"Большеберцовый нерв",lat:"N. tibialis",cat:"Крестцовое сплетение",d:"Ветвь седалищного. Задняя группа голени, стопа.",f:["Подошвенное сгибание","Мышцы стопы, чувств. подошвы"],c:"Поражение → невозможность встать на носки, выпадение ахиллова рефлекса."},
-  autonomic:{t:"Вегетативная НС",lat:"Systema nervosum autonomicum",cat:"Автономная",d:"Симпатика (грудно-поясничная) и парасимпатика (черепно-крестцовая). Управление внутренними органами.",f:["Симпатика: «бей или беги» (T1–L2)","Парасимпатика: «отдых и пищеварение» (X, S2–4)","Солнечное сплетение, узлы"],c:"Синдром Горнера (симпатика шеи), диабетическая нейропатия."}
+const N={
+ cranial:{t:"Черепные нервы",lat:"Nervi craniales I–XII",cat:"Головной мозг",c:"var(--gold)",
+  d:"12 пар, отходящих от мозга. I–II — от конечного мозга, III–XII — от ствола. Обоняние, зрение, движения глаз, лицо, слух, глотание, язык.",
+  f:["I обонятельный, II зрительный — чувствительные","III, IV, VI, XI, XII — двигательные","V тройничный, VII лицевой, IX, X — смешанные","III, VII, IX, X содержат парасимпатику"],
+  b:"Паралич Белла (VII), тригеминальная невралгия (V), птоз при III.",
+  cl:"Ключевой — X (блуждающий): иннервирует сердце, лёгкие, ЖКТ."},
+ brachial:{t:"Плечевое сплетение",lat:"Plexus brachialis",cat:"Верхняя конечность",c:"var(--blue)",
+  d:"Из C5–T1. Даёт все нервы руки: мышечно-кожный, подмышечный, срединный, локтевой, лучевой.",
+  f:["Мышечно-кожный (C5–6) — сгибатели плеча","Подмышечный (C5–6) — дельта","Срединный (C6–T1) — ладонь","Локтевой (C8–T1) — мизинец","Лучевой (C5–T1) — разгибатели"],
+  b:"Верхний паралич (Erb, C5–6), нижний (Klumpke, C8–T1).",
+  cl:"Самая частая травма — вывих плеча → повреждение подмышечного нерва."},
+ radial:{t:"Лучевой нерв",lat:"N. radialis",cat:"C5–T1",c:"var(--green)",
+  d:"Разгибатели плеча, предплечья и кисти, чувствительность тыла кисти.",
+  f:["Трицепс, разгибатели запястья и пальцев","Чувствительность тыла кисти"],
+  b:"Поражение — «висячая кисть» (drop hand).",
+  cl:"Часто повреждается в канале плечевой кости при переломе диафиза."},
+ median:{t:"Срединный нерв",lat:"N. medianus",cat:"C6–T1",c:"var(--orange)",
+  d:"Сгибатели предплечья, мышцы тенара, чувствительность ладони I–III пальцев.",
+  f:["Пронация, сгибание запястья","Противопоставление большого пальца","Чувствительность ладонной поверхности I–III п."],
+  b:"Запястный канал → синдром карпального канала.",
+  cl:"«Рука обезьяны» при высоком поражении; онемение 3½ пальцев."},
+ lumbar:{t:"Поясничное сплетение",lat:"Plexus lumbalis",cat:"L1–L4",c:"var(--violet)",
+  d:"Бедренный, запирательный нервы; передняя поверхность бедра.",
+  f:["Бедренный (L2–4) — сгибатели бедра, колено","Запирательный (L2–4) — приводящие","Латеральный кожный нерв бедра"],
+  b:"Поражение бедренного → слабость разгибания колена, выпадение коленного рефлекса.",
+  cl:"Ишиас vs бедренная радикулопатия — разная локализация боли."},
+ sciatic:{t:"Седалищный нерв",lat:"N. ischiadicus",cat:"L4–S3",c:"var(--pink)",
+  d:"Крупнейший нерв тела (до 2 см толщиной). Задняя поверхность бедра, делится на больше- и малоберцовый.",
+  f:["Разгибатели бедра, сгибатели голени","Делится на большеберцовый и малоберцовый"],
+  b:"Ишиас — боль по задней поверхности ноги.",
+  cl:"Сдавление грушевидной мышцей или грыжей диска."},
+ tibial:{t:"Большеберцовый нерв",lat:"N. tibialis",cat:"L4–S3",c:"#0ea5e9",
+  d:"Задняя группа голени, мышцы стопы, чувствительность подошвы.",
+  f:["Подошвенное сгибание стопы","Мышцы стопы, чувствительность подошвы"],
+  b:"Поражение → невозможность встать на носки, выпадение ахиллова рефлекса.",
+  cl:"Туннельный синдром предплюсны ( tarsal tunnel )."},
+ autonomic:{t:"Вегетативная НС",lat:"Systema nervosum autonomicum",cat:"Автономная",c:"var(--teal)",
+  d:"Симпатика (грудно-поясничная, T1–L2) и парасимпатика (черепно-крестцовая: III, VII, IX, X, S2–4). Управляет внутренними органами без участия сознания.",
+  f:["Симпатика — «бей или беги»: сердце, зрачок, бронх, пот","Парасимпатика — «отдых и пищеварение»: блуждающий нерв","Солнечное сплетение, узлы, ганглии"],
+  b:"Синдром Горнера (симпатика шеи), диабетическая нейропатия.",
+  cl:"Блуждающий нерв — единственный, идущий до органов живота и груди."}
 };
-
-const signalSteps = [
-  {n:"Шаг 1",t:"Рецептор и трансдукция",p:"Болевой рецептор (ноцицептор) в коже пальца преобразует механический стимул в потенциал действия. Это называется сенсорная трансдукция.",nodes:["receptor"],flows:[]},
-  {n:"Шаг 2",t:"Афферентный путь",p:"Импульс идёт по афферентному (чувствительному) волокну. Тело нейрона — в спинномозговом (заднем) ганглии. Волокно входит в задний корешок спинного мозга.",nodes:["receptor","afferent"],flows:["1"]},
-  {n:"Шаг 3",t:"Интеграция в спинном мозге",p:"В задних рогах сигнал передаётся через синапс (глутамат) на вставочный/второй нейрон. Часть идёт вверх (спиноталамический путь), часть вызывает рефлекс.",nodes:["receptor","afferent","spinal"],flows:["1"]},
-  {n:"Шаг 4",t:"Восхождение к таламусу",p:"Латеральный спиноталамический путь перекрещивается и поднимается к таламусу — «релейной станции», которая фильтрует и направляет сигнал в кору.",nodes:["receptor","afferent","spinal","thalamus"],flows:["1","2"]},
-  {n:"Шаг 5",t:"Осознание в коре",p:"Сигнал приходит в первичную соматосенсорную кору (постцентральная извилина) и ассоциативные зоны — здесь мы ОСОЗНАЁМ боль и её локализацию.",nodes:["receptor","afferent","spinal","thalamus","cortex"],flows:["1","2"]},
-  {n:"Шаг 6",t:"Эфферентный путь",p:"Моторная кора посылает импульс по пирамидному (кортикоспинальному) пути, перекрёст в пирамидах продолговатого мозга → передний рог спинного мозга → передний корешок → альфа-мотонейрон.",nodes:["cortex","efferent"],flows:["3"]},
-  {n:"Шаг 7",t:"Эффектор — движение",p:"На нервно-мышечном синапсе (нервно-мышечное соединение) выделяется ацетилхолин → потенциал концевой пластинки → сокращение мышцы → рука отдёргивается. Рефлекс замыкается.",nodes:["cortex","efferent","effector"],flows:["3"]}
+const STEPS=[
+ {n:"Шаг 1",t:"👆 Рецептор и трансдукция",p:"В коже пальца ноцицепторы (свободные нервные окончания) превращают тепловой стимул в электрический сигнал — это сенсорная трансдукция. Порог достигнут — рождается потенциал действия.",nodes:["receptor"],flows:[]},
+ {n:"Шаг 2",t:"➡️ Афферентный путь",p:"Импульс бежит по чувствительному волокну. Тело нейрона лежит в спинномозговом (заднем) ганглии. Волокно входит в задний корешок спинного мозга. Скорость — до 120 м/с.",nodes:["receptor","afferent"],flows:["1"]},
+ {n:"Шаг 3",t:"🔁 Интеграция в спинном мозге",p:"В заднем роге сигнал через синапс (медиатор — глутамат) передаётся второму нейрону. Часть сразу идёт на рефлекс отдёргивания, часть поднимается вверх к мозгу.",nodes:["receptor","afferent","spinal"],flows:["1"]},
+ {n:"Шаг 4",t:"⬆️ Восхождение к таламусу",p:"Латеральный спиноталамический путь перекрещивается на противоположную сторону и поднимается к таламусу — «релейной станции», которая фильтрует сигнал.",nodes:["receptor","afferent","spinal","thalamus"],flows:["1","2"]},
+ {n:"Шаг 5",t:"🧠 Осознание в коре",p:"Сигнал приходит в первичную соматосенсорную кору (постцентральная извилина) и ассоциативные зоны. Только здесь мы ОСОЗНАЁМ: «мне больно, это горячо, это мой палец».",nodes:["receptor","afferent","spinal","thalamus","cortex"],flows:["1","2"]},
+ {n:"Шаг 6",t:"⬇️ Эфферентный путь",p:"Моторная кора даёт команду по пирамидному (кортикоспинальному) пути. Волокна перекрещиваются в пирамидах продолговатого мозга → передний рог спинного мозга → передний корешок → альфа-мотонейрон.",nodes:["cortex","efferent"],flows:["3"]},
+ {n:"Шаг 7",t:"💪 Эффектор — движение",p:"На нервно-мышечном соединении выделяется ацетилхолин → потенциал концевой пластинки → сокращение мышцы → рука отдёргивается. Рефлекторная дуга замкнута за ~0,1–0,2 с.",nodes:["cortex","efferent","effector"],flows:["3"]}
+];
+const ORGANS=[
+ {ic:"❤️",nm:"Сердце",s:"Учащение, ↑ сила, ↑ давление",p:"Замедление, ↓ потребление энергии"},
+ {ic:"🫁",nm:"Лёгкие",s:"Бронхи расширены, дыхание глубже",p:"Бронхи сужены, дыхание спокойное"},
+ {ic:"👁️",nm:"Зрачки",s:"Расширены (больше света)",p:"Сужены"},
+ {ic:"🍽️",nm:"ЖКТ",s:"Пищеварение остановлено",p:"Перистальтика и секреция ↑"},
+ {ic:"💧",nm:"Пот",s:"Потоотделение ↑",p:"Потоотделение ↓"},
+ {ic:"⚡",nm:"Печень",s:"Выброс глюкозы (энергия)",p:"Запасание гликогена"}
 ];
 
-/* ================= НАВИГАЦИЯ ================= */
-function go(p){
-  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
-  document.getElementById(p).classList.add('active');
-  document.querySelectorAll('.menu button').forEach(b=>b.classList.toggle('active',b.dataset.p===p));
-  window.scrollTo(0,0);
-}
-function stage(id,btn){
-  document.querySelectorAll('.stage').forEach(x=>x.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll('.stage-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-}
+/* ============ НАВИГАЦИЯ ============ */
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(p).classList.add('active');document.querySelectorAll('.menu button').forEach(b=>b.classList.toggle('active',b.dataset.p===p));window.scrollTo(0,0);}
+function brainView(v,btn){document.getElementById('svg-lat').style.display=v==='lat'?'':'none';document.getElementById('svg-med').style.display=v==='med'?'':'none';btn.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
 
-/* ================= РЕНДЕР ИНФО ================= */
-function renderInfo(el,data){
-  el.innerHTML = `<span class="cat">${data.cat}</span>
-    <h3>${data.t}</h3><p class="lat">${data.lat}</p>
-    <p>${data.d}</p>
-    <div class="ft">Функции и строение</div>
-    <ul>${data.f.map(x=>`<li>${x}</li>`).join('')}</ul>
-    <div class="ft">Клиника · Кровоснабжение</div>
-    <p style="color:var(--parch-dim)">${data.c}</p>`;
+/* ============ РЕНДЕР КАРТОЧКИ ============ */
+function render(el,d){
+ el.innerHTML=`<div class="row1"><span class="cdot" style="background:${d.c}"></span><h3>${d.t}</h3><span class="cat">${d.cat}</span>${d.vol?`<span class="vol">${d.vol}</span>`:''}</div>
+ <div class="lat">${d.lat}</div>
+ <p class="desc">${d.d}</p>
+ <div class="fh">Функции и строение</div>
+ ${d.f.map(x=>`<div class="fn">${x}</div>`).join('')}
+ <div class="fh">Кровоснабжение · Клиника</div>
+ <p class="desc" style="margin-bottom:6px"><b style="color:var(--dim)">🩸</b> ${d.b}</p>
+ <p class="desc"><b style="color:var(--dim)">⚠️</b> ${d.cl}</p>
+ <div class="factbox">🔬 <b>Знаете ли вы:</b> ${d.fact}</div>`;
 }
-function selectZone(map,data,key){
-  const el=document.getElementById(data);
-  renderInfo(el,map[key]);
-  document.querySelectorAll(`[data-${data.replace('info-','').replace('s1','brain').replace('s2','spine').replace('s3','nerve')}]`).forEach(z=>z.classList.remove('on'));
-  const z=document.querySelector(`[data-brain="${key}"],[data-spine="${key}"],[data-nerve="${key}"]`);
-  if(z)z.classList.add('on');
-}
+function chips(id,obj,info,attr){const c=document.getElementById(id);Object.keys(obj).forEach(k=>{const b=document.createElement('button');b.textContent=obj[k].t;b.dataset.k=k;b.onclick=()=>{render(document.getElementById(info),obj[k]);document.querySelectorAll(`.zone[data-k="${k}"],.marker[data-k="${k}"]`).forEach(z=>z.classList.add('on'));document.querySelectorAll(`.zone,.marker`).forEach(z=>{if(z.dataset.k!==k)z.classList.remove('on')});c.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.k===k));};c.appendChild(b);});}
+chips('brain-chips',B,'brain-info','brain');
+chips('spine-chips',S,'spine-info','spine');
+chips('nerve-chips',N,'nerve-info','nerve');
 
-/* привязка зон мозга (этап1 + главная) */
-document.querySelectorAll('[data-brain]').forEach(z=>{
-  z.addEventListener('click',()=>{
-    const k=z.dataset.brain; if(!brainData[k])return;
-    // если на главной — перейти в интерактив этап1
-    if(!document.getElementById('interactive').classList.contains('active')){go('interactive');stage('s1',document.querySelector('[data-s="s1"]'));}
-    renderInfo(document.getElementById('info-s1'),brainData[k]);
-    document.querySelectorAll('#s1 [data-brain]').forEach(x=>x.classList.remove('on'));
-    document.querySelectorAll('#s1 [data-brain="'+k+'"]').forEach(x=>x.classList.add('on'));
-    document.querySelectorAll('#chips-s1 .chip').forEach(c=>c.classList.toggle('on',c.dataset.k===k));
-  });
+/* клики по зонам/маркерам */
+document.querySelectorAll('#svg-lat .zone,#svg-lat .marker,#svg-med .zone,#svg-med .marker').forEach(z=>{
+ z.addEventListener('click',()=>{const k=z.dataset.k;if(!B[k])return;render(document.getElementById('brain-info'),B[k]);document.querySelectorAll('#svg-lat .zone,#svg-lat .marker,#svg-med .zone,#svg-med .marker').forEach(x=>x.classList.toggle('on',x.dataset.k===k));document.querySelectorAll('#brain-chips button').forEach(x=>x.classList.toggle('on',x.dataset.k===k));});
+ z.addEventListener('mousemove',e=>{const t=document.getElementById('tip');const r=z.closest('.canvas').getBoundingClientRect();t.textContent=B[z.dataset.k]?.t||'';t.style.left=(e.clientX-r.left)+'px';t.style.top=(e.clientY-r.top)+'px';t.classList.add('show');});
+ z.addEventListener('mouseleave',()=>document.getElementById('tip').classList.remove('show'));
 });
-document.querySelectorAll('[data-nerve]').forEach(z=>{
-  z.addEventListener('click',()=>{
-    const k=z.dataset.nerve; if(!nerveData[k])return;
-    renderInfo(document.getElementById('info-s3'),nerveData[k]);
-    document.querySelectorAll('#s3 [data-nerve]').forEach(x=>x.classList.remove('on'));
-    z.classList.add('on');
-    document.querySelectorAll('#chips-s3 .chip').forEach(c=>c.classList.toggle('on',c.dataset.k===k));
-  });
+document.querySelectorAll('.nzone').forEach(z=>{
+ z.addEventListener('click',()=>{const k=z.dataset.k;if(!N[k])return;render(document.getElementById('nerve-info'),N[k]);document.querySelectorAll('.nzone').forEach(x=>x.classList.toggle('on',x===z));document.querySelectorAll('#nerve-chips button').forEach(x=>x.classList.toggle('on',x.dataset.k===k));});
 });
 
-/* ================= СПИННОЙ МОЗГ — генерация сегментов ================= */
-(function buildSpine(){
-  const g=document.getElementById('spineSeg');
-  const groups=[['C',8,'C'],['T',12,'T'],['L',5,'L'],['S',5,'S'],['Co',1,'Co']];
-  let y=30;
-  groups.forEach(([pre,n,key])=>{
-    for(let i=1;i<=n;i++){
-      const r=document.createElementNS('http://www.w3.org/2000/svg','rect');
-      r.setAttribute('x',70);r.setAttribute('y',y);r.setAttribute('width',60);r.setAttribute('height',26);
-      r.setAttribute('rx',3);r.setAttribute('class','zone');r.setAttribute('data-spine',key);
-      r.style.fill='rgba(58,42,26,0.06)';r.style.stroke='rgba(58,42,26,0.6)';
-      r.addEventListener('click',()=>{
-        renderInfo(document.getElementById('info-s2'),spineData[key]);
-        document.querySelectorAll('[data-spine]').forEach(x=>x.classList.remove('on'));
-        document.querySelectorAll('[data-spine="'+key+'"]').forEach(x=>x.classList.add('on'));
-        document.querySelectorAll('#chips-s2 .chip').forEach(c=>c.classList.toggle('on',c.dataset.k===key));
-      });
-      g.appendChild(r);
-      const t=document.createElementNS('http://www.w3.org/2000/svg','text');
-      t.setAttribute('x',100);t.setAttribute('y',y+17);t.setAttribute('text-anchor','middle');t.textContent=pre+i;
-      g.appendChild(t);
-      // корешки
-      const l=document.createElementNS('http://www.w3.org/2000/svg','line');
-      l.setAttribute('x1',70);l.setAttribute('y1',y+13);l.setAttribute('x2',40);l.setAttribute('y2',y+13);l.setAttribute('stroke','rgba(58,42,26,0.5)');l.setAttribute('stroke-width','1.2');
-      const l2=document.createElementNS('http://www.w3.org/2000/svg','line');
-      l2.setAttribute('x1',130);l2.setAttribute('y1',y+13);l2.setAttribute('x2',160);l2.setAttribute('y2',y+13);l2.setAttribute('stroke','rgba(58,42,26,0.5)');l2.setAttribute('stroke-width','1.2');
-      g.appendChild(l);g.appendChild(l2);
-      y+=28;
-    }
-    y+=6;
-  });
-})();
+/* ============ СПИННОЙ МОЗГ: сегменты ============ */
+(function(){const g=document.getElementById('seg-group');const cols={C:'var(--blue)',T:'var(--green)',L:'var(--orange)',S:'var(--violet)',Co:'var(--pink)'};const cnt={C:8,T:12,L:5,S:5,Co:1};let y=30;Object.keys(cnt).forEach(pre=>{for(let i=1;i<=cnt[pre];i++){const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('x',70);r.setAttribute('y',y);r.setAttribute('width',80);r.setAttribute('height',22);r.setAttribute('rx',4);r.setAttribute('class','seg');r.style.fill=cols[pre];r.style.opacity='.8';r.dataset.k=pre;r.onclick=()=>{render(document.getElementById('spine-info'),S[pre]);document.querySelectorAll('.seg').forEach(x=>x.classList.toggle('on',x.dataset.k===pre));document.querySelectorAll('#spine-chips button').forEach(x=>x.classList.toggle('on',x.dataset.k===pre));};g.appendChild(r);const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',110);t.setAttribute('y',y+15);t.setAttribute('text-anchor','middle');t.setAttribute('class','ntxt');t.setAttribute('fill','#0d1117');t.setAttribute('font-weight','700');t.textContent=pre+i;g.appendChild(t);y+=25;}y+=4;});})();
 
-/* ================= ЧИПЫ (быстрые кнопки) ================= */
-function buildChips(containerId,dataObj,infoId,attr){
-  const c=document.getElementById(containerId);
-  Object.keys(dataObj).forEach(k=>{
-    const b=document.createElement('button');b.className='chip';b.dataset.k=k;b.textContent=dataObj[k].t;
-    b.addEventListener('click',()=>{
-      renderInfo(document.getElementById(infoId),dataObj[k]);
-      document.querySelectorAll(`[data-${attr}="${k}"]`).forEach(z=>z.classList.add('on'));
-      c.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.k===k));
-    });
-    c.appendChild(b);
-  });
-}
-buildChips('chips-s1',brainData,'info-s1','brain');
-buildChips('chips-s2',spineData,'info-s2','spine');
-buildChips('chips-s3',nerveData,'info-s3','nerve');
+/* ============ НЕРВЫ: сегментарные ветви ============ */
+(function(){const g=document.getElementById('seg-nerves');let y=110;for(let i=0;i<31;i++){const l=document.createElementNS('http://www.w3.org/2000/svg','path');l.setAttribute('d',`M160,${y} Q${120-i},${y+8} ${90-i*2},${y+18}`);l.setAttribute('stroke','#e8c874');l.setAttribute('fill','none');l.setAttribute('stroke-width','1');g.appendChild(l);const r=document.createElementNS('http://www.w3.org/2000/svg','path');r.setAttribute('d',`M160,${y} Q${200+i},${y+8} ${230+i*2},${y+18}`);r.setAttribute('stroke','#e8c874');r.setAttribute('fill','none');r.setAttribute('stroke-width','1');g.appendChild(r);y+=13;}})();
 
-/* ================= СИГНАЛ — шаги ================= */
-let curStep=-1;
-function applyStep(i){
-  document.querySelectorAll('.signal-svg .node').forEach(n=>n.classList.remove('lit'));
-  document.querySelectorAll('.signal-svg .flow').forEach(f=>f.classList.remove('lit'));
-  const box=document.getElementById('stepBox');
-  if(i<0){box.innerHTML=`<div class="sn">Исходная точка</div><h4>Укол пальца</h4><p>Нажмите «Далее», чтобы проследить путь сигнала по шагам.</p>`;document.getElementById('prevStep').disabled=true;return;}
-  const s=signalSteps[i];
-  s.nodes.forEach(n=>{const el=document.querySelector(`.node[data-node="${n}"]`);if(el)el.classList.add('lit');});
-  s.flows.forEach(f=>{const el=document.querySelector(`.flow[data-flow="${f}"]`);if(el)el.classList.add('lit');});
-  box.innerHTML=`<div class="sn">${s.n}</div><h4>${s.t}</h4><p>${s.p}</p>`;
-  document.getElementById('prevStep').disabled=(i<=0);
-  document.getElementById('nextStep').disabled=(i>=signalSteps.length-1);
-}
-function step(d){
-  if(d===0){curStep=-1;applyStep(curStep);document.getElementById('nextStep').disabled=false;return;}
-  curStep=Math.max(-1,Math.min(signalSteps.length-1,curStep+d));
-  applyStep(curStep);
-}
+/* ============ СИГНАЛ: шаги ============ */
+let cur=-1,playing=false,playTimer=null;
+function apply(i){document.querySelectorAll('.node').forEach(n=>n.classList.remove('lit'));document.querySelectorAll('.flow').forEach(f=>f.classList.remove('lit'));const box=document.getElementById('stepbox');if(i<0){box.innerHTML=`<div class="sn">Исходная точка</div><h4>🔥 Горячая чашка</h4><p>Пальц касается обжигающей поверхности. Нажмите «Далее» — и проследите путь сигнала по шагам.</p>`;document.getElementById('prev').disabled=true;document.getElementById('next').disabled=false;return;}const s=STEPS[i];s.nodes.forEach(n=>{const e=document.querySelector(`.node[data-n="${n}"]`);if(e)e.classList.add('lit')});s.flows.forEach(f=>{const e=document.querySelector(`.flow[data-f="${f}"]`);if(e)e.classList.add('lit')});box.innerHTML=`<div class="sn">${s.n}</div><h4>${s.t}</h4><p>${s.p}</p>`;document.getElementById('prev').disabled=(i<=0);document.getElementById('next').disabled=(i>=STEPS.length-1);}
+function step(d){if(d===0){cur=-1;apply(-1);return;}cur=Math.max(-1,Math.min(STEPS.length-1,cur+d));apply(cur);}
+function togglePlay(){playing=!playing;const p=document.getElementById('pulse');const btn=document.getElementById('play');if(playing){p.style.display='';btn.textContent='⏸ Пауза';playTimer=setInterval(()=>{cur=(cur+1)%STEPS.length;apply(cur);},1600);}else{p.style.display='none';btn.textContent='▶ Симуляция тока';clearInterval(playTimer);}}
 
-/* ================= ЧАСТИЦЫ (пыль) ================= */
-(function dust(){
-  const h=document.createElement('div');h.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden';
-  for(let i=0;i<24;i++){const p=document.createElement('div');const s=Math.random()*2+1;
-    p.style.cssText=`position:absolute;left:${Math.random()*100}%;top:${Math.random()*100}%;width:${s}px;height:${s}px;background:rgba(201,162,75,${Math.random()*0.4+0.1});border-radius:50%;animation:dust ${Math.random()*20+15}s linear infinite`;
-    h.appendChild(p);}
-  document.body.appendChild(h);
-  const st=document.createElement('style');st.textContent='@keyframes dust{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-100vh) translateX(40px);opacity:0}}';
-  document.head.appendChild(st);
-})();
+/* ============ ОРГАНЫ: симуляция ============ */
+function setMode(m){document.querySelectorAll('.modebtns button').forEach(b=>b.classList.toggle('on',b.classList.contains(m)));const wrap=document.getElementById('organs');wrap.innerHTML=ORGANS.map(o=>`<div class="organ ${m}"><div class="ic">${o.ic}${m==='symp'&&o.nm==='Сердце'?' <span class="heart beat">❤️</span>':''}</div><div class="nm">${o.nm}</div><div class="st">${m==='symp'?o.s:o.p}</div></div>`).join('');}
+setMode('para');
 </script>
 </body>
 </html>
